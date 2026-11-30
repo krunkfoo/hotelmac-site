@@ -173,8 +173,8 @@ ROOMS=[
 ]
 BLD={
  'historic':dict(key='historic',name='Historic Hotel',addr='10 Cottage Ave',rooms='301-307',blurb='The 1911 red brick building on Washington Ave / Cottage Ave, with the named rooms and an elevator. The restaurant is on the main floor.'),
- 'annex':dict(key='annex',name='Annex',addr='36 Railroad Ave',rooms='201-203',blurb='A separate building on Railroad Ave with three rooms, 201 to 203.'),
- 'carriage':dict(key='carriage',name='Carriage House',addr='30 Railroad Ave',rooms='101-105',blurb='A separate building on Railroad Ave with studios and a one-bedroom suite, 101 to 105. Room 102 is the ADA room. Dogs are welcome here only.'),
+ 'annex':dict(key='annex',name='Annex',addr='36 Railroad Ave',rooms='201-203',blurb='Three rooms in their own building on Railroad Ave: Annex Suite 201, a king suite that sleeps four with a living area and kitchenette, and rooms 202 and 203, each with a queen bed, a sitting area and a desk.'),
+ 'carriage':dict(key='carriage',name='Carriage House',addr='30 Railroad Ave',rooms='101-105',blurb='Curated for long stays: larger rooms with kitchenettes, in their own building on Railroad Ave. Four studios and a one-bedroom suite, 101 to 105. Room 102 is the ADA room. Dogs are welcome here only.'),
 }
 for r in ROOMS: r['path']=f'/accommodation/{r["slug"]}/'
 # Card (lead) photo chosen by hand from contact sheets of every available photo per room.
@@ -431,9 +431,9 @@ CARDS=[
  dict(n='1',key='historic',name='Historic Hotel',rooms='301&ndash;307',addr='10 Cottage Ave',img=('historic-front-dusk',None),
       facts=['Built in 1911, with an elevator','Seven named rooms. Fireplaces in 301, 302, 303 and 307','BiancoVerde restaurant on the main floor (a separate business)']),
  dict(n='2',key='annex',name='Annex',rooms='201&ndash;203',addr='36 Railroad Ave',img=('roomannexone','A room in the Annex: sitting area with sofa in Annex Suite 201'),
-      facts=['Three rooms in a separate building on Railroad Ave']),
+      facts=['Annex Suite 201: king suite that sleeps four, with a living area and kitchenette','Rooms 202 and 203: queen bed, sitting area and a desk']),
  dict(n='3',key='carriage',name='Carriage House',rooms='101&ndash;105',addr='30 Railroad Ave',img=('carriagehouseexterior',None),
-      facts=['Studios with kitchens and a one-bedroom suite','Room 102 is the ADA room','Dogs are welcome here only']),
+      facts=['Curated for long stays: larger rooms with kitchenettes','Four studios and a one-bedroom suite; room 102 is the ADA room','Dogs are welcome here only']),
 ]
 def bcard(c):
     slug,alt=c['img']; alt=alt or ALT[slug]
@@ -469,8 +469,8 @@ def home():
     types=f'''<section class="alt"><div class="wrap"><div class="center"><p class="eyebrow">Our rooms</p><h2>Find the room that suits your stay</h2><hr class="rule"></div>
 <div class="grid g3">
 <article class="card"><a class="ph" href="/rooms/#historic" tabindex="-1" aria-hidden="true">{img("roomhmswanderer-1",ALT["roomhmswanderer-1"])}</a><div class="body"><span class="tag">Historic Hotel &middot; 301&ndash;307</span><h3><a href="/rooms/#historic">The named rooms</a></h3><p>Seven rooms and suites with names like the Bellows Suite and the Tally Ho Suite, in the 1911 brick building. The Historic Hotel has an elevator.</p><a class="more" href="/rooms/#historic">See the Historic rooms</a></div></article>
-<article class="card"><a class="ph" href="/rooms/#annex" tabindex="-1" aria-hidden="true">{img("roomannexone1",ALT["roomannexone1"])}</a><div class="body"><span class="tag">Annex &middot; 201&ndash;203</span><h3><a href="/rooms/#annex">The Annex</a></h3><p>Three rooms in a separate building on Railroad Ave, including Annex Suite 201 with a living area and small dining area.</p><a class="more" href="/rooms/#annex">See the Annex rooms</a></div></article>
-<article class="card"><a class="ph" href="/rooms/#carriage-house" tabindex="-1" aria-hidden="true">{img("carriagehouseexterior",ALT["carriagehouseexterior"])}</a><div class="body"><span class="tag">Carriage House &middot; 101&ndash;105</span><h3><a href="/rooms/#carriage-house">The Carriage House</a></h3><p>Studios and a one-bedroom suite with kitchens, set up like modern apartments and good for longer stays. Dogs are welcome in this building.</p><a class="more" href="/rooms/#carriage-house">See the Carriage House rooms</a></div></article>
+<article class="card"><a class="ph" href="/rooms/#annex" tabindex="-1" aria-hidden="true">{img("roomannexone1",ALT["roomannexone1"])}</a><div class="body"><span class="tag">Annex &middot; 201&ndash;203</span><h3><a href="/rooms/#annex">The Annex</a></h3><p>Three rooms in their own building: Annex Suite 201, a king suite that sleeps four, and rooms 202 and 203 with a desk for working trips.</p><a class="more" href="/rooms/#annex">See the Annex rooms</a></div></article>
+<article class="card"><a class="ph" href="/rooms/#carriage-house" tabindex="-1" aria-hidden="true">{img("carriagehouseexterior",ALT["carriagehouseexterior"])}</a><div class="body"><span class="tag">Carriage House &middot; 101&ndash;105</span><h3><a href="/rooms/#carriage-house">The Carriage House</a></h3><p>Curated for long stays: larger rooms with kitchenettes, four studios and a one-bedroom suite. Dogs are welcome in this building.</p><a class="more" href="/rooms/#carriage-house">See the Carriage House rooms</a></div></article>
 </div></div></section>'''
     around=f'''<section><div class="wrap"><div class="split"><div>{img("the-hotel-mac",ALT["the-hotel-mac"],"(min-width:860px) 540px, 92vw")}</div>
 <div><p class="eyebrow">Around town</p><h2>A village within reach of the whole Bay Area</h2><hr class="rule"><p>Point Richmond is a quaint, village-style community with easy access to the Bay Area. Walk out the door and explore, then come back to a quiet room and a restaurant on the main floor.</p>
