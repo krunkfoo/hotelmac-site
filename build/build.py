@@ -43,11 +43,6 @@ ALT={
 'hotel-mac-blue-sky':'The Hotel Mac rooftop sign on the red brick building against a blue sky',
 'the-hotel-mac':'Hotel Mac sign above the red brick facade',
 'carriagehouseexterior':'Exterior of the Carriage House building with trees in front',
-'bar-10':'Painted Hotel Mac sign on the brick wall, with ivy climbing up',
-'bar-7':'Lit restaurant windows on the main floor seen from the street',
-'bar-21':'Wood back bar with bottles and hanging lamps',
-'bar':'Wine cellar room with a set table beside racks of wine',
-'bar-2':'The bar on the main floor, with bar seating',
 'roombellows-1':'Living room of the Bellows Suite with a fireplace and built-in bookshelves',
 'roombellows-2':'Bellows Suite living room with a doorway to the sleeping area',
 'roombellows-3':'Sofa, coffee table and fireplace in the Bellows Suite',
@@ -71,7 +66,7 @@ ALT={
 'roomhighcliff-1':'Bathroom with tub and arched mirror in the Highcliff',
 'roomhighcliff2':'Bathroom sink and tub in the Highcliff',
 'roomraffles':'Queen bed, desk and armchair in the Raffles',
-'roomtallyho2':'Living area with sofa and built-in shelves in the Tally Ho Suite',
+'roomtallyho2':'Living area with sofa, fireplace and built-in shelves in the Tally Ho Suite',
 'roomannexone-3':'King bed and wooden room divider in Annex Suite 201',
 'roomannexone':'Sitting area with sofa in Annex Suite 201',
 'roomannexone1':'Bed behind the ornate room divider in Annex Suite 201',
@@ -98,9 +93,9 @@ ROOMS=[
   facts=['2-room suite','King bed (pocket doors to the living area)','Living room with sofa bed','Fireplace','Full bath with bathtub and shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
   imgs=['roombellows-1','roombellows-2','roombellows-3','roombellows','roombellows1','roombellows3','bellows-king'],card='roombellows-1'),
  dict(slug='the-hms-wanderer',num='302',name='The HMS Wanderer',short='HMS Wanderer',bld='historic',sleeps=2,bed='Queen bed',
-  summary='Queen bed and a sitting area next to a decorative fireplace. Full bath with bathtub and shower.',
-  desc=['The HMS Wanderer sleeps two, with a queen bed and a sitting area next to a fireplace that is decorative only.','The full bath has a bathtub and shower.'],
-  facts=['Queen bed','Sitting area','Decorative fireplace (not working)','Full bath with bathtub and shower','Mini-fridge','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
+  summary='Queen bed and a sitting area next to a working fireplace. Full bath with bathtub and shower.',
+  desc=['The HMS Wanderer sleeps two, with a queen bed and a sitting area next to a working fireplace.','The full bath has a bathtub and shower.'],
+  facts=['Queen bed','Sitting area','Working fireplace','Full bath with bathtub and shower','Mini-fridge','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
   imgs=['roomhmswanderer-1','roomhmswanderer','roomhmswanderer1','roomhmswanderer2'],card='roomhmswanderer1'),
  dict(slug='the-country-garden',num='303',name='The Country Garden',short='Country Garden',bld='historic',sleeps=2,bed='Queen bed',
   summary='Queen bed and a sitting area next to a working fireplace. Full bath with bathtub and shower.',
@@ -123,9 +118,9 @@ ROOMS=[
   facts=['Queen bed','Sitting area by a vaulted window','Office area with desk','Full bath with bathtub and shower','Mini-fridge','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
   imgs=['roomraffles'],card='roomraffles'),
  dict(slug='the-tally-ho-suite',num='307',name='The Tally Ho Suite',short='Tally Ho Suite',bld='historic',sleeps=4,bed='King bed',
-  summary='Separate sleeping area with a king bed, living room with sofa bed, small office area and a Jacuzzi tub.',
-  desc=['The Tally Ho Suite sleeps four. The king bed can be separated from the living area with pocket doors, and the living room has a sofa bed. There is also a small office area with a desk.','The full bath has a Jacuzzi bathtub and a large separate glass shower.'],
-  facts=['2-room suite','King bed (pocket doors to the living area)','Living room with sofa bed','Small office area with desk','Jacuzzi tub and large separate glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
+  summary='Separate sleeping area with a king bed, living room with sofa bed and fireplace, small office area and a Jacuzzi tub.',
+  desc=['The Tally Ho Suite sleeps four. The king bed can be separated from the living area with pocket doors, and the living room has a sofa bed and a working fireplace. There is also a small office area with a desk.','The full bath has a Jacuzzi bathtub and a large separate glass shower.'],
+  facts=['2-room suite','King bed (pocket doors to the living area)','Living room with sofa bed','Working fireplace','Small office area with desk','Jacuzzi tub and large separate glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
   imgs=['roomtallyho2'],card='roomtallyho2'),
  dict(slug='annex-one',num='201',name='Annex Suite 201',short='Annex Suite 201',bld='annex',sleeps=4,bed='King bed',
   summary='King bed behind an ornate room divider, living area with sofa bed, small dining area and kitchenette.',
@@ -180,6 +175,46 @@ BLD={
  'carriage':dict(key='carriage',name='Carriage House',addr='30 Railroad Ave',rooms='101-105',blurb='A separate building on Railroad Ave with studios and a one-bedroom suite, 101 to 105. Room 102 is the ADA room. Dogs are welcome here only.'),
 }
 for r in ROOMS: r['path']=f'/accommodation/{r["slug"]}/'
+# Card (lead) photo chosen by hand from contact sheets of every available photo per room.
+# Rule: wide bright bedroom shot with the bed visible, never a bathroom/closet/detail; for fireplace rooms bed + fireplace when a shot has both.
+CARD_PHOTO={
+ 'the-bellows-suite':'bellows-king',            # only clear bed shot; other photos are the living room / bath
+ 'the-hms-wanderer':'roomhmswanderer-1',        # bed, fireplace and chair in one frame
+ 'the-country-garden':'roomcountrygarden2',     # fireplace + bed corner; different angle from Raffles (same bedding/carpet)
+ 'the-coventry':'coventry-bed',                 # was the bathroom; bed shot
+ 'the-highcliff':'roomhighcliff1',              # bed, wide
+ 'the-raffles':'roomraffles',                   # only photo
+ 'the-tally-ho-suite':'roomtallyho2',           # only photo (living room with fireplace; no bed photo exists)
+ 'annex-one':'roomannexone1',                   # bed with headboard
+ 'annex-two':'roomannextwo1',                   # bed, wide
+ 'annex-three':'roomannexthree1',               # bed
+ 'the-carriage-house-101':'carriage101-1',      # bed, windows, wide
+ 'the-carriage-house-102':'roomcarriagehouse102-3',  # bed and ADA layout
+ 'carriage-house-103':'carriage103-6',          # bed, wide
+ 'carriage-house-104':'carriagehouseexterior',  # only 104 photo is a bathroom; use the building exterior
+ 'carriage-house-105':'roomcarriagehouse105-3', # suite living area with kitchen (no bed photo)
+}
+# Same card crop for all (3:2, object-fit cover); portrait sources get a focal point so the bed is not cut off.
+CARD_POS={'bellows-king':'50% 62%','coventry-bed':'50% 66%'}
+# Gallery order on each room page: lead, other bedroom angles, sitting area, fireplace, bathroom last.
+IMG_ORDER={
+ 'the-bellows-suite':['bellows-king','roombellows-2','roombellows-1','roombellows-3','roombellows','roombellows1','roombellows3'],
+ 'the-hms-wanderer':['roomhmswanderer-1','roomhmswanderer1','roomhmswanderer','roomhmswanderer2'],
+ 'the-country-garden':['roomcountrygarden2','roomcountrygarden-1','roomcountrygarden1','roomcountrygarden','roomcountrygarden3'],
+ 'the-coventry':['coventry-bed','roomcoventry-1'],
+ 'the-highcliff':['roomhighcliff1','roomhighcliff','roomhighcliff-1','roomhighcliff2'],
+ 'annex-one':['roomannexone1','roomannexone-3','roomannexone-5','roomannexone6','roomannexone','roomannexone7','roomannexone2','roomannexone4'],
+ 'carriage-house-104':['carriagehouseexterior','carriage104-5'],
+}
+for r in ROOMS:
+    r['card']=CARD_PHOTO[r['slug']]
+    if r['slug'] in IMG_ORDER: r['imgs']=IMG_ORDER[r['slug']]
+    assert r['imgs'][0]==r['card'] or r['slug'] in ('the-carriage-house-101','the-carriage-house-102','carriage-house-103','carriage-house-105','the-raffles','the-tally-ho-suite','annex-two','annex-three'),r['slug']
+    if r['card'] not in r['imgs']: r['imgs']=[r['card']]+r['imgs']
+    if r['imgs'][0]!=r['card']: r['imgs'].remove(r['card']); r['imgs'].insert(0,r['card'])
+for r in ROOMS:
+    if r['slug']=='the-bellows-suite': r['portrait']=['bellows-king']
+
 def disp(r): return f'{r["name"]}, Room {r["num"]}' if r['bld']=='historic' else r['name']
 
 # ---------- layout ----------
@@ -216,11 +251,17 @@ def footer():
 </div>
 <div class="legal"><p>Part of <a href="https://indigo-stays.com" rel="noopener">Indigo Stays</a>, a small collection of stays in Point Richmond and Sonoma wine country.</p>
 <p>BiancoVerde, the restaurant in the Historic Hotel building, is run by a separate business.</p>
-<p>&copy; 2026 {SITE}</p></div>
+<p>&copy; 2026 {SITE} &middot; <a href="/privacy/">Privacy</a></p></div>
 </div></footer>'''
 
+META_PIXEL_ID = ""  # Meta (Facebook/Instagram) Pixel ID. Empty = no pixel code is output anywhere.
+def meta_head():
+    if not META_PIXEL_ID: return ''
+    i=META_PIXEL_ID
+    return ("<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+i+"');fbq('track','PageView');</script>\n"
+            f'<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id={i}&amp;ev=PageView&amp;noscript=1"></noscript>')
 GTM_HEAD="""<script>window.dataLayer = window.dataLayer || []; dataLayer.push({site_version: 'new-2026'});</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+@@META@@<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -252,7 +293,7 @@ def page(path,title,desc,body,og_img='hotel-mac-blue-sky',jsonld=None,preload=No
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d2347">
 <script>document.documentElement.className='js';</script>
-{GTM_HEAD}
+{GTM_HEAD.replace('@@META@@',(meta_head()+chr(10)) if META_PIXEL_ID else '')}
 {pl}<link rel="stylesheet" href="/styles.css">
 {ld}</head>
 <body>
@@ -295,43 +336,120 @@ FAQS=[
 def cta_block(title='Ready to book?',sub='Check live availability and rates in our secure reservation system.',loc='page'):
     return f'<div class="cta"><h2>{title}</h2><p>{sub}</p><div class="btn-row">{book("Check availability",loc)}<a class="btn btn-line" href="{TEL}" data-track="call_click" data-loc="{loc}">Call {PHONE}</a><a class="btn btn-line" href="{SMS}" data-track="text_click" data-loc="{loc}">Text us</a></div></div>'
 
-# ---------- diagram ----------
-DIAGRAM='''<figure class="diagram"><svg viewBox="0 0 640 420" role="img" aria-labelledby="dt dd" xmlns="http://www.w3.org/2000/svg">
-<title id="dt">Schematic of the three Hotel Mac buildings</title>
-<desc id="dd">The Historic Hotel is on Washington Ave and Cottage Ave. The Annex and the Carriage House are on Railroad Ave. The gated guest parking lot is at 21 Washington Ave. Not to scale.</desc>
-<rect width="640" height="420" fill="#faf4e4"/>
-<rect x="0" y="34" width="640" height="34" fill="#e3d6b4"/>
-<text x="320" y="57" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#1d2347" letter-spacing="2">WASHINGTON AVE / COTTAGE AVE</text>
-<rect x="150" y="92" width="340" height="112" rx="4" fill="#1d2347"/>
-<rect x="150" y="92" width="340" height="8" fill="#b8903a"/>
-<text x="320" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#faf4e4">Historic Hotel</text>
-<text x="320" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#d9bb74">Rooms 301-307 &#183; Elevator</text>
-<text x="320" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#faf4e4">10 Cottage Ave</text>
-<rect x="520" y="92" width="100" height="112" rx="4" fill="none" stroke="#8a6a21" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="570" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1d2347">Gated</text>
-<text x="570" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#1d2347">guest lot</text>
-<text x="570" y="172" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#1d2347">21 Washington</text>
-<text x="570" y="188" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#1d2347">Ave</text>
-<rect x="0" y="236" width="640" height="34" fill="#e3d6b4"/>
-<text x="320" y="259" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#1d2347" letter-spacing="2">RAILROAD AVE</text>
-<rect x="60" y="296" width="230" height="96" rx="4" fill="#2a3266"/>
-<rect x="60" y="296" width="230" height="8" fill="#b8903a"/>
-<text x="175" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#faf4e4">Annex</text>
-<text x="175" y="362" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#d9bb74">Rooms 201-203</text>
-<text x="175" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#faf4e4">36 Railroad Ave</text>
-<rect x="350" y="296" width="230" height="96" rx="4" fill="#2a3266"/>
-<rect x="350" y="296" width="230" height="8" fill="#b8903a"/>
-<text x="465" y="338" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#faf4e4">Carriage House</text>
-<text x="465" y="362" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#d9bb74">Rooms 101-105</text>
-<text x="465" y="382" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#faf4e4">30 Railroad Ave</text>
-</svg><figcaption>Schematic only, not a map and not to scale. The Historic Hotel is on Washington Ave / Cottage Ave; the Annex and Carriage House are on Railroad Ave.</figcaption></figure>'''
+# ---------- illustrated street map + building cards ----------
+from urllib.parse import quote_plus
+def maps_url(addr): return 'https://www.google.com/maps/search/?api=1&amp;query='+quote_plus(addr+', Point Richmond, CA 94801')
+
+def pin(n,x,y,label,addr,kind='bld'):
+    fill='#b8903a' if kind=='park' else '#1d2347'; txt='#1d2347' if kind=='park' else '#faf4e4'
+    return (f'<a href="{maps_url(addr)}" rel="noopener" class="pin" aria-label="{label}, {addr}: open in Google Maps"><title>{label}, {addr}</title>'
+            f'<g transform="translate({x} {y}) scale(1.22)"><ellipse cx="0" cy="1" rx="9" ry="3" fill="#1d2347" opacity=".18"/>'
+            f'<path d="M0 0 C-7 -11 -16 -17 -16 -27 a16 16 0 1 1 32 0 C16 -17 7 -11 0 0Z" fill="{fill}" stroke="#faf4e4" stroke-width="2.5"/>'
+            f'<circle cx="0" cy="-27" r="11.5" fill="none" stroke="{"#1d2347" if kind=="park" else "#d9bb74"}" stroke-width="1.5"/>'
+            f'<text x="0" y="-21.5" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="{txt}">{n}</text></g></a>')
+def tag(x,y,t,anchor='middle',w=None,size=15.5):
+    w=w or int(len(t)*size*0.56+14)
+    rx={'middle':x-w/2,'end':x-w+7,'start':x-7}[anchor]
+    return (f'<g><rect x="{rx:.0f}" y="{y-16}" width="{w}" height="24" rx="12" fill="#fffdf7" stroke="#d9c99a"/>'
+            f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="system-ui,Arial,sans-serif" font-size="{size}" font-weight="700" fill="#1d2347">{t}</text></g>')
+
+def tree(x,y,r=9): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#c3c99f"/><circle cx="{x-2}" cy="{y-2}" r="{r*0.55:.1f}" fill="#d3d8b3"/>'
+
+def map_svg():
+    v1=verify('/contact-directions/','Illustrated map: exact positions of Annex and Carriage House on the Washington/Railroad block (Carriage House, 30, drawn slightly north of the Annex, 36). Drawn from a satellite view; check the placement.')
+    v2=verify('/contact-directions/','Illustrated map: exact position of the gated guest lot at 21 Washington Ave on the Washington side of the Annex / Carriage House block. Check the placement.')
+    v3='<!-- VERIFY: walking path hotel corner to Railroad Ave, label would be "about 2 min walk". NOT shown on the page; confirm the real time before adding any time or distance. -->'
+    trees=''.join(tree(x,y,r) for x,y,r in [(506,150,10),(508,100,9),(486,336,12),(440,384,11),(420,436,10),(380,500,10),(470,490,11),(300,298,9),(232,288,8),(40,200,9),(18,128,8),(105,238,9),(225,12,9),(120,28,8),(30,330,9),(335,222,8)])
+    ties=''
+    return f'''<svg viewBox="0 0 680 600" role="img" aria-labelledby="mt md" xmlns="http://www.w3.org/2000/svg" class="map">
+<title id="mt">Illustrated street map of the three Hotel Mac buildings</title>
+<desc id="md">Cottage Avenue runs from the upper left to the lower right. Washington Avenue crosses it and runs up to the right toward Railroad Avenue. The Historic Hotel, 10 Cottage Ave, is on the north corner of Cottage and Washington. The Annex, 36 Railroad Ave, and the Carriage House, 30 Railroad Ave, are on the block between Washington and Railroad Avenue. Gated guest parking is at 21 Washington Ave. The rail line runs just east of Railroad Avenue. Masquers Playhouse is one block south of the hotel.</desc>
+{v1}{v2}{v3}
+<rect width="680" height="600" fill="#f4ead0"/>
+<g transform="translate(0 56)">
+<!-- neighbouring buildings -->
+<g fill="#eadfbf" stroke="#d5c28f" stroke-width="1.5">
+<polygon points="215,-60 335,-60 340,38 286,92 244,62"/>
+<polygon points="-20,150 52,176 100,232 86,300 -20,300"/>
+<polygon points="318,128 378,98 404,150 352,184"/>
+<polygon points="226,168 322,140 340,196 296,246 256,278 214,222"/>
+<polygon points="-20,330 58,330 84,520 -20,520"/>
+<polygon points="306,340 400,340 400,520 306,520"/>
+<polygon points="440,420 520,420 500,520 420,520"/>
+</g>
+<!-- Masquers Playhouse -->
+<g><polygon points="140,314 262,310 286,470 148,470" fill="#e6d3a2" stroke="#b8903a" stroke-width="1.8"/><rect x="140" y="314" width="122" height="7" fill="#b8903a"/>
+<text x="212" y="372" text-anchor="middle" font-family="Georgia,serif" font-size="16.5" font-weight="600" fill="#1d2347">Masquers</text><text x="212" y="390" text-anchor="middle" font-family="Georgia,serif" font-size="16.5" font-weight="600" fill="#1d2347">Playhouse</text></g>
+<!-- rail line -->
+<g><path d="M672,-20 L520,520" stroke="#8a6a21" stroke-width="14" stroke-dasharray="2.4 6.2" fill="none" opacity=".75"/>
+<path d="M668,-20 L516,520" stroke="#4a4f6e" stroke-width="2" fill="none"/><path d="M676,-20 L524,520" stroke="#4a4f6e" stroke-width="2" fill="none"/></g>
+<!-- roads: casing then fill -->
+<g fill="none" stroke-linecap="butt" stroke-linejoin="round">
+<g stroke="#d3c18c" stroke-width="31"><path d="M-14,392 L395,24 Q480,6 590,10"/><path d="M-26,48 L214,312"/><path d="M590,-20 L451,520"/><path d="M130,330 L62,520" stroke-width="22"/></g>
+<g stroke="#fffdf7" stroke-width="26"><path d="M-14,392 L395,24 Q480,6 590,10"/><path d="M-26,48 L214,312"/><path d="M590,-20 L451,520"/><path d="M130,330 L62,520" stroke-width="17"/></g>
+<g stroke="#e6d9b0" stroke-width="1.4" stroke-dasharray="9 9"><path d="M-14,392 L395,24 Q480,6 590,10"/><path d="M-26,48 L214,312"/><path d="M590,-20 L451,520"/></g>
+</g>
+{trees}
+<!-- street names -->
+<defs><path id="pw" d="M214,193 L380,40"/><path id="pc" d="M-2,74 L112,198"/><path id="pr" d="M517,262 L558,112"/><path id="pp" d="M90,440 L110,360"/><path id="pt" d="M556,200 L520,330"/></defs>
+<g font-family="Georgia,serif" font-size="15.5" font-weight="600" fill="#1d2347" letter-spacing="2">
+<text dy="4.5"><textPath href="#pw" startOffset="50%" text-anchor="middle">WASHINGTON AVE</textPath></text>
+<text dy="4.5"><textPath href="#pc" startOffset="50%" text-anchor="middle">COTTAGE AVE</textPath></text>
+<text dy="4.5"><textPath href="#pr" startOffset="50%" text-anchor="middle">RAILROAD AVE</textPath></text>
+<text dy="4" font-size="12.5" letter-spacing="1.4"><textPath href="#pp" startOffset="50%" text-anchor="middle">PARK PL</textPath></text>
+</g>
+<text font-family="system-ui,Arial,sans-serif" font-size="12.5" font-weight="700" fill="#6b4f12" letter-spacing="2" dy="-12"><textPath href="#pt" startOffset="50%" text-anchor="middle">RAIL LINE</textPath></text>
+<!-- guest lot -->
+<g><polygon points="404,56 474,40 498,92 430,110" fill="#e3d7b6" stroke="#8a6a21" stroke-width="2.2" stroke-dasharray="7 5"/>
+<path d="M418,58 L440,106 M432,54 L454,102 M446,50 L468,98 M460,46 L482,94" stroke="#fffdf7" stroke-width="2" opacity=".85"/></g>
+<!-- Annex and Carriage House -->
+<g transform="rotate(15.7 436 210)"><rect x="384" y="178" width="104" height="64" rx="3" fill="#2a3266" stroke="#1d2347" stroke-width="2"/><rect x="384" y="178" width="104" height="8" fill="#b8903a"/></g>
+<g transform="rotate(15.7 432 275)"><rect x="384" y="246" width="96" height="58" rx="3" fill="#2a3266" stroke="#1d2347" stroke-width="2"/><rect x="384" y="246" width="96" height="8" fill="#b8903a"/></g>
+<!-- Historic Hotel -->
+<polygon points="64,116 119,65 207,161 152,212" fill="#1d2347" stroke="#1d2347" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="64,116 119,65 126,72 71,123" fill="#b8903a"/>
+<!-- walking path -->
+<path d="M180,190 L199,210 L214,222 L395,52 Q470,34 548,38 L537,128 L515,214 L503,262" fill="none" stroke="#8a6a21" stroke-width="3.2" stroke-dasharray="1 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- labels -->
+{tag(126,46,"Historic Hotel","middle")}
+{tag(364,196,"Carriage House","end")}
+{tag(364,282,"Annex","end")}
+{tag(452,128,"Guest parking","middle")}
+<!-- pins -->
+{pin(1,136,158,"Historic Hotel","10 Cottage Ave")}
+{pin(3,436,214,"Carriage House","30 Railroad Ave")}
+{pin(2,432,282,"Annex","36 Railroad Ave")}
+{pin("P",452,92,"Gated guest parking","21 Washington Ave","park")}
+</g>
+<!-- compass -->
+<g transform="translate(54 54) scale(1.2)"><circle r="23" fill="#fffdf7" stroke="#b8903a" stroke-width="2"/><polygon points="0,-17 6,6 0,2 -6,6" fill="#1d2347"/><polygon points="0,17 6,-6 0,-2 -6,-6" fill="#d9bb74" opacity=".9"/><text y="-28" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1d2347">N</text></g>
+</svg>'''
+
+CARDS=[
+ dict(n='1',key='historic',name='Historic Hotel',rooms='301&ndash;307',addr='10 Cottage Ave',img=('the-hotel-mac',None),
+      facts=['Built in 1911, with an elevator','Seven named rooms. Fireplaces in 301, 302, 303 and 307','BiancoVerde restaurant on the main floor (a separate business)']),
+ dict(n='2',key='annex',name='Annex',rooms='201&ndash;203',addr='36 Railroad Ave',img=('roomannexone','A room in the Annex: sitting area with sofa in Annex Suite 201'),
+      facts=['Three rooms in a separate building on Railroad Ave']),
+ dict(n='3',key='carriage',name='Carriage House',rooms='101&ndash;105',addr='30 Railroad Ave',img=('carriagehouseexterior',None),
+      facts=['Studios with kitchens and a one-bedroom suite','Room 102 is the ADA room','Dogs are welcome here only']),
+]
+def bcard(c):
+    slug,alt=c['img']; alt=alt or ALT[slug]
+    note='<span class="ph-note">A room in the Annex</span>' if c['key']=='annex' else ''
+    facts=''.join(f'<li>{f}</li>' for f in c['facts'])
+    return (f'<article class="bcard" id="bld-{c["key"]}"><div class="bph">{img(slug,alt,"(min-width:900px) 200px, 40vw")}{note}</div>'
+            f'<div class="bbody"><div class="bhead"><span class="badge" aria-hidden="true">{c["n"]}</span><div><h3>{c["name"]}</h3><p class="brooms">Rooms {c["rooms"]}</p></div></div>'
+            f'<ul class="bfacts">{facts}</ul>'
+            f'<a class="bmap" href="{maps_url(c["addr"])}" rel="noopener">Open in Google Maps<span class="sr"> for {c["name"]}, {c["addr"]}</span></a></div></article>')
 
 def buildings_section(h2tag='h2',link=True):
-    items=''.join(f'<li><strong>{b["name"]} &middot; rooms {b["rooms"].replace("-","&ndash;")}</strong>{b["addr"]}. {b["blurb"]}</li>' for b in BLD.values())
-    more=f'<p><a href="/contact-directions/#buildings">Directions and parking</a></p>' if link else ''
+    more=' <a href="/contact-directions/#buildings">Directions and parking</a>' if link else ''
+    cards=''.join(bcard(c) for c in CARDS)
     return f'''<section class="alt" id="buildings"><div class="wrap"><div class="narrow"><p class="eyebrow">Good to know before you arrive</p><{h2tag}>Three buildings, one hotel</{h2tag}><hr class="rule">
-<p class="lead">The Hotel Mac has 15 rooms in three buildings in Point Richmond. Guests are sometimes surprised that the hotel is not one building, so here is the layout.</p></div>
-<div class="buildings"><div>{DIAGRAM}</div><div><ul class="bl">{items}</ul><p>Gated guest parking is at 21 Washington Ave. Spaces are limited on event nights. Arrival details for your room are sent on the day of arrival.</p>{more}</div></div></div></section>'''
+<p class="lead">Hotel Mac is 15 rooms in three buildings, a short walk apart in Point Richmond. Your arrival message tells you exactly which door is yours.</p></div>
+<div class="buildings"><figure class="diagram">{map_svg()}<figcaption>Illustrated map. Tap an address for directions.</figcaption></figure>
+<div class="bcards">{cards}</div></div>
+<div class="pstrip"><p><span class="pbadge" aria-hidden="true">P</span><span><strong>Gated guest lot at 21 Washington Ave.</strong> Spaces are limited on event nights.</span></p><p>Arrival details for your building are sent on the day you arrive.{more}</p></div></div></section>'''
 
 # =============== HOME ===============
 def home():
@@ -348,11 +466,11 @@ def home():
 </div></div></section>'''
     types=f'''<section class="alt"><div class="wrap"><div class="center"><p class="eyebrow">Our rooms</p><h2>Find the room that suits your stay</h2><hr class="rule"></div>
 <div class="grid g3">
-<article class="card"><a class="ph" href="/rooms/#historic" tabindex="-1" aria-hidden="true">{img("roombellows-1",ALT["roombellows-1"])}</a><div class="body"><span class="tag">Historic Hotel &middot; 301&ndash;307</span><h3><a href="/rooms/#historic">The named rooms</a></h3><p>Seven rooms and suites with names like the Bellows Suite and the Tally Ho Suite, in the 1911 brick building. The Historic Hotel has an elevator.</p><a class="more" href="/rooms/#historic">See the Historic rooms</a></div></article>
-<article class="card"><a class="ph" href="/rooms/#annex" tabindex="-1" aria-hidden="true">{img("roomannexone-3",ALT["roomannexone-3"])}</a><div class="body"><span class="tag">Annex &middot; 201&ndash;203</span><h3><a href="/rooms/#annex">The Annex</a></h3><p>Three rooms in a separate building on Railroad Ave, including Annex Suite 201 with a living area and small dining area.</p><a class="more" href="/rooms/#annex">See the Annex rooms</a></div></article>
+<article class="card"><a class="ph" href="/rooms/#historic" tabindex="-1" aria-hidden="true">{img("roomhmswanderer-1",ALT["roomhmswanderer-1"])}</a><div class="body"><span class="tag">Historic Hotel &middot; 301&ndash;307</span><h3><a href="/rooms/#historic">The named rooms</a></h3><p>Seven rooms and suites with names like the Bellows Suite and the Tally Ho Suite, in the 1911 brick building. The Historic Hotel has an elevator.</p><a class="more" href="/rooms/#historic">See the Historic rooms</a></div></article>
+<article class="card"><a class="ph" href="/rooms/#annex" tabindex="-1" aria-hidden="true">{img("roomannexone1",ALT["roomannexone1"])}</a><div class="body"><span class="tag">Annex &middot; 201&ndash;203</span><h3><a href="/rooms/#annex">The Annex</a></h3><p>Three rooms in a separate building on Railroad Ave, including Annex Suite 201 with a living area and small dining area.</p><a class="more" href="/rooms/#annex">See the Annex rooms</a></div></article>
 <article class="card"><a class="ph" href="/rooms/#carriage-house" tabindex="-1" aria-hidden="true">{img("carriagehouseexterior",ALT["carriagehouseexterior"])}</a><div class="body"><span class="tag">Carriage House &middot; 101&ndash;105</span><h3><a href="/rooms/#carriage-house">The Carriage House</a></h3><p>Studios and a one-bedroom suite with kitchens, set up like modern apartments and good for longer stays. Dogs are welcome in this building.</p><a class="more" href="/rooms/#carriage-house">See the Carriage House rooms</a></div></article>
 </div></div></section>'''
-    around=f'''<section><div class="wrap"><div class="split"><div>{img("bar-10",ALT["bar-10"],"(min-width:860px) 540px, 92vw")}</div>
+    around=f'''<section><div class="wrap"><div class="split"><div>{img("the-hotel-mac",ALT["the-hotel-mac"],"(min-width:860px) 540px, 92vw")}</div>
 <div><p class="eyebrow">Around town</p><h2>A village within reach of the whole Bay Area</h2><hr class="rule"><p>Point Richmond is a quaint, village-style community with easy access to the Bay Area. Walk out the door and explore, then come back to a quiet room and a restaurant on the main floor.</p>
 <p><a class="btn btn-line" href="/around-town/">Explore Point Richmond</a></p></div></div></div></section>'''
     groups=f'''<section class="dark"><div class="wrap"><div class="center"><p class="eyebrow">Groups &amp; business</p><h2>Crews, teams, retreats and longer stays</h2><hr class="rule"></div>
@@ -373,7 +491,7 @@ def home():
 
 # =============== ROOMS INDEX ===============
 def room_card(r):
-    return f'''<article class="card"><a class="ph" href="{r["path"]}" tabindex="-1" aria-hidden="true">{img(r["card"],ALT[r["card"]])}</a><div class="body"><span class="tag">Room {r["num"]} &middot; sleeps {r["sleeps"]}</span><h3><a href="{r["path"]}">{r["name"]}</a></h3><p>{r["summary"]}</p><a class="more" href="{r["path"]}">Room details</a></div></article>'''
+    return f'''<article class="card"><a class="ph" href="{r["path"]}" tabindex="-1" aria-hidden="true">{img(r["card"],ALT[r["card"]]).replace("<img","<img style=\"object-position:"+CARD_POS.get(r["card"],"50% 50%")+"\"",1)}</a><div class="body"><span class="tag">Room {r["num"]} &middot; sleeps {r["sleeps"]}</span><h3><a href="{r["path"]}">{r["name"]}</a></h3><p>{r["summary"]}</p><a class="more" href="{r["path"]}">Room details</a></div></article>'''
 def rooms_index():
     out=pagehero('Rooms &amp; suites','Fifteen rooms across three buildings in Point Richmond. Choose by building, then check availability.','The Hotel Mac')
     out+='<section><div class="wrap"><div class="notice"><p><strong>Three buildings, one hotel.</strong> The Historic Hotel (301&ndash;307) is on Washington Ave / Cottage Ave. The Annex (201&ndash;203) and Carriage House (101&ndash;105) are separate buildings on Railroad Ave. <a href="/contact-directions/#buildings">See the layout</a>.</p></div>'
@@ -381,7 +499,7 @@ def rooms_index():
     for k,b in BLD.items():
         rs=[r for r in ROOMS if r['bld']==k]
         out+=f'<h2 id="{ids[k]}" style="margin-top:2.6rem">{b["name"]} <span style="font-size:.6em;color:var(--brass-d)">rooms {b["rooms"].replace("-","&ndash;")}</span></h2><p>{b["addr"]}. {b["blurb"]}</p><div class="grid g3">{"".join(room_card(r) for r in rs)}</div>'
-    out+=f'<p style="margin-top:2rem">Carriage House stays of five nights or more may qualify for a discounted rate. {verify("/rooms/","Old site says Carriage House suites have a discounted rate on stays of five nights or more. Confirm this still applies and whether to keep the sentence.")} Business, nonprofit and group rates are available on request. {contactline("rooms")}</p>'
+    out+=f'<p style="margin-top:2rem">Business, nonprofit and group rates are available on request. {contactline("rooms")}</p>'
     out+=cta_block()+'</div></section>'
     page('/rooms/','Rooms & Suites | The Hotel Mac & Suites','All 15 rooms at the Hotel Mac in Point Richmond: Historic Hotel suites, Annex rooms and Carriage House studios with kitchens.',out)
 
@@ -401,20 +519,16 @@ def room_page(i,r):
            'annex':f'This room is in the Annex, 36 Railroad Ave, a separate building from the Historic Hotel at 10 Cottage Ave. Gated guest parking is at 21 Washington Ave.',
            'carriage':f'This room is in the Carriage House, 30 Railroad Ave, a separate building from the Historic Hotel at 10 Cottage Ave. Gated guest parking is at 21 Washington Ave. Dogs are welcome in Carriage House rooms.'}[r['bld']]
     extra=''
-    if r['slug']=='the-bellows-suite' or r['slug']=='the-country-garden':
-        extra=f'<p>This is one of two rooms with a working fireplace (rooms 301 and 303).</p>'
+    if False:
+        extra=''
     if r['bld']=='historic':
         extra+=verify(r['path'],f'{r["name"]} = Room {r["num"]}: the name-to-number mapping for the Historic rooms was supplied in the build brief, not found on the old site. Confirm.') if False else ''
     comments=''
     if r['bld']=='historic' and i==0: pass
     if r.get('vfy'): comments+=verify(r['path'],r['vfy'])
-    if r['slug']=='the-tally-ho-suite':
-        comments+=verify(r['path'],'Tally Ho Suite: old site lists a fireplace, but the owner facts say only rooms 301 and 303 have working fireplaces. Fireplace removed from copy; the room photo appears to show one. Confirm whether it works.')
-        REWRITES.append('Tally Ho Suite: fireplace mention removed from the description and facts (owner facts: only 301 and 303 have working fireplaces).')
-    if r['bld']=='historic': comments+=f'<!-- VERIFY: room number {r["num"]} for {r["name"]} comes from the build brief mapping -->'
     comments+=verify(r['path'],'"Free parking" is carried over from the old site. Confirm guests still park free in the gated lot.') if i==0 else ''
     if r['bld']=='carriage':
-        comments+=verify(r['path'],'Carriage House rooms: kitchenware, kitchen and "discounted rate on stays of five nights or more" are carried over from the old site; confirm still accurate.') if r['slug']=='the-carriage-house-101' else ''
+        comments+=verify(r['path'],'Carriage House rooms: kitchenware and kitchen are carried over from the old site; confirm still accurate.') if r['slug']=='the-carriage-house-101' else ''
     if (MAN[r['imgs'][0]]['orig'][0]<500):
         comments+=f'<!-- VERIFY: only a 300px thumbnail of this room existed in the crawl; replace with full-size photos -->'
     desc_html=''.join(f'<p>{p}</p>' for p in r['desc'])
@@ -469,10 +583,8 @@ def restaurant():
 <p>For rooms, call or text the hotel at {call(PHONE,"page")}.</p>
 {verify('/restaurant/','Confirm the BiancoVerde website URL (https://www.biancoverdehotelmac.com/ came from the old site) and whether to link it. Hours and menu intentionally not stated.')}
 <div class="btn-row">{book("Check availability","page")}</div></div>
-<div>{img("bar-2",ALT["bar-2"],"(min-width:860px) 540px, 92vw")}</div></div>
-<div class="grid g3" style="margin-top:2.4rem"><div>{img("bar-21",ALT["bar-21"])}</div><div>{img("bar",ALT["bar"])}</div><div>{img("bar-7",ALT["bar-7"])}</div></div>
-<p class="cap">Photos of the main-floor restaurant and bar.</p></div></section>'''
-    page('/restaurant/','BiancoVerde Restaurant | The Hotel Mac & Suites','BiancoVerde is the restaurant on the main floor of the Hotel Mac, run by a separate business. Phone (510) 292-5991.',body,og_img='bar-21')
+<div>{img("hotel-mac-blue-sky",ALT["hotel-mac-blue-sky"],"(min-width:860px) 540px, 92vw")}</div></div></div></section>'''
+    page('/restaurant/','BiancoVerde Restaurant | The Hotel Mac & Suites','BiancoVerde is the restaurant on the main floor of the Hotel Mac, run by a separate business. Phone (510) 292-5991.',body,og_img='hotel-mac-blue-sky')
 
 # =============== AROUND TOWN ===============
 def around():
@@ -486,10 +598,10 @@ def around():
 <li><strong>Getting here.</strong> <a href="/contact-directions/#directions">Directions from Oakland and Marin</a></li></ul>
 {verify('/around-town/','Old site had almost no Around Town content. Owner to supply a short list of local places guests ask about (cafes, shops, parks, the Point Richmond shoreline, transit, SF/Oakland/Marin travel times). Nothing was invented.')}
 {cta_block('Stay in Point Richmond','Check availability for your dates.','page')}</div></section>'''
-    page('/around-town/','Around Point Richmond | The Hotel Mac & Suites','Point Richmond is a quaint village-style community with easy access to the Bay Area. Stay at the historic Hotel Mac in the center of town.',body,og_img='bar-10')
+    page('/around-town/','Around Point Richmond | The Hotel Mac & Suites','Point Richmond is a quaint village-style community with easy access to the Bay Area. Stay at the historic Hotel Mac in the center of town.',body,og_img='the-hotel-mac')
 
 # =============== GALLERY ===============
-GAL=['hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','bar-10','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','bar-21','roomcountrygarden1','roomannexone','roombellows-3','bar-2','roomhighcliff','bellows-king','bar','roomhmswanderer','bar-7','roomannexone7','coventry-bed','roomcarriagehouse105-3']
+GAL=['hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','roomcountrygarden1','roomannexone','roombellows-3','roomhighcliff','bellows-king','roomhmswanderer','roomannexone7','coventry-bed','roomcarriagehouse105-3']
 def gallery():
     btns=''
     for s in GAL:
@@ -541,7 +653,7 @@ def seo_all():
      'Hotel near Chevron in Richmond, CA','A base for crews and contractors: gated parking, kitchens and weekly stays.',
      [('A hotel for crews and contractors',['If you are working at the Chevron refinery in Richmond, you need a room that is easy to book, easy to park at and comfortable after a long shift. The Hotel Mac &amp; Suites is a 15-room hotel at 10 Cottage Ave in Point Richmond, California, with its own gated guest parking lot.',verify_inline('/hotel-near-chevron-richmond/','Add the drive time from the hotel to the Chevron Richmond refinery (and which gate), e.g. "about X minutes by car". Not stated anywhere; left out.')]),
       ('Multi-night and weekly stays',['We take stays of several nights and stays of several weeks. Business, nonprofit and group rates are available on request, so call or text for a quote instead of booking night by night. We will talk through your dates, the number of rooms and anything you need.',f'{contactline("page")}']),
-      ('Rooms that work for a crew',['The <a href="/rooms/#carriage-house">Carriage House</a> has five rooms (101&ndash;105): studios with a queen bed, a kitchen with all kitchenware included, a microwave and a mini-fridge, plus a one-bedroom suite with a king bed and a sofa bed. They are set up like modern apartments, which helps on longer jobs. Carriage House suites have a discounted rate on stays of five nights or more.',
+      ('Rooms that work for a crew',['The <a href="/rooms/#carriage-house">Carriage House</a> has five rooms (101&ndash;105): studios with a queen bed, a kitchen with all kitchenware included, a microwave and a mini-fridge, plus a one-bedroom suite with a king bed and a sofa bed. They are set up like modern apartments, which helps on longer jobs.',
        'The <a href="/rooms/#annex">Annex</a> has three rooms (201&ndash;203), with a small desk area in 202 and 203 for paperwork. Annex Suite 201 sleeps four. The <a href="/rooms/#historic">Historic Hotel</a> has seven named rooms, including suites that sleep four.']),
       ('Parking',['Guests park in our gated lot at 21 Washington Ave. Spaces are limited on event nights, so tell us early if several vehicles are coming.',verify_inline('/hotel-near-chevron-richmond/','Confirm whether work trucks, vans or trailers fit in the gated lot, any height/length limits, and how many vehicles per room.')]),
       ('Check-in and what to expect',['Check-in is at 3 PM and check-out is at 11 AM. We use self check-in, and your arrival details are sent on the day you arrive. The hotel is near the rail line, so you may hear trains. Earplugs are provided. It is a non-smoking hotel.']),
@@ -556,7 +668,7 @@ def seo_all():
       ('Carriage House studios and suite',['The Carriage House (30 Railroad Ave) has five rooms, 101 to 105. Rooms 101 to 104 are full studios, set up like modern studio apartments, with a queen bed, a dining area, a kitchen with all kitchenware included, a microwave, a mini-fridge, a Keurig, Wi-Fi and cable TV. Room 105 is a one-bedroom suite with a king bed, a living room with a sofa bed and a kitchen, and sleeps four.',
        'Room 101 also has a small office area with a desk. Room 102 is our ADA room. Dogs are welcome in the Carriage House; a pet fee applies.']),
       ('Other rooms for longer stays',['The Annex (36 Railroad Ave) has three rooms, 201 to 203. Annex Suite 201 sleeps four, with a living area, a small dining area and a kitchenette. Rooms 202 and 203 each have a queen bed and a small desk area. The Historic Hotel (10 Cottage Ave) has seven named rooms and suites, but the full kitchens are in the Carriage House.',verify_inline('/extended-stay-richmond-ca/','Confirm the Historic rooms and Annex 202/203 have no kitchen beyond a mini-fridge (old site lists mini-fridge/Keurig only).')]),
-      ('Practical details',['Check-in is at 3 PM and check-out is at 11 AM, with self check-in. Arrival details are sent on the day of arrival. Guests park in our gated lot at 21 Washington Ave; spaces are limited on event nights. Carriage House suites have a discounted rate on stays of five nights or more. Business, nonprofit and group rates are available on request.',
+      ('Practical details',['Check-in is at 3 PM and check-out is at 11 AM, with self check-in. Arrival details are sent on the day of arrival. Guests park in our gated lot at 21 Washington Ave; spaces are limited on event nights. Business, nonprofit and group rates are available on request.',
        'The hotel is near the rail line and earplugs are provided. Point Richmond is a walkable village-style community with easy access to the Bay Area.']),
      ],
      ['Weekly/monthly rate structure, minimum stay and deposit terms.','Housekeeping frequency and linen change for long stays; laundry access (not stated on the old site).','Whether utilities/Wi-Fi are included in long-stay quotes (Wi-Fi listed as a room feature).','Any local lodging-tax rules that change after 30 days, if the owner wants to mention them.'],
@@ -594,25 +706,26 @@ def seo_all():
      'Historic hotel in Point Richmond','A 1911 red brick hotel with seven named rooms and a restaurant on the main floor.',
      [('A 1911 hotel, still doing its job',['The Hotel Mac was built in 1911 as the Colonial Hotel and is listed in the National Register of Historic Buildings. The three-story red brick building sits in the heart of Point Richmond, a quaint village-style community with easy access to the Bay Area. It serves as a hotel again, in the role it was built for.']),
       ('A little history',['Early guests were diners and boarders, many working at Standard Oil. In the 1930s, M.V. McAfee, a former manager of the Claremont Hotel, bought it and renamed it Hotel Mac. A fire closed it in 1971. In 1978, a group formed to reopen it and restore it to its original state, including replacing the stained-glass windows and restocking the wine cellar. Read the full <a href="/about/">history of the Hotel Mac</a>.']),
-      ('The named rooms',['The Historic Hotel has seven rooms, 301 to 307, each with its own name: <a href="/accommodation/the-bellows-suite/">the Bellows Suite</a>, <a href="/accommodation/the-hms-wanderer/">the HMS Wanderer</a>, <a href="/accommodation/the-country-garden/">the Country Garden</a>, <a href="/accommodation/the-coventry/">the Coventry</a>, <a href="/accommodation/the-highcliff/">the Highcliff</a>, <a href="/accommodation/the-raffles/">the Raffles</a> and <a href="/accommodation/the-tally-ho-suite/">the Tally Ho Suite</a>. Rooms have robes, a mini-fridge, cable TV, Wi-Fi and a safe for valuables. The building has an elevator. Rooms 301 and 303 have working fireplaces.',verify_inline('/historic-hotel-point-richmond/','Historic room numbers (Bellows 301 ... Tally Ho 307) come from the build brief. Confirm.')]),
+      ('The named rooms',['The Historic Hotel has seven rooms, 301 to 307, each with its own name: <a href="/accommodation/the-bellows-suite/">the Bellows Suite</a>, <a href="/accommodation/the-hms-wanderer/">the HMS Wanderer</a>, <a href="/accommodation/the-country-garden/">the Country Garden</a>, <a href="/accommodation/the-coventry/">the Coventry</a>, <a href="/accommodation/the-highcliff/">the Highcliff</a>, <a href="/accommodation/the-raffles/">the Raffles</a> and <a href="/accommodation/the-tally-ho-suite/">the Tally Ho Suite</a>. Rooms have robes, a mini-fridge, cable TV, Wi-Fi and a safe for valuables. The building has an elevator. Rooms 301, 302, 303 and 307 have working fireplaces.']),
       ('What to expect in the rooms',['Most Historic rooms have a queen bed and a sitting area, and several have a vaulted window. The Raffles and the Tally Ho Suite have an office area with a desk. The Bellows Suite and the Tally Ho Suite have a king bed, a living room with a sofa bed and pocket doors, and sleep four. Every full bath has a bathtub and shower, and the Tally Ho Suite also has a Jacuzzi tub.']),
       ('Restaurant downstairs',['BiancoVerde is on the main floor of the Historic Hotel. It is run by a separate business, so call <a href="'+BV_TEL+'" data-track="call_click" data-loc="page">'+BV_PHONE+'</a> for hours and reservations.']),
       ('Good to know',['The Annex (201&ndash;203) and the Carriage House (101&ndash;105) are separate buildings on Railroad Ave. If you want the historic building itself, choose a room numbered 301&ndash;307. Check-in is at 3 PM, with self check-in. The hotel is near the rail line, so you may hear trains; earplugs are provided.']),
      ],
-     ['Any additional history (current ownership, renovation dates, National Register listing details) the owner wants stated.','Historic room numbers mapping (see room pages).','Whether the building has any accessibility limits beyond the elevator (not stated).'],
+     ['Any additional history (current ownership, renovation dates, National Register listing details) the owner wants stated.','Whether the building has any accessibility limits beyond the elevator (not stated).'],
      [('/about/','About &amp; history'),('/restaurant/','Restaurant'),('/fireplace-rooms-bay-area/','Fireplace rooms')]+COMMON_REL[:1],
-     og='the-hotel-mac',imgs=['bar-10','roomhighcliff1'])
+     og='the-hotel-mac',imgs=['the-hotel-mac','roomhighcliff1'])
     # 6 Fireplace
-    seo_page('/fireplace-rooms-bay-area/','Fireplace Rooms Bay Area | The Hotel Mac & Suites','Two rooms at the historic Hotel Mac have working fireplaces: the Bellows Suite (301) and the Country Garden (303). Point Richmond.',
-     'Fireplace rooms in the Bay Area','Two rooms with working fireplaces, in a 1911 Point Richmond hotel.',
-     [('Two rooms with working fireplaces',['If you want a fireplace on your stay, the Hotel Mac has two rooms with working fireplaces: room 301 and room 303. Both are in the Historic Hotel at 10 Cottage Ave in Point Richmond. No other room at the hotel has a working fireplace, so please choose one of these two if a fireplace matters to you.']),
+    seo_page('/fireplace-rooms-bay-area/','Fireplace Rooms Bay Area | The Hotel Mac & Suites','Four rooms at the historic Hotel Mac have working fireplaces: Bellows (301), HMS Wanderer (302), Country Garden (303) and Tally Ho (307). Point Richmond.',
+     'Fireplace rooms in the Bay Area','Four rooms with working fireplaces, in a 1911 Point Richmond hotel.',
+     [('Four rooms with working fireplaces',['If you want a fireplace on your stay, the Hotel Mac has four rooms with working fireplaces: rooms 301, 302, 303 and 307. All four are in the Historic Hotel at 10 Cottage Ave in Point Richmond.']),
       ('The Bellows Suite, room 301',['<a href="/accommodation/the-bellows-suite/">The Bellows Suite</a> sleeps four. The king bed can be separated from the living area with pocket doors, and the living room has a sofa bed and a fireplace. The full bath has a bathtub and shower. There is also a microwave, a mini-fridge and a Keurig.']),
+      ('The HMS Wanderer, room 302',['<a href="/accommodation/the-hms-wanderer/">The HMS Wanderer</a> sleeps two, with a queen bed and a sitting area next to a working fireplace. The full bath has a bathtub and shower, and the room has a mini-fridge and a Keurig.']),
       ('The Country Garden, room 303',['<a href="/accommodation/the-country-garden/">The Country Garden</a> sleeps two, with a queen bed and a sitting area next to the fireplace. The full bath has a bathtub and shower, and the room has a mini-fridge and a Keurig.']),
-      ('Which one to choose',['Choose the Bellows Suite if you are up to four people, or want a separate living room: it sleeps four. Choose the Country Garden for two people who want a sitting area by the fire. Both are in the 1911 Historic Hotel, and the building has an elevator.']),
-      ('A note on other rooms',['The HMS Wanderer has a fireplace that is decorative only. If you want a fire to sit by, book 301 or 303.',verify_inline('/fireplace-rooms-bay-area/','Confirm the fuel/type of the working fireplaces (gas or wood), any seasonal restrictions, and whether the Tally Ho Suite fireplace (shown on the old site) is working or decorative.')]),
-      ('Booking and arrival',['Use the button below to check availability, then look for the Bellows Suite or the Country Garden, or call or text and we will check for you. Check-in is at 3 PM, check-out is at 11 AM, with self check-in. Gated guest parking is at 21 Washington Ave. The hotel is near the rail line, so you may hear trains; earplugs are provided.']),
+      ('The Tally Ho Suite, room 307',['<a href="/accommodation/the-tally-ho-suite/">The Tally Ho Suite</a> sleeps four. The king bed can be separated from the living area with pocket doors, and the living room has a sofa bed and a fireplace. There is a small office area with a desk, and the bath has a Jacuzzi tub and a large separate glass shower.']),
+      ('Which one to choose',['Choose the Bellows Suite or the Tally Ho Suite if you are up to four people, or want a separate living room. Choose the HMS Wanderer or the Country Garden for two people who want a sitting area by the fire. All four are in the 1911 Historic Hotel, and the building has an elevator.']),
+      ('Booking and arrival',['Use the button below to check availability and look for the room you want, or call or text and we will check for you. Check-in is at 3 PM, check-out is at 11 AM, with self check-in. Gated guest parking is at 21 Washington Ave. The hotel is near the rail line, so you may hear trains; earplugs are provided.']),
      ],
-     ['Fireplace type (gas/wood) and any rules for guests.','Whether the booking engine lists rooms by name so guests can pick 301 or 303 directly.','Tally Ho Suite (307) fireplace status.'],
+     ['Fireplace type (gas/wood) and any rules for guests.'],
      [('/historic-hotel-point-richmond/','Historic hotel in Point Richmond'),('/rooms/','All rooms')]+COMMON_REL[1:],
      og='roombellows-1',imgs=['roombellows-1','roomcountrygarden'])
     # 7 Dog
@@ -620,7 +733,7 @@ def seo_all():
      'Dog-friendly hotel in Point Richmond','Dogs are welcome in the five Carriage House rooms. Please call or text first.',
      [('Where dogs can stay',['Dogs are allowed only in the Carriage House rooms, 101 to 105, at 30 Railroad Ave. They are not allowed in the Historic Hotel building. A pet fee applies. Please call or text before you book so we can confirm the details with you.',f'{contactline("page")}']),
       ('The Carriage House',['The Carriage House is a separate building from the main hotel. Rooms 101 to 104 are full studios set up like modern studio apartments, each with a queen bed, a dining area, a kitchen with all kitchenware included, a microwave, a mini-fridge, Wi-Fi and cable TV. Room 105 is a one-bedroom suite with a king bed and a sofa bed that sleeps four. Room 102 is our ADA room.',
-       'A kitchen can make a stay with a dog easier, and the studios suit longer stays too. Carriage House suites have a discounted rate on stays of five nights or more.',verify_inline('/dog-friendly-hotel-point-richmond/','Pet fee amount, maximum number/size of dogs, breed restrictions, whether dogs may be left alone in rooms, and the service-animal policy. Only "dogs allowed in Carriage House only, a pet fee applies" is confirmed.')]),
+       'A kitchen can make a stay with a dog easier, and the studios suit longer stays too.',verify_inline('/dog-friendly-hotel-point-richmond/','Pet fee amount, maximum number/size of dogs, breed restrictions, whether dogs may be left alone in rooms, and the service-animal policy. Only "dogs allowed in Carriage House only, a pet fee applies" is confirmed.')]),
       ('Choosing a room',['Room 101 has a small office area with a desk. Room 102 is the ADA room, with an accessible shower and bench. Rooms 103 and 104 are studios with a queen bed, a dining area and a kitchen. Room 105 is the one-bedroom suite with a king bed, a living room with a sofa bed and a kitchen. Tell us which you would like when you call or text, and mention your dog.']),
       ('Getting here',['Guests park in our gated lot at 21 Washington Ave, with limited spaces on event nights. Check-in is at 3 PM and check-out is at 11 AM, with self check-in; arrival details are sent on the day of arrival. Because the Carriage House and the Historic Hotel are different buildings, your message will tell you where to go.']),
       ('Good to know',['The hotel is near the rail line, so you may hear trains. Earplugs are provided. The Hotel Mac is a non-smoking hotel. BiancoVerde, the restaurant in the Historic Hotel building, is run by a separate business.']),
@@ -633,6 +746,26 @@ def verify_inline(path,msg):
     return verify(path,msg)
 
 # =============== 404 ===============
+def privacy():
+    REWRITES.append('Privacy page (/privacy/) is new and written in plain language from how the site is built (Google Tag Manager / Google Analytics, optional Meta Pixel). Not legal advice.')
+    body=pagehero('Privacy','What this website collects, why, and how to opt out.','Privacy')+f'''<section><div class="wrap narrow prose">
+<h2>What we collect</h2>
+<p>This website uses Google Tag Manager to run Google Analytics. These tools record which pages are viewed, how visitors reached the site (for example from a search or an ad), the device and browser used, and approximate location. They also record when someone selects the booking button or taps to call, text or email the hotel.</p>
+<p>When we turn it on, the site also uses the Meta Pixel (Facebook and Instagram). It records page views and the same booking, call, text and email actions, and may share them with Meta so we can measure our ads and show our ads to people who may be interested in the hotel.</p>
+<p>These tools use cookies or similar technology. We do not collect payment details on this website. Reservations are made on our reservation system (OnRes), which has its own privacy practices.</p>
+<h2>Why we use it</h2>
+<p>We use this information to measure visits and bookings and to understand which pages and ads help guests find us. We do not sell your information for money.</p>
+<h2>How to opt out</h2>
+<ul><li>Change your browser settings to block or delete cookies, or use a browser or extension that blocks trackers.</li>
+<li>Install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>.</li>
+<li>Adjust your ad settings with Meta at <a href="https://www.facebook.com/adpreferences" rel="noopener">facebook.com/adpreferences</a>.</li></ul>
+<h2>California residents</h2>
+<p>If you live in California, you have the right to opt out of the sharing of your personal information for advertising, and to ask what we hold about you. To make a request, email {mail(EMAIL,"page")}.</p>
+<h2>Contact</h2>
+<p>Questions about this page: {mail(EMAIL,"page")}. Last updated November 30, 2026.</p>
+</div></section>'''
+    page('/privacy/','Privacy | The Hotel Mac & Suites','How the Hotel Mac website uses analytics and advertising tools, and how to opt out.',body)
+
 def notfound():
     body=pagehero('Page not found','That page has moved or does not exist. Try one of these.','404')+f'<section><div class="wrap narrow prose"><ul><li><a href="/rooms/">Rooms &amp; suites</a></li><li><a href="/contact-directions/">Contact &amp; directions</a></li><li><a href="/">Home</a></li></ul><div class="btn-row">{book("Check availability","page")}</div></div></section>'
     page('/404.html','Page Not Found | The Hotel Mac & Suites','The page you were looking for was not found. Find rooms, directions and booking at the Hotel Mac in Point Richmond.',body,sitemap=False)
@@ -668,7 +801,7 @@ Links are root-absolute (`/rooms/`), so serve the folder at the root of a host o
 
 ## Tracking
 
-GTM container `GTM-58499MVM` on every page. `dataLayer.push({site_version:'new-2026'})` runs before GTM. Booking links carry `data-track="booking_click"`; `tel:`/`sms:`/`mailto:` carry `call_click`/`text_click`/`email_click`, each with a `link_location` (`hero`, `nav`, `room`, `sticky`, `footer`, `page`). `utm_*` parameters in the page URL (kept for the browser session) are appended to booking-engine links.
+Meta Pixel is off until `META_PIXEL_ID` is set in the build script (then it loads after the dataLayer push and before GTM, and `main.js` sends `InitiateCheckout` and `Contact` events). GTM container `GTM-58499MVM` on every page. `dataLayer.push({site_version:'new-2026'})` runs before GTM. Booking links carry `data-track="booking_click"`; `tel:`/`sms:`/`mailto:` carry `call_click`/`text_click`/`email_click`, each with a `link_location` (`hero`, `nav`, `room`, `sticky`, `footer`, `page`). `utm_*` parameters in the page URL (kept for the browser session) are appended to booking-engine links.
 
 ## Launch checklist
 
@@ -677,7 +810,8 @@ GTM container `GTM-58499MVM` on every page. `dataLayer.push({site_version:'new-2
 3. Point `thehotelmac.com` / `www` DNS at the new host and confirm HTTPS works.
 4. Add redirects on the host if any old WordPress URLs outside this site map are still linked (old `/page/2/` and `/page/3/` blog pagination were not rebuilt).
 5. In GTM Preview, confirm the container loads, `site_version = new-2026` is in the dataLayer, and `booking_click`, `call_click`, `text_click`, `email_click` fire.
-6. Submit `https://www.thehotelmac.com/sitemap.xml` in Google Search Console and check the booking links open the OnRes engine.
+6. Set `META_PIXEL_ID` in `build/build.py`, rebuild, verify with Meta Pixel Helper; mark `InitiateCheckout` and `Contact` as conversion events in Events Manager.
+7. Submit `https://www.thehotelmac.com/sitemap.xml` in Google Search Console and check the booking links open the OnRes engine.
 '''
 
 if __name__=='__main__':
@@ -685,13 +819,11 @@ if __name__=='__main__':
     for d in os.listdir(ROOT):
         if d in ('styles.css','main.js','images'): continue
         p=os.path.join(ROOT,d); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-    VERIFY.append(('/accommodation/ (Historic rooms)','Room numbers for the Historic rooms (Bellows 301, HMS Wanderer 302, Country Garden 303, Coventry 304, Highcliff 305, Raffles 306, Tally Ho 307) come from the build brief, not from the old site. Confirm the mapping, and which room is which in the booking engine.'))
-    VERIFY.append(('Site-wide','Working fireplaces are stated as rooms 301 and 303 only (owner facts). Old site also listed a fireplace in the Tally Ho Suite; removed from copy.'))
     VERIFY.append(('Site-wide','"Free parking" appears in room facts (old site). Owner facts only say there is a gated guest lot at 21 Washington Ave with limited spaces on event nights; confirm whether parking is free.'))
     VERIFY.append(('Site-wide','Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site\'s promo-code field is not carried over.'))
     home(); rooms_index()
     for i,r in enumerate(ROOMS): room_page(i,r)
-    about(); restaurant(); around(); gallery(); contact(); seo_all(); notfound()
+    privacy(); about(); restaurant(); around(); gallery(); contact(); seo_all(); notfound()
     PAGES.sort()
     write_support()
     # remove unused images
@@ -708,9 +840,9 @@ if __name__=='__main__':
         if (p,m) in seen: continue
         seen.add((p,m)); vl.append(f'- `{p}`: {m}')
     review='# REVIEW: items for the owner before launch\n\nGenerated with the site build. Everything below is something the build could not confirm, rewrote, or skipped.\n\n## 1. VERIFY items (also marked as `<!-- VERIFY: ... -->` in the HTML)\n\n'+'\n'.join(vl)
-    review+='\n\n## 2. Copy rewritten from the old site\n\n'+'\n'.join(f'- {x}' for x in REWRITES)
+    review+='\n\n## 1b. Privacy page\n\n- `/privacy/` is a plain-language draft. Owner/counsel should review it before launch, especially the California opt-out wording, and update it when the Meta Pixel ID is switched on.\n\n## 2. Copy rewritten from the old site\n\n'+'\n'.join(f'- {x}' for x in REWRITES)
     review+='\n- Room descriptions: lightly reworded from the old room pages (facts unchanged, "Please note: located in a building adjacent" replaced with the building and address from the owner facts). Room facts lists are taken from each old page\'s "Room Facilities" and description.\n- Old homepage and Rooms-page text is not reused as-is; cards use the old room summaries, shortened.'
-    review+='\n\n## 3. Photos: ownership and quality\n\n- Bar/restaurant photos (`bar*.jpg`, used on Restaurant, Gallery and a few pages) date from 2017 and show the former restaurant operation, including an identifiable patron at the bar. BiancoVerde is now a separate business: confirm the hotel owns/may use these photos and that the interior still looks like this. Not used in schema. Images of people were not checked for releases.\n- The Hotel Mac exterior/sign photos and room photos look like the hotel\'s own professional shots; no stock-looking images were found. Ownership was not verifiable from the crawl.\n- **Low-resolution photos (only a 300px thumbnail was present in the crawl, so they look soft when enlarged):** '+', '.join(f'`{x}`' for x in low)+'. These affect the room pages for Tally Ho Suite, Raffles, Annex 202, Annex 203 and Carriage House 101 to 105. Re-crawl or get originals from the owner; replace the files in `images/` (see `README.md` for sizes) by swapping the WebP files (one 800px and one 1600px version per photo, same file names).\n- The crawl also lacked the larger versions of other photos the old gallery linked to (Tally Ho, Raffles, Annex 202/203 originals). The new Gallery only uses what was available.\n- Alt text was written from what each photo appears to show; please skim for accuracy. The Tally Ho photo appears to show a fireplace; its alt text does not mention one.'
+    review+='\n\n## 3. Photos: ownership and quality\n\n- Restaurant photos: owner wants new photos; add current BiancoVerde photos once supplied (with the tenant\'s permission). The 2017 bar/restaurant photos are no longer used and were removed from `images/`.\n- The Hotel Mac exterior/sign photos and room photos look like the hotel\'s own professional shots; no stock-looking images were found. Ownership was not verifiable from the crawl.\n- Low-resolution photos: fixed. Full-size originals were fetched from the live site on 2026-11-30.\n- Alt text was written from what each photo appears to show; please skim for accuracy. Room numbers (Bellows 301, HMS Wanderer 302, Country Garden 303, Coventry 304, Highcliff 305, Raffles 306, Tally Ho 307) were confirmed by the owner by the fireplace match. All four fireplaces (301, 302, 303, 307) work, confirmed by the owner. There is no Carriage House discount for stays of five nights or more (owner confirmed); none appears on the site.'
     review+='\n\n## 4. Skipped or not done\n\n- `/page/2/` and `/page/3/` (blog pagination on the old site) not rebuilt, per spec.\n- No booking widget on the site: every "Check availability" button links to the OnRes booking engine (`https://www.onressystems.com/reservations/?property=The-Hotel-Mac`), so there are no date pickers or promo-code fields.\n- No embedded Google Map (speed); a "Open in Google Maps" link is used and a schematic SVG shows the three buildings.\n- No ratings, reviews or awards anywhere, and no rates, drive times or distances (each is a VERIFY item above).\n- Old restaurant phone (510) 374-6511, restaurant address (50 Washington Avenue) and the old email-protection markup were not used. The old Contact page also listed hotel phone 510-253-5088 (kept) and email (replaced with info@thehotelmac.com).\n- Old site slider, WooCommerce, WordPress scripts, shortcodes and tracking were not carried over, except GTM-58499MVM.\n- Redirects: not needed for this site map; if the old site had other URLs (attachments, feeds, `?s=` searches), add redirects at the host.\n'
     open(f'{ROOT}/REVIEW.md','w').write(review)
     print('pages',len(PAGES),'verify',len(vl),'removed imgs',removed)

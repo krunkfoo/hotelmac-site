@@ -20,7 +20,7 @@
   var utm = {};
   try {
     var q = new URLSearchParams(w.location.search), has = false;
-    q.forEach(function (v, k) { if (/^utm_/i.test(k)) { utm[k] = v; has = true; } });
+    q.forEach(function (v, k) { if (/^utm_/i.test(k) || k.toLowerCase() === 'fbclid') { utm[k] = v; has = true; } });
     if (has) { w.sessionStorage.setItem('hm_utm', JSON.stringify(utm)); }
     else { var s = w.sessionStorage.getItem('hm_utm'); if (s) utm = JSON.parse(s) || {}; }
   } catch (e) { /* storage may be blocked; fine */ }
@@ -44,6 +44,13 @@
       link_location: a.getAttribute('data-loc') || 'page',
       link_url: a.getAttribute('href')
     });
+    if (typeof w.fbq === 'function') {
+      var ev = a.getAttribute('data-track'), loc = a.getAttribute('data-loc') || 'page';
+      if (ev === 'booking_click') w.fbq('track', 'InitiateCheckout', { content_name: 'Hotel Mac booking engine', link_location: loc });
+      else if (ev === 'call_click') w.fbq('track', 'Contact', { method: 'call' });
+      else if (ev === 'text_click') w.fbq('track', 'Contact', { method: 'text' });
+      else if (ev === 'email_click') w.fbq('track', 'Contact', { method: 'email' });
+    }
   });
 
   // Gallery lightbox

@@ -4,17 +4,15 @@ Generated with the site build. Everything below is something the build could not
 
 ## 1. VERIFY items (also marked as `<!-- VERIFY: ... -->` in the HTML)
 
-- `/accommodation/ (Historic rooms)`: Room numbers for the Historic rooms (Bellows 301, HMS Wanderer 302, Country Garden 303, Coventry 304, Highcliff 305, Raffles 306, Tally Ho 307) come from the build brief, not from the old site. Confirm the mapping, and which room is which in the booking engine.
-- `Site-wide`: Working fireplaces are stated as rooms 301 and 303 only (owner facts). Old site also listed a fireplace in the Tally Ho Suite; removed from copy.
 - `Site-wide`: "Free parking" appears in room facts (old site). Owner facts only say there is a gated guest lot at 21 Washington Ave with limited spaces on event nights; confirm whether parking is free.
 - `Site-wide`: Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site's promo-code field is not carried over.
-- `/rooms/`: Old site says Carriage House suites have a discounted rate on stays of five nights or more. Confirm this still applies and whether to keep the sentence.
+- `/contact-directions/`: Illustrated map: exact positions of Annex and Carriage House on the Washington/Railroad block (Carriage House, 30, drawn slightly north of the Annex, 36). Drawn from a satellite view; check the placement.
+- `/contact-directions/`: Illustrated map: exact position of the gated guest lot at 21 Washington Ave on the Washington side of the Annex / Carriage House block. Check the placement.
 - `/accommodation/the-bellows-suite/`: "Free parking" is carried over from the old site. Confirm guests still park free in the gated lot.
-- `/accommodation/the-tally-ho-suite/`: Tally Ho Suite: old site lists a fireplace, but the owner facts say only rooms 301 and 303 have working fireplaces. Fireplace removed from copy; the room photo appears to show one. Confirm whether it works.
 - `/accommodation/annex-one/`: Annex 201: old site says both "Outdoor Patio" and "Rooftop Deck", and lists both a glass/oversized shower and a full bath with tub. Outdoor space and bathroom details left out of the copy until confirmed.
 - `/accommodation/annex-two/`: Annex 202: the old rooms page says "oversized shower", the room page says "glass shower". Used "glass shower"; confirm.
 - `/accommodation/annex-three/`: Annex 203: same shower wording conflict as Annex 202 (oversized vs glass). Used "glass shower"; confirm.
-- `/accommodation/the-carriage-house-101/`: Carriage House rooms: kitchenware, kitchen and "discounted rate on stays of five nights or more" are carried over from the old site; confirm still accurate.
+- `/accommodation/the-carriage-house-101/`: Carriage House rooms: kitchenware and kitchen are carried over from the old site; confirm still accurate.
 - `/accommodation/the-carriage-house-102/`: Carriage House 102: old site shows both "Outdoor Patio" and "Rooftop Deck" on some Carriage House rooms; outdoor space left out of the copy. Also confirm ADA features beyond the accessible shower with bench, and service-animal wording (old site: ADA/Service Pet compliant room).
 - `/accommodation/carriage-house-103/`: Carriage House 103: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.
 - `/accommodation/carriage-house-105/`: Carriage House 105: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.
@@ -44,23 +42,22 @@ Generated with the site build. Everything below is something the build could not
 - `/group-rooms-east-bay/`: Full-hotel buyout availability and rate.
 - `/group-rooms-east-bay/`: Cancellation/deposit terms for group blocks.
 - `/group-rooms-east-bay/`: Whether the restaurant takes group bookings (page only gives its phone).
-- `/historic-hotel-point-richmond/`: Historic room numbers (Bellows 301 ... Tally Ho 307) come from the build brief. Confirm.
 - `/historic-hotel-point-richmond/`: Any additional history (current ownership, renovation dates, National Register listing details) the owner wants stated.
-- `/historic-hotel-point-richmond/`: Historic room numbers mapping (see room pages).
 - `/historic-hotel-point-richmond/`: Whether the building has any accessibility limits beyond the elevator (not stated).
-- `/fireplace-rooms-bay-area/`: Confirm the fuel/type of the working fireplaces (gas or wood), any seasonal restrictions, and whether the Tally Ho Suite fireplace (shown on the old site) is working or decorative.
 - `/fireplace-rooms-bay-area/`: Fireplace type (gas/wood) and any rules for guests.
-- `/fireplace-rooms-bay-area/`: Whether the booking engine lists rooms by name so guests can pick 301 or 303 directly.
-- `/fireplace-rooms-bay-area/`: Tally Ho Suite (307) fireplace status.
 - `/dog-friendly-hotel-point-richmond/`: Pet fee amount, maximum number/size of dogs, breed restrictions, whether dogs may be left alone in rooms, and the service-animal policy. Only "dogs allowed in Carriage House only, a pet fee applies" is confirmed.
 - `/dog-friendly-hotel-point-richmond/`: Pet fee amount and whether it is per night or per stay.
 - `/dog-friendly-hotel-point-richmond/`: Number/size/breed limits for dogs.
 - `/dog-friendly-hotel-point-richmond/`: Service animal policy wording (old site says room 102 is "ADA/Service Pet compliant").
 - `/dog-friendly-hotel-point-richmond/`: Nearby dog walking spots (nothing stated; none added).
 
+## 1b. Privacy page
+
+- `/privacy/` is a plain-language draft. Owner/counsel should review it before launch, especially the California opt-out wording, and update it when the Meta Pixel ID is switched on.
+
 ## 2. Copy rewritten from the old site
 
-- Tally Ho Suite: fireplace mention removed from the description and facts (owner facts: only 301 and 303 have working fireplaces).
+- Privacy page (/privacy/) is new and written in plain language from how the site is built (Google Tag Manager / Google Analytics, optional Meta Pixel). Not legal advice.
 - About: history text lightly edited from the old About page. Dropped the sentences about the restaurant having "new owners" and its "seasonal menus / full bar" (restaurant is now a separate business; spec says no menu claims). Kept the 1911, McAfee, Duncan Hines, 1971 fire and 1978 reopening history as stated.
 - Restaurant: old page text (re-open announcement, "fine Italian cuisine", changing menu) replaced with a short neutral intro. No hours or menu stated. Old phone (510) 374-6511 replaced with (510) 292-5991. Old restaurant address (50 Washington Avenue) not used.
 - Around Town: the old page had one sentence and a link to pointrichmond.com. New page uses that link plus facts from About and the spec only; it is deliberately short.
@@ -70,11 +67,10 @@ Generated with the site build. Everything below is something the build could not
 
 ## 3. Photos: ownership and quality
 
-- Bar/restaurant photos (`bar*.jpg`, used on Restaurant, Gallery and a few pages) date from 2017 and show the former restaurant operation, including an identifiable patron at the bar. BiancoVerde is now a separate business: confirm the hotel owns/may use these photos and that the interior still looks like this. Not used in schema. Images of people were not checked for releases.
+- Restaurant photos: owner wants new photos; add current BiancoVerde photos once supplied (with the tenant's permission). The 2017 bar/restaurant photos are no longer used and were removed from `images/`.
 - The Hotel Mac exterior/sign photos and room photos look like the hotel's own professional shots; no stock-looking images were found. Ownership was not verifiable from the crawl.
-- Low-resolution photos: fixed. Full-size originals for Tally Ho, Raffles, Annex 202/203 and Carriage House 101-105 were fetched from the live site on 2026-11-30.
-- The crawl also lacked the larger versions of other photos the old gallery linked to (Tally Ho, Raffles, Annex 202/203 originals). The new Gallery only uses what was available.
-- Alt text was written from what each photo appears to show; please skim for accuracy. The Tally Ho photo appears to show a fireplace; its alt text does not mention one.
+- Low-resolution photos: fixed. Full-size originals were fetched from the live site on 2026-11-30.
+- Alt text was written from what each photo appears to show; please skim for accuracy. Room numbers (Bellows 301, HMS Wanderer 302, Country Garden 303, Coventry 304, Highcliff 305, Raffles 306, Tally Ho 307) were confirmed by the owner by the fireplace match. All four fireplaces (301, 302, 303, 307) work, confirmed by the owner. There is no Carriage House discount for stays of five nights or more (owner confirmed); none appears on the site.
 
 ## 4. Skipped or not done
 

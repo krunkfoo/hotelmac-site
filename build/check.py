@@ -42,6 +42,8 @@ def resolve(href):
     p=os.path.join(ROOT,u.lstrip('/'))
     if u.endswith('/'): p=os.path.join(p,'index.html')
     return p
+_m=re.search(r'^META_PIXEL_ID\s*=\s*"([^"]*)"',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build.py')).read(),re.M)
+META_ID=_m.group(1) if _m else ''
 parsed={}
 for rel,fp in sorted(pages.items()):
     s=open(fp).read(); p=P(); p.feed(s); parsed[rel]=p
@@ -59,6 +61,10 @@ for rel,p in parsed.items():
     if 'GTM-58499MVM' not in s or s.count('GTM-58499MVM')<2: F(f'{rel}: GTM missing')
     if s.find("site_version: 'new-2026'")<0 or s.find("site_version: 'new-2026'")>s.find('googletagmanager.com/gtm.js'): F(f'{rel}: site_version order')
     if 'og:title' not in s: F(f'{rel}: no OG')
+    if not META_ID and 'fbq(' in s: F(f'{rel}: fbq present but META_PIXEL_ID empty')
+    if META_ID and (s.find('fbq(')<0 or s.find('fbq(')<s.find("site_version: 'new-2026'") or s.find('fbq(')>s.find('googletagmanager.com/gtm.js')): F(f'{rel}: pixel order')
+    if rel!='404.html' or True:
+        if 'href="/privacy/"' not in s: F(f'{rel}: footer lacks /privacy/ link')
     for a in p.links:
         h=a['href']
         if 'onressystems' in h and a.get('data-track')!='booking_click': F(f'{rel}: booking link lacks data-track')
@@ -95,7 +101,7 @@ for sl in seo:
     n=len(parsed[f'{sl}/index.html'].words)
     if not 350<=n<=450+90: F(f'{sl}: words {n}')
 # required paths
-req=['index.html','about/index.html','rooms/index.html','restaurant/index.html','around-town/index.html','gallery/index.html','contact-directions/index.html','404.html']+[f'{s}/index.html' for s in seo]
+req=['index.html','about/index.html','rooms/index.html','restaurant/index.html','around-town/index.html','gallery/index.html','contact-directions/index.html','404.html','privacy/index.html']+[f'{s}/index.html' for s in seo]
 req+=[f'accommodation/{s}/index.html' for s in 'annex-one annex-two annex-three the-carriage-house-101 the-carriage-house-102 carriage-house-103 carriage-house-104 carriage-house-105 the-bellows-suite the-hms-wanderer the-country-garden the-coventry the-highcliff the-raffles the-tally-ho-suite'.split()]
 for r in req:
     if r not in pages: F(f'missing page {r}')

@@ -22,7 +22,7 @@ Links are root-absolute (`/rooms/`), so serve the folder at the root of a host o
 
 ## Tracking
 
-GTM container `GTM-58499MVM` on every page. `dataLayer.push({site_version:'new-2026'})` runs before GTM. Booking links carry `data-track="booking_click"`; `tel:`/`sms:`/`mailto:` carry `call_click`/`text_click`/`email_click`, each with a `link_location` (`hero`, `nav`, `room`, `sticky`, `footer`, `page`). `utm_*` parameters in the page URL (kept for the browser session) are appended to booking-engine links.
+Meta Pixel is off until `META_PIXEL_ID` is set in the build script (then it loads after the dataLayer push and before GTM, and `main.js` sends `InitiateCheckout` and `Contact` events). GTM container `GTM-58499MVM` on every page. `dataLayer.push({site_version:'new-2026'})` runs before GTM. Booking links carry `data-track="booking_click"`; `tel:`/`sms:`/`mailto:` carry `call_click`/`text_click`/`email_click`, each with a `link_location` (`hero`, `nav`, `room`, `sticky`, `footer`, `page`). `utm_*` parameters in the page URL (kept for the browser session) are appended to booking-engine links.
 
 ## Launch checklist
 
@@ -34,4 +34,5 @@ Sitemap: https://www.thehotelmac.com/sitemap.xml
 3. Point `thehotelmac.com` / `www` DNS at the new host and confirm HTTPS works.
 4. Add redirects on the host if any old WordPress URLs outside this site map are still linked (old `/page/2/` and `/page/3/` blog pagination were not rebuilt).
 5. In GTM Preview, confirm the container loads, `site_version = new-2026` is in the dataLayer, and `booking_click`, `call_click`, `text_click`, `email_click` fire.
-6. Submit `https://www.thehotelmac.com/sitemap.xml` in Google Search Console and check the booking links open the OnRes engine.
+6. Set `META_PIXEL_ID` in `build/build.py`, rebuild, verify with Meta Pixel Helper; mark `InitiateCheckout` and `Contact` as conversion events in Events Manager.
+7. Submit `https://www.thehotelmac.com/sitemap.xml` in Google Search Console and check the booking links open the OnRes engine.
