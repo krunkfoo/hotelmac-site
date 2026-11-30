@@ -326,7 +326,7 @@ def faq_item(q,a,open_=False):
 FAQS=[
  ('Is the Hotel Mac one building?',f'<p>No. The hotel has 15 rooms across three buildings in Point Richmond: the Historic Hotel (rooms 301-307), the Annex (201-203, 36 Railroad Ave) and the Carriage House (101-105, 30 Railroad Ave). Your room page and your arrival message tell you which building you are in. See <a href="/contact-directions/#buildings">three buildings, one hotel</a>.</p>'),
  ('How does check-in work?',f'<p>Check-in is at 3 PM and check-out is at 11 AM. We use self check-in. Your arrival details (which building, which entrance and how to get in) are sent on the day of arrival. Questions before then? {contactline("faq")}</p>'),
- ('Where do I park?',f'<p>Guests park in our gated lot at 21 Washington Ave. Spaces are limited on event nights.</p>'),
+ ('Where do I park?',f'<p>Guests park in our gated lot at 21 Washington Ave. Plenty of street parking nearby too.</p>'),
  ('Are dogs allowed?',f'<p>Dogs are allowed only in the Carriage House rooms (101-105), not in the Historic Hotel building. A pet fee applies, so please call or text before you book. Room 102 is our ADA room. See the <a href="/dog-friendly-hotel-point-richmond/">dog-friendly page</a>.</p>'),
  ('Will I hear the trains?',f'<p>The hotel is near the rail line, so you may hear trains. We provide earplugs in the rooms. If a quiet night matters a lot to you, call or text us and we will help you choose a room.</p>'),
  ('Is there an elevator?',f'<p>Yes, the Historic Hotel building has an elevator.</p>'),
@@ -451,7 +451,7 @@ def buildings_section(h2tag='h2',link=True):
 <p class="lead">Hotel Mac is 15 rooms in three buildings, a short walk apart in Point Richmond. Your arrival message tells you exactly which door is yours.</p></div>
 <div class="buildings"><figure class="diagram">{map_svg()}<figcaption>Illustrated map. Tap an address for directions.</figcaption></figure>
 <div class="bcards">{cards}</div></div>
-<div class="pstrip"><p><span class="pbadge" aria-hidden="true">P</span><span><strong>Gated guest lot at 21 Washington Ave.</strong> Spaces are limited on event nights.</span></p><p>Arrival details for your building are sent on the day you arrive.{more}</p></div></div></section>'''
+<div class="pstrip"><p><span class="pbadge" aria-hidden="true">P</span><span><strong>Gated guest lot at 21 Washington Ave.</strong> Plenty of street parking nearby too.</span></p><p>Arrival details for your building are sent on the day you arrive.{more}</p></div></div></section>'''
 
 # =============== HOME ===============
 def home():
@@ -462,7 +462,7 @@ def home():
     why=f'''<section><div class="wrap"><div class="center"><p class="eyebrow">Why stay with us</p><h2>Easy to arrive, easy to settle in</h2><hr class="rule"></div>
 <div class="grid g4">
 <div class="feature"><h3>Walkable Point Richmond</h3><p>A quaint village-style community, within easy reach of the Bay Area. <a href="/around-town/">Around town</a></p></div>
-<div class="feature"><h3>Gated guest parking</h3><p>Our gated lot is at 21 Washington Ave. Spaces are limited on event nights.</p></div>
+<div class="feature"><h3>Gated guest parking</h3><p>Our gated lot is at 21 Washington Ave. Plenty of street parking nearby too.</p></div>
 <div class="feature"><h3>Restaurant downstairs</h3><p>BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Read more</a></p></div>
 <div class="feature"><h3>Self check-in</h3><p>Arrive from 3 PM. Your arrival details are sent on the day you arrive.</p></div>
 </div></div></section>'''
@@ -596,7 +596,7 @@ def around():
 <p>For what is happening around town, visit <a href="http://www.pointrichmond.com/" rel="noopener">pointrichmond.com</a>.</p>
 <h2>Close to the hotel</h2>
 <ul><li><strong>Dinner downstairs.</strong> BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Restaurant details</a></li>
-<li><strong>Parking.</strong> Our gated guest lot is at 21 Washington Ave. Spaces are limited on event nights.</li>
+<li><strong>Parking.</strong> Our gated guest lot is at 21 Washington Ave. Plenty of street parking nearby too.</li>
 <li><strong>Getting here.</strong> <a href="/contact-directions/#directions">Directions from Oakland and Marin</a></li></ul>
 {verify('/around-town/','Old site had almost no Around Town content. Owner to supply a short list of local places guests ask about (cafes, shops, parks, the Point Richmond shoreline, transit, SF/Oakland/Marin travel times). Nothing was invented.')}
 {cta_block('Stay in Point Richmond','Check availability for your dates.','page')}</div></section>'''
@@ -628,7 +628,7 @@ def contact():
 <p><strong>From Marin:</strong> cross the Richmond&ndash;San Rafael Bridge and take the first exit (Point Richmond / Richmond Parkway). Take the first right and then a quick left onto Tewksbury, then right on Washington.</p>
 {verify('/contact-directions/','Directions (from Oakland and Marin) are carried over from the old site. Re-drive or check against current maps before launch; add directions from SF and from the south if wanted.')}
 <h2>Parking, check-in and check-out</h2>
-<dl class="kv"><dt>Guest parking</dt><dd>Gated lot at 21 Washington Ave. Spaces are limited on event nights.</dd><dt>Check-in</dt><dd>3 PM, self check-in. Arrival details (building, entrance and access information) are sent on the day of arrival.</dd><dt>Check-out</dt><dd>11 AM</dd><dt>Smoking</dt><dd>Non-smoking hotel</dd></dl>
+<dl class="kv"><dt>Guest parking</dt><dd>Gated lot at 21 Washington Ave. Plenty of street parking nearby too.</dd><dt>Check-in</dt><dd>3 PM, self check-in. Arrival details (building, entrance and access information) are sent on the day of arrival.</dd><dt>Check-out</dt><dd>11 AM</dd><dt>Smoking</dt><dd>Non-smoking hotel</dd></dl>
 <h2>The restaurant</h2><p>BiancoVerde is in the Historic Hotel building and is run by a separate business. Call it at <a href="{BV_TEL}" data-track="call_click" data-loc="page">{BV_PHONE}</a>.</p></div></section>
 <section class="alt" id="faq"><div class="wrap narrow"><div class="center"><p class="eyebrow">FAQ</p><h2>Good to know</h2><hr class="rule"></div>{faq}
 {cta_block("Still have a question?","Call or text and a real person will help.","page")}</div></section>'''
@@ -657,7 +657,7 @@ def seo_all():
       ('Multi-night and weekly stays',['We take stays of several nights and stays of several weeks. Business, nonprofit and group rates are available on request, so call or text for a quote instead of booking night by night. We will talk through your dates, the number of rooms and anything you need.',f'{contactline("page")}']),
       ('Rooms that work for a crew',['The <a href="/rooms/#carriage-house">Carriage House</a> has five rooms (101&ndash;105): studios with a queen bed, a kitchen with all kitchenware included, a microwave and a mini-fridge, plus a one-bedroom suite with a king bed and a sofa bed. They are set up like modern apartments, which helps on longer jobs.',
        'The <a href="/rooms/#annex">Annex</a> has three rooms (201&ndash;203), with a small desk area in 202 and 203 for paperwork. Annex Suite 201 sleeps four. The <a href="/rooms/#historic">Historic Hotel</a> has seven named rooms, including suites that sleep four.']),
-      ('Parking',['Guests park in our gated lot at 21 Washington Ave. Spaces are limited on event nights, so tell us early if several vehicles are coming.',verify_inline('/hotel-near-chevron-richmond/','Confirm whether work trucks, vans or trailers fit in the gated lot, any height/length limits, and how many vehicles per room.')]),
+      ('Parking',['Guests park in our gated lot at 21 Washington Ave. There is also plenty of street parking nearby, which helps when a crew brings several vehicles.',verify_inline('/hotel-near-chevron-richmond/','Confirm whether work trucks, vans or trailers fit in the gated lot, any height/length limits, and how many vehicles per room.')]),
       ('Check-in and what to expect',['Check-in is at 3 PM and check-out is at 11 AM. We use self check-in, and your arrival details are sent on the day you arrive. The hotel is near the rail line, so you may hear trains. Earplugs are provided. It is a non-smoking hotel.']),
      ],
      ['Chevron drive time and gate not stated; owner to supply.','Gated lot vehicle size limits (work trucks/trailers) not stated.','Confirm weekly rate availability, minimum stay and housekeeping frequency for long stays before quoting on the site.','Confirm whether crews arriving late/after hours can self check-in (page only says arrival details are sent on the day of arrival).'],
@@ -670,7 +670,7 @@ def seo_all():
       ('Carriage House studios and suite',['The Carriage House (30 Railroad Ave) has five rooms, 101 to 105. Rooms 101 to 104 are full studios, set up like modern studio apartments, with a queen bed, a dining area, a kitchen with all kitchenware included, a microwave, a mini-fridge, a Keurig, Wi-Fi and cable TV. Room 105 is a one-bedroom suite with a king bed, a living room with a sofa bed and a kitchen, and sleeps four.',
        'Room 101 also has a small office area with a desk. Room 102 is our ADA room. Dogs are welcome in the Carriage House; a pet fee applies.']),
       ('Other rooms for longer stays',['The Annex (36 Railroad Ave) has three rooms, 201 to 203. Annex Suite 201 sleeps four, with a living area, a small dining area and a kitchenette. Rooms 202 and 203 each have a queen bed and a small desk area. The Historic Hotel (10 Cottage Ave) has seven named rooms and suites, but the full kitchens are in the Carriage House.',verify_inline('/extended-stay-richmond-ca/','Confirm the Historic rooms and Annex 202/203 have no kitchen beyond a mini-fridge (old site lists mini-fridge/Keurig only).')]),
-      ('Practical details',['Check-in is at 3 PM and check-out is at 11 AM, with self check-in. Arrival details are sent on the day of arrival. Guests park in our gated lot at 21 Washington Ave; spaces are limited on event nights. Business, nonprofit and group rates are available on request.',
+      ('Practical details',['Check-in is at 3 PM and check-out is at 11 AM, with self check-in. Arrival details are sent on the day of arrival. Guests can use our gated lot at 21 Washington Ave, and there is plenty of street parking nearby. Business, nonprofit and group rates are available on request.',
        'The hotel is near the rail line and earplugs are provided. Point Richmond is a walkable village-style community with easy access to the Bay Area.']),
      ],
      ['Weekly/monthly rate structure, minimum stay and deposit terms.','Housekeeping frequency and linen change for long stays; laundry access (not stated on the old site).','Whether utilities/Wi-Fi are included in long-stay quotes (Wi-Fi listed as a room feature).','Any local lodging-tax rules that change after 30 days, if the owner wants to mention them.'],
@@ -697,7 +697,7 @@ def seo_all():
       ('Mixed room types',['The Historic Hotel has seven named rooms: five queen rooms and two suites (the Bellows Suite and the Tally Ho Suite) that sleep four. The Annex has Annex Suite 201 (sleeps four) and two queen rooms. The Carriage House has four studios with kitchens and a one-bedroom suite that sleeps four. See <a href="/rooms/">all rooms</a>.',
        'Because the rooms are spread across three buildings, we suggest you tell your group early which building they are in. See the <a href="/contact-directions/#buildings">three-building layout</a>.']),
       ('Planning your group',['Send us your dates, how many rooms you need and the bed types you prefer, and we will suggest rooms. Because check-in is self check-in, guests can arrive at different times and still find their way. Tell us if anyone needs the ADA room (102) or the elevator in the Historic Hotel, and we will plan around it.']),
-      ('Getting in and getting around',['Check-in is at 3 PM, check-out is at 11 AM, and check-in is self check-in with arrival details sent on the day of arrival. Our gated guest lot is at 21 Washington Ave, and spaces are limited on event nights, so share your vehicle count with us. BiancoVerde, the restaurant in the Historic Hotel building, is run by a separate business; call <a href="'+BV_TEL+'" data-track="call_click" data-loc="page">'+BV_PHONE+'</a> to ask about group dining.',
+      ('Getting in and getting around',['Check-in is at 3 PM, check-out is at 11 AM, and check-in is self check-in with arrival details sent on the day of arrival. Our gated guest lot is at 21 Washington Ave, and there is plenty of street parking nearby for groups with several vehicles. BiancoVerde, the restaurant in the Historic Hotel building, is run by a separate business; call <a href="'+BV_TEL+'" data-track="call_click" data-loc="page">'+BV_PHONE+'</a> to ask about group dining.',
        'The hotel is near the rail line and earplugs are provided. Dogs are allowed only in the Carriage House.']),
      ],
      ['Meeting space: none is mentioned on the old site, so no meeting room is claimed. Owner to confirm whether any space can be used for sessions.','Full-hotel buyout availability and rate.','Cancellation/deposit terms for group blocks.','Whether the restaurant takes group bookings (page only gives its phone).'],
