@@ -43,6 +43,8 @@ ALT={
 'hotel-mac-blue-sky':'The Hotel Mac rooftop sign on the red brick building against a blue sky',
 'the-hotel-mac':'Hotel Mac sign above the red brick facade',
 'carriagehouseexterior':'Exterior of the Carriage House building with trees in front',
+'historic-front-dusk':'Front of the Historic Hotel Mac building at dusk, its red brick facade and corner entrance lit up',
+'historic-front-evening':'The red brick Historic Hotel building on Washington Ave in the evening',
 'roombellows-1':'Living room of the Bellows Suite with a fireplace and built-in bookshelves',
 'roombellows-2':'Bellows Suite living room with a doorway to the sleeping area',
 'roombellows-3':'Sofa, coffee table and fireplace in the Bellows Suite',
@@ -426,7 +428,7 @@ def map_svg():
 </svg>'''
 
 CARDS=[
- dict(n='1',key='historic',name='Historic Hotel',rooms='301&ndash;307',addr='10 Cottage Ave',img=('the-hotel-mac',None),
+ dict(n='1',key='historic',name='Historic Hotel',rooms='301&ndash;307',addr='10 Cottage Ave',img=('historic-front-dusk',None),
       facts=['Built in 1911, with an elevator','Seven named rooms. Fireplaces in 301, 302, 303 and 307','BiancoVerde restaurant on the main floor (a separate business)']),
  dict(n='2',key='annex',name='Annex',rooms='201&ndash;203',addr='36 Railroad Ave',img=('roomannexone','A room in the Annex: sitting area with sofa in Annex Suite 201'),
       facts=['Three rooms in a separate building on Railroad Ave']),
@@ -601,7 +603,7 @@ def around():
     page('/around-town/','Around Point Richmond | The Hotel Mac & Suites','Point Richmond is a quaint village-style community with easy access to the Bay Area. Stay at the historic Hotel Mac in the center of town.',body,og_img='the-hotel-mac')
 
 # =============== GALLERY ===============
-GAL=['hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','roomcountrygarden1','roomannexone','roombellows-3','roomhighcliff','bellows-king','roomhmswanderer','roomannexone7','coventry-bed','roomcarriagehouse105-3']
+GAL=['historic-front-dusk','hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','roomcountrygarden1','roomannexone','roombellows-3','roomhighcliff','bellows-king','roomhmswanderer','roomannexone7','coventry-bed','roomcarriagehouse105-3']
 def gallery():
     btns=''
     for s in GAL:
