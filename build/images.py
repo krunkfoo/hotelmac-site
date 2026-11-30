@@ -35,5 +35,7 @@ for n,p in sorted(chosen.items()):
         ent['variants'][tw]=[fn,nw,nh]
     ent['orig']=[w,h]; ent['lowres']= w<800
     manifest[s]=ent
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import indigo_images; indigo_images.ensure(manifest)
 json.dump(manifest,open('/home/claude/hm-build/images-manifest.json','w'),indent=1)
 print(len(manifest))

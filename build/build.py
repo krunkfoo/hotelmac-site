@@ -1,6 +1,9 @@
 import json, os, re, html, shutil
 ROOT='/home/claude/hotelmac-site'
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import indigo_images
 MAN=json.load(open('/home/claude/hm-build/images-manifest.json'))
+indigo_images.ensure(MAN,save=False)
 DOMAIN='https://www.thehotelmac.com'
 BOOK='https://www.onressystems.com/reservations/?property=The-Hotel-Mac'
 PHONE='(510) 253-5088'; TEL='tel:+15102535088'; SMS='sms:+15102535088'; EMAIL='info@thehotelmac.com'
@@ -488,12 +491,15 @@ def home():
     faq=f'''<section><div class="wrap narrow"><div class="center"><p class="eyebrow">Quick answers</p><h2>Before you book</h2><hr class="rule"></div>
 {"".join(faq_item(q,a) for q,a in FAQS[:5])}
 <p><a href="/contact-directions/#faq">More questions and answers</a></p></div></section>'''
-    vine='<svg class="vine" viewBox="0 0 64 40" width="64" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 38h60"/><path d="M8 38V16M24 38V16M40 38V16M56 38V16"/><path d="M4 22q4-3 8 0M20 22q4-3 8 0M36 22q4-3 8 0M52 22q4-3 8 0"/><path d="M8 16c0-6 4-9 8-9M24 16c0-6 4-9 8-9M40 16c0-6 4-9 8-9"/><circle cx="14" cy="27" r="1.6"/><circle cx="18" cy="30" r="1.6"/><circle cx="30" cy="27" r="1.6"/><circle cx="46" cy="30" r="1.6"/></svg>'
-    def icard(t,facts,path):
-        return f'<article class="card icard">{vine}<h3>{indigo(path,"home_section",t)}</h3><p>{facts}</p><span class="more">{indigo(path,"home_section","See the home")}</span></article>'
-    ind=f'''<section class="alt"><div class="wrap"><div class="center"><p class="eyebrow">Sonoma wine country</p><h2>Part of Indigo Stays</h2><hr class="rule"><p class="lead">A small family of stays in Point Richmond and Sonoma wine country.</p></div>
-<div class="grid g2">{icard("Farmhouse Villa","3 bedrooms, 2 baths, sleeps 8. Santa Rosa.","/farmhouse.html")}{icard("Indigo Retreat","4 bedrooms, 3 baths, sleeps 8, pool and vines on 11 acres. Santa Rosa.","/indigo.html")}</div>
-<p class="center" style="margin-top:1.4rem">{indigo("/","home_section","See all Indigo Stays")}</p></div></section>'''
+    def icard(slug,alt,t,facts,place,cta,path):
+        url=f'{INDIGO}{path}?utm_source=thehotelmac&amp;utm_medium=referral&amp;utm_campaign=home_section'
+        return (f'<article class="icard"><a class="icard-link" href="{url}" rel="noopener" data-track="indigo_click" data-loc="home_section">'
+          f'<span class="ph">{img(slug,alt,sizes="(min-width:900px) 560px, 92vw")}</span>'
+          f'<span class="body"><span class="place-name">{place}</span><h3>{t}</h3><span class="ifacts">{facts}</span><span class="more">{cta}<span aria-hidden="true"> &rarr;</span></span></span></a></article>')
+    ind=f'''<section class="indigo-sec" aria-labelledby="indigo-h"><div class="indigo-band">{img("indigo-vineyard","Rows of grapevines on a sunlit hillside in Santa Rosa",sizes="100vw")}
+<div class="wrap"><div class="indigo-copy"><p class="eyebrow">Sonoma wine country</p><h2 id="indigo-h">Part of Indigo Stays</h2><p class="lead">A small family of stays in Point Richmond and Sonoma wine country. Two homes among the hills and vineyards of Santa Rosa.</p>
+{indigo("/","home_section","Explore Indigo Stays","btn")}</div></div></div>
+<div class="wrap"><div class="indigo-cards">{icard("indigo-farmhouse-view","View from the Farmhouse Villa deck over green hills","Farmhouse Villa","3 bedrooms &middot; 2 baths &middot; sleeps 8","Santa Rosa","See the Farmhouse Villa","/farmhouse.html")}{icard("indigo-aerial","Aerial view of the Indigo Retreat with its pool and grounds","Indigo Retreat","4 bedrooms &middot; 3 baths &middot; sleeps 8","Pool and vines on 11 acres &middot; Santa Rosa","See the Indigo Retreat","/indigo.html")}</div></div></section>'''
     body=hero+why+buildings_section()+types+around+groups+faq+ind
     ld=[{"@context":"https://schema.org","@type":"Hotel","name":SITE_T,"url":DOMAIN+"/","telephone":"+1-510-253-5088",
      "address":{"@type":"PostalAddress","streetAddress":"10 Cottage Ave","addressLocality":"Point Richmond","addressRegion":"CA","postalCode":"94801","addressCountry":"US"},
@@ -553,7 +559,7 @@ def room_page(i,r):
     hero=pagehero(name,f'{b["name"]} &middot; sleeps {r["sleeps"]} &middot; {r["bed"].lower()}',b['name']+' &middot; Room '+r['num'],crumbs)
     body=hero+f'''<section><div class="wrap">{comments}<div class="strip" aria-label="Photos of {esc(name)}" tabindex="0">{figs}</div>
 <div class="room-layout"><div class="prose"><h2>About this room</h2>{desc_html}{extra}
-<h2>Room facts</h2><ul class="facts">{facts}</ul>
+<h2>Room facts</h2><ul class="ifacts">{facts}</ul>
 <h2>Where to find it</h2><p>{where}</p><p>Check-in is at 3 PM and check-out is at 11 AM. Self check-in: arrival details are sent on the day of arrival. The hotel is near the rail line, so you may hear trains; earplugs are provided.</p>
 <p>More rooms in this building:</p><ul class="related">{rel}</ul>{pager}</div>
 <aside class="aside"><h3>Book {esc(name)}</h3><dl class="kv"><dt>Room</dt><dd>{r["num"]}</dd><dt>Building</dt><dd>{b["name"]}, {b["addr"]}</dd><dt>Sleeps</dt><dd>{r["sleeps"]}</dd><dt>Bed</dt><dd>{r["bed"]}</dd></dl>
