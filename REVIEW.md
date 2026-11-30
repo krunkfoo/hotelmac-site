@@ -4,7 +4,7 @@ Generated with the site build. Everything below is something the build could not
 
 ## 1. VERIFY items (also marked as `<!-- VERIFY: ... -->` in the HTML)
 
-- `Site-wide`: "Free parking" appears in room facts (old site). Owner facts only say there is a gated guest lot at 21 Washington Ave with limited spaces on event nights; confirm whether parking is free.
+- `Site-wide`: "Free parking" appears in room facts (old site). Owner confirmed: gated guest lot at 21 Washington Ave plus plenty of street parking. Confirm whether the lot is free.
 - `Site-wide`: Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site's promo-code field is not carried over.
 - `/contact-directions/`: Illustrated map: exact positions of Annex and Carriage House on the Washington/Railroad block (Carriage House, 30, drawn slightly north of the Annex, 36). Drawn from a satellite view; check the placement.
 - `/contact-directions/`: Illustrated map: exact position of the gated guest lot at 21 Washington Ave on the Washington side of the Annex / Carriage House block. Check the placement.
