@@ -65,7 +65,12 @@ for rel,p in parsed.items():
     if META_ID and (s.find('fbq(')<0 or s.find('fbq(')<s.find("site_version: 'new-2026'") or s.find('fbq(')>s.find('googletagmanager.com/gtm.js')): F(f'{rel}: pixel order')
     if rel!='404.html' or True:
         if 'href="/privacy/"' not in s: F(f'{rel}: footer lacks /privacy/ link')
+    if rel!='404.html' or True:
+        if not any('indigo-stays.com' in a['href'] and a.get('data-loc')=='nav' for a in p.links): F(f'{rel}: nav Indigo Stays link missing')
     for a in p.links:
+        if 'indigo-stays.com' in a['href']:
+            if 'utm_source=thehotelmac' not in a['href']: F(f'{rel}: indigo link lacks utm {a["href"]}')
+            if a.get('data-track')!='indigo_click': F(f'{rel}: indigo link lacks data-track')
         h=a['href']
         if 'onressystems' in h and a.get('data-track')!='booking_click': F(f'{rel}: booking link lacks data-track')
         if h.startswith('tel:') and a.get('data-track')!='call_click': F(f'{rel}: tel lacks track')

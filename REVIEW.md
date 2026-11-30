@@ -18,7 +18,8 @@ Generated with the site build. Everything below is something the build could not
 - `/accommodation/carriage-house-105/`: Carriage House 105: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.
 - `/about/`: About page history is carried over from the old site (dates, names, Duncan Hines). Confirm it is still the story the owner wants told, and add current ownership/renovation history if desired.
 - `/restaurant/`: Confirm the BiancoVerde website URL (https://www.biancoverdehotelmac.com/ came from the old site) and whether to link it. Hours and menu intentionally not stated.
-- `/around-town/`: Old site had almost no Around Town content. Owner to supply a short list of local places guests ask about (cafes, shops, parks, the Point Richmond shoreline, transit, SF/Oakland/Marin travel times). Nothing was invented.
+- `/around-town/`: Around Town planner: verify place schedules each season (data array in build.py).
+- `/around-town/`: Owner's 3-business local perk pilot can be added as a 'Hotel Mac guest perks' filter.
 - `/gallery/`: Gallery uses only photos that existed in the crawl. Several newer/larger room photos referenced by the old gallery were not in the crawl.
 - `/contact-directions/`: Directions (from Oakland and Marin) are carried over from the old site. Re-drive or check against current maps before launch; add directions from SF and from the south if wanted.
 - `/hotel-near-chevron-richmond/`: Add the drive time from the hotel to the Chevron Richmond refinery (and which gate), e.g. "about X minutes by car". Not stated anywhere; left out.
@@ -60,7 +61,7 @@ Generated with the site build. Everything below is something the build could not
 - Privacy page (/privacy/) is new and written in plain language from how the site is built (Google Tag Manager / Google Analytics, optional Meta Pixel). Not legal advice.
 - About: history text lightly edited from the old About page. Dropped the sentences about the restaurant having "new owners" and its "seasonal menus / full bar" (restaurant is now a separate business; spec says no menu claims). Kept the 1911, McAfee, Duncan Hines, 1971 fire and 1978 reopening history as stated.
 - Restaurant: old page text (re-open announcement, "fine Italian cuisine", changing menu) replaced with a short neutral intro. No hours or menu stated. Old phone (510) 374-6511 replaced with (510) 292-5991. Old restaurant address (50 Washington Avenue) not used.
-- Around Town: the old page had one sentence and a link to pointrichmond.com. New page uses that link plus facts from About and the spec only; it is deliberately short.
+- Around Town: the old page had one sentence and a link to pointrichmond.com. The page now has an interactive "What's on during your stay" planner (data in PLACES in build.py, owner-approved facts only) above the short old text.
 - Contact & Directions: directions from Oakland and Marin kept from the old site (lightly reworded); email and phone corrected per owner facts; old restaurant phone removed; FAQ is new and uses only owner facts.
 - Room descriptions: lightly reworded from the old room pages (facts unchanged, "Please note: located in a building adjacent" replaced with the building and address from the owner facts). Room facts lists are taken from each old page's "Room Facilities" and description.
 - Old homepage and Rooms-page text is not reused as-is; cards use the old room summaries, shortened.

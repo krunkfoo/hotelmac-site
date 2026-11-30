@@ -14,6 +14,10 @@ def verify(page,msg):
 # ---------- link helpers ----------
 def book(text='Check availability',loc='page',cls='btn'):
     return f'<a class="{cls}" href="{BOOK}" data-track="booking_click" data-loc="{loc}">{text}</a>'
+INDIGO='https://indigo-stays.com'
+def indigo(path='/',loc='home_section',text='Indigo Stays',cls=''):
+    c=f' class="{cls}"' if cls else ''
+    return f'<a{c} href="{INDIGO}{path}?utm_source=thehotelmac&amp;utm_medium=referral&amp;utm_campaign={loc}" rel="noopener" data-track="indigo_click" data-loc="{loc}">{text}</a>'
 def call(text=PHONE,loc='page',cls=''):
     c=f' class="{cls}"' if cls else ''
     return f'<a{c} href="{TEL}" data-track="call_click" data-loc="{loc}">{text}</a>'
@@ -235,7 +239,7 @@ def header(path):
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/">The Hotel Mac<small>&amp; Suites &middot; Point Richmond</small></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-<nav class="nav" id="site-nav" aria-label="Main">{links}{book("Check availability","nav")}</nav>
+<nav class="nav" id="site-nav" aria-label="Main">{links}{book("Check availability","nav")}{indigo('/','nav','Indigo Stays','nav-indigo')}</nav>
 </div></header>'''
 def sticky():
     return f'''<div class="sticky-bar" role="region" aria-label="Quick booking">{book("Check availability","sticky","book")}<a href="{TEL}" data-track="call_click" data-loc="sticky">Call</a><a href="{SMS}" data-track="text_click" data-loc="sticky">Text</a></div>'''
@@ -251,7 +255,7 @@ def footer():
 <div><h2>Plan your stay</h2><ul>{seo}</ul></div>
 <div><h2>Book</h2><p>Bookings are made through our secure reservation system.</p><p>{book("Check availability","footer")}</p></div>
 </div>
-<div class="legal"><p>Part of <a href="https://indigo-stays.com" rel="noopener">Indigo Stays</a>, a small collection of stays in Point Richmond and Sonoma wine country.</p>
+<div class="legal"><p>Part of {indigo('/','footer')}, a small collection of stays in Point Richmond and Sonoma wine country.</p>
 <p>BiancoVerde, the restaurant in the Historic Hotel building, is run by a separate business.</p>
 <p>&copy; 2026 {SITE} &middot; <a href="/privacy/">Privacy</a></p></div>
 </div></footer>'''
@@ -484,7 +488,13 @@ def home():
     faq=f'''<section><div class="wrap narrow"><div class="center"><p class="eyebrow">Quick answers</p><h2>Before you book</h2><hr class="rule"></div>
 {"".join(faq_item(q,a) for q,a in FAQS[:5])}
 <p><a href="/contact-directions/#faq">More questions and answers</a></p></div></section>'''
-    body=hero+why+buildings_section()+types+around+groups+faq
+    vine='<svg class="vine" viewBox="0 0 64 40" width="64" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 38h60"/><path d="M8 38V16M24 38V16M40 38V16M56 38V16"/><path d="M4 22q4-3 8 0M20 22q4-3 8 0M36 22q4-3 8 0M52 22q4-3 8 0"/><path d="M8 16c0-6 4-9 8-9M24 16c0-6 4-9 8-9M40 16c0-6 4-9 8-9"/><circle cx="14" cy="27" r="1.6"/><circle cx="18" cy="30" r="1.6"/><circle cx="30" cy="27" r="1.6"/><circle cx="46" cy="30" r="1.6"/></svg>'
+    def icard(t,facts,path):
+        return f'<article class="card icard">{vine}<h3>{indigo(path,"home_section",t)}</h3><p>{facts}</p><span class="more">{indigo(path,"home_section","See the home")}</span></article>'
+    ind=f'''<section class="alt"><div class="wrap"><div class="center"><p class="eyebrow">Sonoma wine country</p><h2>Part of Indigo Stays</h2><hr class="rule"><p class="lead">A small family of stays in Point Richmond and Sonoma wine country.</p></div>
+<div class="grid g2">{icard("Farmhouse Villa","3 bedrooms, 2 baths, sleeps 8. Santa Rosa.","/farmhouse.html")}{icard("Indigo Retreat","4 bedrooms, 3 baths, sleeps 8, pool and vines on 11 acres. Santa Rosa.","/indigo.html")}</div>
+<p class="center" style="margin-top:1.4rem">{indigo("/","home_section","See all Indigo Stays")}</p></div></section>'''
+    body=hero+why+buildings_section()+types+around+groups+faq+ind
     ld=[{"@context":"https://schema.org","@type":"Hotel","name":SITE_T,"url":DOMAIN+"/","telephone":"+1-510-253-5088",
      "address":{"@type":"PostalAddress","streetAddress":"10 Cottage Ave","addressLocality":"Point Richmond","addressRegion":"CA","postalCode":"94801","addressCountry":"US"},
      "checkinTime":"15:00","checkoutTime":"11:00","petsAllowed":True,"numberOfRooms":15,
@@ -589,18 +599,111 @@ def restaurant():
     page('/restaurant/','BiancoVerde Restaurant | The Hotel Mac & Suites','BiancoVerde is the restaurant on the main floor of the Hotel Mac, run by a separate business. Phone (510) 292-5991.',body,og_img='hotel-mac-blue-sky')
 
 # =============== AROUND TOWN ===============
+# Around Town planner data. Facts only from the owner-approved list; rules are approximate.
+# rule types: daily | days (days=sure dow list 0=Sun, months=[from,to], maybe=[dow], maybeq=qualifier) |
+#             nth (dow, nth, months) | check (badge text, optional hl={days,note})
+PLACES=[
+ dict(name='Masquers Playhouse',addr='105 Park Place',where='105 Park Place, directly across from the hotel',
+  desc='Community theatre with five shows a season. The 2026 season starts in February.',
+  when='Show nights during a run: Fri and Sat evenings, some Sunday matinees.',
+  rule=dict(type='days',days=[5,6],maybe=[0],maybeq='some matinees'),tags=['walkable'],site='https://masquers.org'),
+ dict(name='Point Richmond Music free summer concerts',addr='Park Place & Washington Ave',where='Park Place & Washington Ave',
+  desc='Free summer concerts in the village. Bring a jacket.',
+  when='Second Friday of each month, June to September, about 5:30 to 8 p.m.',
+  rule=dict(type='nth',dow=5,nth=2,months=[6,9]),tags=['walkable','free','kids'],site='https://pointrichmondmusic.org'),
+ dict(name='Richmond Plunge',addr='1 East Richmond Ave',where='1 East Richmond Ave',
+  desc='Historic 1926 indoor pool with lap and recreation areas.',
+  when='Hours vary. Check the city schedule.',
+  rule=dict(type='check',badge='Check city schedule'),tags=['walkable','kids'],site='https://richmondca.gov/2140/Richmond-Plunge'),
+ dict(name='Historic district walk',addr='Washington Ave & Park Place',where='The village around Washington Ave and Park Place',
+  desc='The village around Washington Ave and Park Place is a national historic district known for its architecture.',
+  when='Open daily.',
+  rule=dict(type='daily'),tags=['walkable','free'],site='http://www.pointrichmond.com/',sitelabel='pointrichmond.com',nohours=True),
+ dict(name='Miller/Knox Regional Shoreline',addr='900 Dornan Drive',where='900 Dornan Drive, through the tunnel',
+  desc='Views of the bay and bridges. The mile-long paved Ferry Point Loop circles a lagoon and is stroller and wheelchair friendly. There is a steeper climb to Nicholls Knob.',
+  when='Open daily, 5 a.m. to 10 p.m. No fees.',
+  rule=dict(type='daily'),tags=['shoreline','free','kids'],site='https://ebparks.org/parks/miller-knox'),
+ dict(name='Keller Beach',addr='Miller/Knox Regional Shoreline',where='North end of Miller/Knox',
+  desc='A small sandy beach for wading and swimming. No lifeguards. Picnic tables and restrooms nearby.',
+  when='Open daily.',
+  rule=dict(type='daily'),tags=['shoreline','free','kids'],site='https://ebparks.org/recreation/swimming/keller-beach'),
+ dict(name='Golden State Model Railroad Museum',addr='900-A Dornan Drive',where='900-A Dornan Drive, in Miller/Knox',
+  desc='10,000 square feet of N, HO and O scale layouts.',
+  when='Trains run Sundays, noon to 5 p.m., April to December. Also open some Saturdays and Wednesdays, without trains running.',
+  rule=dict(type='days',days=[0],months=[4,12],maybe=[6,3],maybeq='some, no trains running'),tags=['shoreline','kids'],site='https://gsmrm.org'),
+ dict(name='Rosie the Riveter WWII Home Front National Historical Park visitor center',short='Rosie the Riveter visitor center',addr='1414 Harbour Way South',where='1414 Harbour Way South, Richmond waterfront (short drive)',
+  desc='Free admission. On most Fridays you can meet real WWII Home Front workers (call ahead).',
+  when='Check NPS hours. Fridays are the day to meet Home Front workers.',
+  rule=dict(type='check',badge='Check NPS hours',hl=dict(days=[5],note='Home Front workers most Fridays, call ahead')),tags=['wwii','free','kids'],site='https://www.nps.gov/rori/'),
+ dict(name='SS Red Oak Victory',addr='1337 Canal Blvd, Berth 5',where='1337 Canal Blvd, Berth 5',
+  desc='The last surviving ship built in the Kaiser shipyards. Suggested $10 donation. Steep gangway; not ADA accessible.',
+  when='Tours Sundays, 10 a.m. to 4 p.m.',
+  rule=dict(type='days',days=[0]),tags=['wwii'],site='https://redoakvictory.us'),
+ dict(name='Ferry to San Francisco',addr='Richmond Ferry Terminal, 1453 Harbour Way S',where='Richmond Ferry Terminal, 1453 Harbour Way S (near the Rosie the Riveter center)',
+  desc='About 35 minutes to the Downtown SF Ferry Building.',
+  when='Daily service.',
+  rule=dict(type='daily'),tags=['ferry'],site='https://sanfranciscobayferry.com/richmond-ferry-route'),
+]
+PLACES.append(dict(name='Sonoma wine country stays',other=True,tags=['daytrip'],desc='Two Indigo Stays homes in Santa Rosa, sleeping up to 8.'))
+TAGNAMES={'daytrip':'Day trips','walkable':'Walkable','shoreline':'Shoreline','wwii':'WWII history','ferry':'San Francisco by ferry','kids':'Good with kids','free':'Free'}
+CHIPS=[('walkable','Walkable from the hotel'),('shoreline','Shoreline'),('wwii','WWII history'),('ferry','San Francisco by ferry'),('kids','Good with kids'),('free','Free')]
+def place_maps(pl):
+    return 'https://www.google.com/maps/search/?api=1&amp;query='+quote_plus(pl['name']+' '+pl['addr']+', Richmond, CA')
+def place_card(pl):
+    if pl.get('other'):
+        return (f'<article class="place" data-tags="daytrip" data-rule="{esc(json.dumps(dict(type="other",badge="Another Indigo Stay"),separators=(",",":")))}"><h3>{esc(pl["name"])}</h3>'
+          f'<ul class="tags" aria-label="Tags"><li>Day trips</li></ul><p class="plb-wrap"><span class="plb other" data-badge>Another Indigo Stay</span></p>'
+          f'<p class="desc">{esc(pl["desc"])}</p><p class="note">{indigo("/","around_town","See Indigo Stays")}</p></article>')
+    tags=''.join(f'<li>{TAGNAMES[t]}</li>' for t in pl['tags'])
+    r=pl['rule']
+    badge='Open daily' if r['type']=='daily' else ''
+    bcls='plb daily' if badge else 'plb'
+    hid='' if badge else ' hidden'
+    lab=pl.get('sitelabel','official site')
+    note=f'Check hours before you go' if not pl.get('nohours') else 'Local info'
+    return (f'<article class="place" data-tags="{" ".join(pl["tags"])}" data-rule="{esc(json.dumps(r,separators=(",",":")))}">'
+      f'<h3>{esc(pl["name"])}</h3><ul class="tags" aria-label="Tags">{tags}</ul>'
+      f'<p class="plb-wrap"><span class="{bcls}" data-badge{hid}>{badge}</span></p>'
+      f'<p class="where">{esc(pl["where"])}</p><p class="desc">{esc(pl["desc"])}</p>'
+      f'<p class="when">{esc(pl["when"])}</p>'
+      f'<p class="note">{note}: <a href="{pl["site"]}" rel="noopener">{lab}</a><span aria-hidden="true"> &middot; </span><a href="{place_maps(pl)}" rel="noopener">Open in Maps</a></p></article>')
+def planner():
+    chips=''.join(f'<button type="button" class="chip" data-chip="{k}" aria-pressed="false">{v}</button>' for k,v in CHIPS)
+    cards=''.join(place_card(p) for p in PLACES)
+    return f"""<section class="alt planner-sec" id="planner-sec"><div class="wrap">
+<p class="eyebrow">Plan your stay</p><h2>What's on during your stay</h2><span class="rule"></span>
+<div class="planner" id="planner">
+<div class="planner-controls">
+<div class="pdates"><div class="pfield"><label for="pl-arrive">Arrive</label><input type="date" id="pl-arrive"></div>
+<div class="pfield"><label for="pl-leave">Leave</label><input type="date" id="pl-leave"></div>
+<button type="button" class="btn btn-line btn-sm" id="pl-weekend">This weekend</button>
+<button type="button" class="btn-link" id="pl-cleardates" hidden>Clear dates</button></div>
+<div class="pchips" role="group" aria-label="Filter places">{chips}<button type="button" class="btn-link" id="pl-clearchips" hidden>Clear filters</button></div>
+</div>
+<div id="pl-results" class="presults" aria-live="polite" aria-atomic="false">
+<p class="pstatus" id="pl-status">Showing all 11 places.</p>
+<p class="pempty" id="pl-empty" hidden>Nothing matches every filter you picked. Try clearing one.</p>
+<div class="pgrid" id="pl-grid">{cards}</div></div>
+<div class="pbook"><p><strong>Like what's on?</strong> Check availability for these dates.</p>{book("Check availability for these dates","around-town-planner")}</div>
+<p class="pfine">As of Nov 2026. Schedules are approximate and can change, and the planner only looks at days of the week and months, including your leave day. Always check hours before you go.</p>
+</div></div></section>"""
+
 def around():
-    REWRITES.append('Around Town: the old page had one sentence and a link to pointrichmond.com. New page uses that link plus facts from About and the spec only; it is deliberately short.')
-    body=pagehero('Around Point Richmond','A quaint village-style community with easy access to the whole Bay Area.','Around town')+f'''<section><div class="wrap narrow prose"><h2>Welcome to Point Richmond</h2>
+    REWRITES.append('Around Town: the old page had one sentence and a link to pointrichmond.com. The page now has an interactive "What\'s on during your stay" planner (data in PLACES in build.py, owner-approved facts only) above the short old text.')
+    VERIFY.append(('/around-town/','Around Town planner: verify place schedules each season (data array in build.py).'))
+    VERIFY.append(('/around-town/',"Owner's 3-business local perk pilot can be added as a 'Hotel Mac guest perks' filter."))
+    body=pagehero('Around Point Richmond','A small historic village on the bay, with the hotel in the middle of it.','Around town')+f"""<section><div class="wrap narrow prose"><h2>Welcome to Point Richmond</h2>
+<p>Point Richmond is a small historic village on the bay, and the Hotel Mac is right in the middle of it. Below is a simple way to see what is on during your stay, from theatre across the street to the shoreline, WWII history and the ferry to San Francisco.</p></div></section>
+{planner()}
+<section><div class="wrap narrow prose"><h2>More about the village</h2>
 <p>The Hotel Mac sits in the heart of Point Richmond, a quaint village-style community that is easy to walk around and within easy access to all of California's Bay Area.</p>
 <p>For what is happening around town, visit <a href="http://www.pointrichmond.com/" rel="noopener">pointrichmond.com</a>.</p>
 <h2>Close to the hotel</h2>
 <ul><li><strong>Dinner downstairs.</strong> BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Restaurant details</a></li>
 <li><strong>Parking.</strong> Our gated guest lot is at 21 Washington Ave. Plenty of street parking nearby too.</li>
 <li><strong>Getting here.</strong> <a href="/contact-directions/#directions">Directions from Oakland and Marin</a></li></ul>
-{verify('/around-town/','Old site had almost no Around Town content. Owner to supply a short list of local places guests ask about (cafes, shops, parks, the Point Richmond shoreline, transit, SF/Oakland/Marin travel times). Nothing was invented.')}
-{cta_block('Stay in Point Richmond','Check availability for your dates.','page')}</div></section>'''
-    page('/around-town/','Around Point Richmond | The Hotel Mac & Suites','Point Richmond is a quaint village-style community with easy access to the Bay Area. Stay at the historic Hotel Mac in the center of town.',body,og_img='the-hotel-mac')
+{cta_block('Stay in Point Richmond','Check availability for your dates.','page')}</div></section>"""
+    page('/around-town/','Around Point Richmond | The Hotel Mac & Suites','What is on during your stay in Point Richmond: theatre, shoreline, WWII history and the SF ferry. Stay at the historic Hotel Mac in the middle of town.',body,og_img='the-hotel-mac')
 
 # =============== GALLERY ===============
 GAL=['historic-front-dusk','hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','roomcountrygarden1','roomannexone','roombellows-3','roomhighcliff','bellows-king','roomhmswanderer','roomannexone7','coventry-bed','roomcarriagehouse105-3']
