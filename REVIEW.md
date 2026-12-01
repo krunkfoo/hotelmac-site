@@ -19,6 +19,7 @@ Generated with the site build. Everything below is something the build could not
 - `/about/`: About page history is carried over from the old site (dates, names, Duncan Hines). Confirm it is still the story the owner wants told, and add current ownership/renovation history if desired.
 - `/restaurant/`: Confirm the BiancoVerde website URL (https://www.biancoverdehotelmac.com/ came from the old site) and whether to link it. Hours and menu intentionally not stated.
 - `/around-town/`: Around Town planner: verify place schedules each season (data array in build.py).
+- `/around-town/`: Place cards are text-only: no hotel-owned or Wikimedia Commons (public domain / CC BY / CC BY-SA) photos of these places were available to the build. Supply owned photos or licensed Commons files with credits to add them.
 - `/around-town/`: Owner's 3-business local perk pilot can be added as a 'Hotel Mac guest perks' filter.
 - `/gallery/`: Gallery uses only photos that existed in the crawl. Several newer/larger room photos referenced by the old gallery were not in the crawl.
 - `/contact-directions/`: Directions (from Oakland and Marin) are carried over from the old site. Re-drive or check against current maps before launch; add directions from SF and from the south if wanted.

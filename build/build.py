@@ -1,8 +1,23 @@
 import json, os, re, html, shutil
-ROOT='/home/claude/hotelmac-site'
+ROOT='/home/claude/hotelmac-site'   # repo root (README.md, REVIEW.md)
+OUT=ROOT+'/site'                    # generated site (what Render publishes)
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import indigo_images
-MAN=json.load(open('/home/claude/hm-build/images-manifest.json'))
+MANIFEST_PATH='/home/claude/hm-build/images-manifest.json'
+def _manifest_from_images():
+    # Fallback when the crawl-time manifest is missing: rebuild it from site/images (-800/-1600 pairs).
+    from PIL import Image
+    man={}
+    for f in sorted(os.listdir(OUT+'/images')):
+        m=re.match(r'(.+)-(800|1600)\.webp$',f)
+        if not m: continue
+        w,h=Image.open(os.path.join(OUT,'images',f)).size
+        e=man.setdefault(m.group(1),{'variants':{}}); e['variants'][m.group(2)]=[f,w,h]
+    for e in man.values():
+        big=e['variants'].get('1600') or e['variants']['800']; e['orig']=[big[1],big[2]]; e['lowres']=big[1]<800
+    return man
+MAN=json.load(open(MANIFEST_PATH)) if os.path.exists(MANIFEST_PATH) else _manifest_from_images()
+indigo_images.OUT=OUT+'/images'
 indigo_images.ensure(MAN,save=False)
 DOMAIN='https://www.thehotelmac.com'
 BOOK='https://www.onressystems.com/reservations/?property=The-Hotel-Mac'
@@ -317,7 +332,7 @@ def page(path,title,desc,body,og_img='hotel-mac-blue-sky',jsonld=None,preload=No
 </body>
 </html>
 '''
-    fp=os.path.join(ROOT,path.lstrip('/'))
+    fp=os.path.join(OUT,path.lstrip('/'))
     if path.endswith('.html'): fn=fp
     else: os.makedirs(fp,exist_ok=True); fn=os.path.join(fp,'index.html')
     open(fn,'w').write(out)
@@ -573,6 +588,20 @@ def room_page(i,r):
     d=f'{name} at the Hotel Mac in Point Richmond. {r["bed"]}, sleeps {r["sleeps"]}. {b["name"]}, {b["addr"]}.'
     page(r['path'],title,d[:155],body,og_img=r['card'],jsonld=ld)
 
+def fig(slug,caption,sizes):
+    return f'<figure>{img(slug,ALT[slug],sizes)}<figcaption>{caption}</figcaption></figure>'
+def about_photos():
+    # Hotel's own photos of the 1911 Historic Hotel: exterior at dusk, rooftop sign, and a fireplace suite.
+    return ('<div class="about-photos">'
+      +fig("historic-front-dusk","The Historic Hotel, built in 1911, at dusk.","(min-width:860px) 540px, 92vw").replace("<figure>",'<figure class="lead">',1)
+      +fig("the-hotel-mac","The Hotel Mac sign on the roofline.","(min-width:860px) 270px, 46vw")
+      +fig("roombellows-1","The Bellows Suite, Historic Hotel.","(min-width:860px) 270px, 46vw")+'</div>')
+def about_interiors():
+    sz="(min-width:860px) 360px, 92vw"
+    return (fig("roomtallyho2","The Tally Ho Suite in the Historic Hotel.",sz)
+      +fig("roomcountrygarden","The Country Garden in the Historic Hotel.",sz)
+      +fig("roomhmswanderer","The HMS Wanderer in the Historic Hotel.",sz))
+
 # =============== ABOUT ===============
 def about():
     REWRITES.append('About: history text lightly edited from the old About page. Dropped the sentences about the restaurant having "new owners" and its "seasonal menus / full bar" (restaurant is now a separate business; spec says no menu claims). Kept the 1911, McAfee, Duncan Hines, 1971 fire and 1978 reopening history as stated.')
@@ -581,14 +610,15 @@ def about():
 <p>The Hotel Mac is a good base for work or play. Our rooms are appointed with robes, a small refrigerator, cable TV, Wi-Fi, free parking and a safe for valuables, and some have a cozy fireplace. Beds are queen size unless the room description says otherwise.</p>
 <p>We want every guest to feel looked after, and we look forward to welcoming you.</p>
 <div class="btn-row">{book("Check availability","page")}<a class="btn btn-line" href="/rooms/">See the rooms</a></div></div>
-<div>{img("the-hotel-mac",ALT["the-hotel-mac"],"(min-width:860px) 540px, 92vw")}</div></div></div></section>
+{about_photos()}</div></div></section>
 <section class="alt"><div class="wrap narrow prose"><p class="eyebrow">History</p><h2>The history of the Hotel Mac</h2><hr class="rule">
 <p>The three-story hotel was originally built in 1911 and was called the Colonial Hotel. When it first opened, it served diners and boarders, many of them employed at Standard Oil.</p>
 <p>In the 1930s, M.V. McAfee, a former manager of the Claremont Hotel, bought the hotel and renamed it Hotel Mac. The food in the main dining room was acclaimed by Duncan Hines as one of the exceptional dining establishments in the country.</p>
 <p>With the growth of the city and the start of World War II, the Hotel Mac lost its character and most of its following. A fire closed it in 1971.</p>
 <p>In early 1978, Bill Burnett and Griff Brazil, with other interested parties, formed a corporation to reopen the Hotel Mac as a fine dining establishment. Great effort and attention to detail went into restoring and renovating the building to its original state. The stained-glass windows were replaced and the existing wine cellar was restocked. After 35 years, Bill and Griff retired.</p>
 <p>Today the Historic Hotel has seven named rooms and suites, and the restaurant on the main floor is run by a separate business. <a href="/historic-hotel-point-richmond/">More about staying in the Historic Hotel</a>.</p>
-{verify('/about/','About page history is carried over from the old site (dates, names, Duncan Hines). Confirm it is still the story the owner wants told, and add current ownership/renovation history if desired.')}</div></section>
+{verify('/about/','About page history is carried over from the old site (dates, names, Duncan Hines). Confirm it is still the story the owner wants told, and add current ownership/renovation history if desired.')}</div>
+<div class="wrap"><div class="photo-row">{about_interiors()}</div></div></section>
 <section><div class="wrap">{cta_block()}</div></section>'''
     page('/about/','About the Hotel Mac | Built 1911, Point Richmond',"The Hotel Mac was built in 1911 as the Colonial Hotel and is listed in the National Register of Historic Buildings. Read its history.",body,og_img='the-hotel-mac')
 
@@ -697,6 +727,7 @@ def planner():
 def around():
     REWRITES.append('Around Town: the old page had one sentence and a link to pointrichmond.com. The page now has an interactive "What\'s on during your stay" planner (data in PLACES in build.py, owner-approved facts only) above the short old text.')
     VERIFY.append(('/around-town/','Around Town planner: verify place schedules each season (data array in build.py).'))
+    VERIFY.append(('/around-town/','Place cards are text-only: no hotel-owned or Wikimedia Commons (public domain / CC BY / CC BY-SA) photos of these places were available to the build. Supply owned photos or licensed Commons files with credits to add them.'))
     VERIFY.append(('/around-town/',"Owner's 3-business local perk pilot can be added as a 'Hotel Mac guest perks' filter."))
     body=pagehero('Around Point Richmond','A small historic village on the bay, with the hotel in the middle of it.','Around town')+f"""<section><div class="wrap narrow prose"><h2>Welcome to Point Richmond</h2>
 <p>Point Richmond is a small historic village on the bay, and the Hotel Mac is right in the middle of it. Below is a simple way to see what is on during your stay, from theatre across the street to the shoreline, WWII history and the ferry to San Francisco.</p></div></section>
@@ -884,8 +915,8 @@ def notfound():
 def write_support():
     # sitemap
     urls=''.join(f'  <url><loc>{DOMAIN}{p}</loc><lastmod>{lm}</lastmod></url>\n' for p,lm in PAGES)
-    open(f'{ROOT}/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
-    open(f'{ROOT}/robots.txt','w').write('User-agent: *\nDisallow: /\n')
+    open(f'{OUT}/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /\n')
     open(f'{ROOT}/README.md','w').write(README)
 
 README='''# The Hotel Mac & Suites: static website
@@ -927,9 +958,9 @@ Meta Pixel is off until `META_PIXEL_ID` is set in the build script (then it load
 
 if __name__=='__main__':
     # clean old output pages (keep styles.css, main.js)
-    for d in os.listdir(ROOT):
+    for d in os.listdir(OUT):
         if d in ('styles.css','main.js','images'): continue
-        p=os.path.join(ROOT,d); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+        p=os.path.join(OUT,d); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     VERIFY.append(('Site-wide','"Free parking" appears in room facts (old site). Owner confirmed: gated guest lot at 21 Washington Ave plus plenty of street parking. Confirm whether the lot is free.'))
     VERIFY.append(('Site-wide','Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site\'s promo-code field is not carried over.'))
     home(); rooms_index()
@@ -938,7 +969,7 @@ if __name__=='__main__':
     PAGES.sort()
     write_support()
     # remove unused images
-    imgdir=f'{ROOT}/images'; keep=set()
+    imgdir=f'{OUT}/images'; keep=set()
     for s in USED:
         for v in MAN[s]['variants'].values(): keep.add(v[0])
     removed=0
