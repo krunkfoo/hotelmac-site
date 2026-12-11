@@ -6,6 +6,8 @@ Generated with the site build. Everything below is something the build could not
 
 - `Site-wide`: "Free parking" appears in room facts (old site). Owner confirmed: gated guest lot at 21 Washington Ave plus plenty of street parking. Confirm whether the lot is free.
 - `Site-wide`: Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site's promo-code field is not carried over.
+- `/`: OnRes arrival, departure, and guest parameter names and format are unconfirmed. The date module opens the unchanged booking URL; guests must enter their dates again in OnRes.
+- `/`: Before publishing each guest review, owner confirms it is current and its platform terms allow display here.
 - `/contact-directions/`: Illustrated map: exact positions of Annex and Carriage House on the Washington/Railroad block (Carriage House, 30, drawn slightly north of the Annex, 36). Drawn from a satellite view; check the placement.
 - `/contact-directions/`: Illustrated map: exact position of the gated guest lot at 21 Washington Ave on the Washington side of the Annex / Carriage House block. Check the placement.
 - `/accommodation/the-bellows-suite/`: "Free parking" is carried over from the old site. Confirm guests still park free in the gated lot.
@@ -21,6 +23,9 @@ Generated with the site build. Everything below is something the build could not
 - `/around-town/`: Around Town planner: verify place schedules each season (data array in build.py).
 - `/around-town/`: Place cards are text-only: no hotel-owned or Wikimedia Commons (public domain / CC BY / CC BY-SA) photos of these places were available to the build. Supply owned photos or licensed Commons files with credits to add them.
 - `/around-town/`: Owner's 3-business local perk pilot can be added as a 'Hotel Mac guest perks' filter.
+- `/around-town/`: Confirm the nearest Bay Trail access point and route before adding directions.
+- `/around-town/`: Confirm BART station, connection options, and current ferry service before adding travel advice.
+- `/around-town/`: Confirm travel routes and times for Chevron, Kaiser, Berkeley, and San Francisco before giving directions or distances.
 - `/gallery/`: Gallery uses only photos that existed in the crawl. Several newer/larger room photos referenced by the old gallery were not in the crawl.
 - `/contact-directions/`: Directions (from Oakland and Marin) are carried over from the old site. Re-drive or check against current maps before launch; add directions from SF and from the south if wanted.
 - `/hotel-near-chevron-richmond/`: Add the drive time from the hotel to the Chevron Richmond refinery (and which gate), e.g. "about X minutes by car". Not stated anywhere; left out.
@@ -66,6 +71,17 @@ Generated with the site build. Everything below is something the build could not
 - Contact & Directions: directions from Oakland and Marin kept from the old site (lightly reworded); email and phone corrected per owner facts; old restaurant phone removed; FAQ is new and uses only owner facts.
 - Room descriptions: lightly reworded from the old room pages (facts unchanged, "Please note: located in a building adjacent" replaced with the building and address from the owner facts). Room facts lists are taken from each old page's "Room Facilities" and description.
 - Old homepage and Rooms-page text is not reused as-is; cards use the old room summaries, shortened.
+- Homepage hero now leads with Point Richmond, room choice, gated parking, and self check-in; all are existing site facts.
+- Room filters and badges are derived from the existing room records. The Long stay / desk badge requires an explicit desk or extended-stay description.
+- Room descriptions: lightly reworded from the old room pages (facts unchanged, "Please note: located in a building adjacent" replaced with the building and address from the owner facts). Room facts lists are taken from each old page's "Room Facilities" and description.
+- Old homepage and Rooms-page text is not reused as-is; cards use the old room summaries, shortened.
+
+## Mobile pass
+
+- Header menu has a viewport-height scroll area on narrow screens. Room filters wrap and the complete card list remains available without JavaScript. The illustrated map scrolls horizontally at small widths so its labels stay readable. The sticky CTA has extra page clearance above the safe area.
+- OnRes date parameter format remains unconfirmed in the repo. The homepage date module keeps the base booking handoff and tells guests to enter dates again in OnRes; passing selected dates through is pending verification.
+- A visual browser pass and screenshots remain pending: the local browser access host was unavailable in this environment. CSS and generated markup were checked locally.
+
 
 ## 3. Photos: ownership and quality
 
@@ -77,9 +93,10 @@ Generated with the site build. Everything below is something the build could not
 ## 4. Skipped or not done
 
 - `/page/2/` and `/page/3/` (blog pagination on the old site) not rebuilt, per spec.
-- No booking widget on the site: every "Check availability" button links to the OnRes booking engine (`https://www.onressystems.com/reservations/?property=The-Hotel-Mac`), so there are no date pickers or promo-code fields.
+- The homepage date module opens the existing OnRes URL. Date and guest parameter names are unconfirmed, so guests must re-enter them in OnRes.
+- The guest proof section reads `build/reviews.json` and stays hidden while it is empty. No review text has been added.
 - No embedded Google Map (speed); a "Open in Google Maps" link is used and a schematic SVG shows the three buildings.
-- No ratings, reviews or awards anywhere, and no rates, drive times or distances (each is a VERIFY item above).
+- No ratings, reviews or awards in the current site, and no rates, drive times or distances were added.
 - Old restaurant phone (510) 374-6511, restaurant address (50 Washington Avenue) and the old email-protection markup were not used. The old Contact page also listed hotel phone 510-253-5088 (kept) and email (replaced with info@thehotelmac.com).
 - Old site slider, WooCommerce, WordPress scripts, shortcodes and tracking were not carried over, except GTM-58499MVM.
 - Redirects: not needed for this site map; if the old site had other URLs (attachments, feeds, `?s=` searches), add redirects at the host.
