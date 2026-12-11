@@ -369,7 +369,7 @@ FAQS=[
 ]
 
 def cta_block(title='Ready to book?',sub='Check live availability and rates in our secure reservation system.',loc='page'):
-    return f'<div class="cta"><h2>{title}</h2><p>{sub}</p><div class="btn-row">{book("Check availability",loc)}<a class="btn btn-line" href="{SMS}" data-track="text_click" data-loc="{loc}">Text us</a></div>{booking_reassurance(loc)}</div>'
+    return f'<div class="cta"><h2>{title}</h2><p>{sub}</p><div class="btn-row">{book("Check availability",loc)}<a class="btn btn-line" href="{TEL}" data-track="call_click" data-loc="{loc}">Call {PHONE}</a></div>{booking_reassurance(loc)}</div>'
 
 # ---------- illustrated street map + building cards ----------
 from urllib.parse import quote_plus
