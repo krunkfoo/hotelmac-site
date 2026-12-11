@@ -1,6 +1,6 @@
 import os,re,sys,html
 from html.parser import HTMLParser
-ROOT='/home/claude/hotelmac-site'
+ROOT=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'site')
 fails=[];notes=[]
 def F(m): fails.append(m)
 pages={}
@@ -123,7 +123,8 @@ for p in parsed.values(): used|={os.path.basename(x) for x in p.srcs if x and x.
 for f in os.listdir(ROOT+'/images'):
     if f not in used: notes.append(f'unused image {f}')
 for fn in ('REVIEW.md','README.md','styles.css','main.js'):
-    if not os.path.exists(f'{ROOT}/{fn}'): F(f'missing {fn}')
+    base=os.path.dirname(ROOT) if fn.endswith('.md') else ROOT
+    if not os.path.exists(f'{base}/{fn}'): F(f'missing {fn}')
 tot=sum(open(pages[r]).read().count('VERIFY:') for r in pages)
 print(f'pages: {len(pages)}  images size: {sz/1048576:.1f} MB  VERIFY comments in HTML: {tot}')
 for n in notes: print('note:',n)

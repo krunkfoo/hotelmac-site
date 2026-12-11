@@ -35,14 +35,30 @@
     });
   }
 
+  // Date parameters are not confirmed; submit to the existing URL and retain its UTM handoff.
+  var dateForm = d.querySelector('[data-booking-form]');
+  if (dateForm) {
+    var arrival = d.getElementById('home-arrival'), departure = d.getElementById('home-departure');
+    var now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    arrival.min = departure.min = today;
+    arrival.addEventListener('change', function () {
+      departure.min = arrival.value || today;
+      if (departure.value && departure.value <= arrival.value) departure.value = '';
+    });
+    dateForm.addEventListener('submit', function (e) {
+      var heroBooking = d.querySelector('.hero a[data-track="booking_click"]');
+      if (heroBooking) { e.preventDefault(); w.location.assign(heroBooking.href); }
+    });
+  }
+
   // Click tracking
   d.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('a[data-track]') : null;
+    var a = e.target.closest ? e.target.closest('[data-track]') : null;
     if (!a) return;
     w.dataLayer.push({
       event: a.getAttribute('data-track'),
       link_location: a.getAttribute('data-loc') || 'page',
-      link_url: a.getAttribute('href')
+      link_url: a.getAttribute('href') || (a.form && a.form.action) || ''
     });
     if (typeof w.fbq === 'function') {
       var ev = a.getAttribute('data-track'), loc = a.getAttribute('data-loc') || 'page';
@@ -65,6 +81,80 @@
       });
     });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target.hasAttribute('data-close')) lb.close(); });
+  }
+})();
+
+/* Room filters: the complete room list remains readable without JavaScript. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.room-filters');
+  if (!root) return;
+  var chips = [].slice.call(root.querySelectorAll('[data-room-filter]'));
+  var cards = [].slice.call(document.querySelectorAll('.room-card'));
+  var clear = root.querySelector('[data-room-clear]');
+  var status = root.querySelector('.room-filter-status');
+  function update() {
+    var active = chips.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })
+      .map(function (b) { return b.getAttribute('data-room-filter'); });
+    var shown = 0;
+    cards.forEach(function (card) {
+      var tags = (card.getAttribute('data-room-filters') || '').split(' ');
+      card.hidden = !active.every(function (key) { return tags.indexOf(key) !== -1; });
+      if (!card.hidden) shown++;
+    });
+    document.querySelectorAll('.room-group').forEach(function (group) {
+      group.hidden = !group.querySelector('.room-card:not([hidden])');
+    });
+    clear.hidden = !active.length;
+    status.textContent = active.length ? 'Showing ' + shown + ' of ' + cards.length + ' rooms.' : '';
+  }
+  chips.forEach(function (button) {
+    button.addEventListener('click', function () {
+      button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      update();
+    });
+  });
+  clear.addEventListener('click', function () {
+    chips.forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+    update();
+  });
+})();
+
+/* Approved guest reviews only; no carousel markup is built for an empty feed. */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-reviews]');
+  if (!root) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    root.classList.add('reduced');
+    return;
+  }
+  var items = [].slice.call(root.querySelectorAll('.review-item'));
+  var dots = [].slice.call(root.querySelectorAll('[data-review-dot]'));
+  var list = root.querySelector('.review-list');
+  var pause = root.querySelector('[data-review-pause]');
+  var index = 0, paused = false, held = false, liveTimer;
+  function show(next, manual) {
+    index = (next + items.length) % items.length;
+    if (manual) {
+      list.setAttribute('aria-live', 'polite');
+      window.clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(function () { list.setAttribute('aria-live', 'off'); }, 1200);
+    }
+    items.forEach(function (item, i) { item.classList.toggle('active', i === index); item.setAttribute('aria-hidden', i === index ? 'false' : 'true'); });
+    dots.forEach(function (dot, i) { dot.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+  }
+  root.querySelector('[data-review-prev]').addEventListener('click', function () { show(index - 1, true); });
+  root.querySelector('[data-review-next]').addEventListener('click', function () { show(index + 1, true); });
+  dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i, true); }); });
+  pause.addEventListener('click', function () { held = !held; pause.setAttribute('aria-pressed', held ? 'true' : 'false'); pause.textContent = held ? 'Play' : 'Pause'; });
+  root.addEventListener('mouseenter', function () { paused = true; });
+  root.addEventListener('mouseleave', function () { paused = false; });
+  root.addEventListener('focusin', function () { paused = true; });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) paused = false; });
+  show(0);
+  if (items.length > 1) {
+    window.setInterval(function () { if (!paused && !held && !document.hidden) show(index + 1, false); }, 7000);
   }
 })();
 
