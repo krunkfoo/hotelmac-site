@@ -525,7 +525,7 @@ FINDER_GROUND=('<g transform="translate(-309 -110)">'
  '<g fill="#a4b08a"><circle cx="702" cy="311" r="13"/><circle cx="723" cy="390" r="9"/><circle cx="688" cy="446" r="10"/><circle cx="844" cy="516" r="9"/><circle cx="856" cy="427" r="12"/><circle cx="467" cy="193" r="12"/></g>'
  '</g>')
 def finder():
-    v=verify('/contact-directions/','3D building finder: building footprints, heights and the gold hotel-entrance dot (10 Cottage Ave) are approximate, traced from a 2024 aerial by the ChatGPT prototype. Check positions and the entrance location before launch.')
+    v=verify('/contact-directions/','3D building finder: guest entry at 10 Cottage Ave confirmed by owner (Dec 17 2026). Building footprints, heights and the exact dot position are approximate, traced from a 2024 aerial by the ChatGPT prototype.')
     groups=[('historic','Historic Hotel'),('annex','Annex'),('carriage','Carriage House')]
     opts=''.join('<optgroup label="'+lab+'">'+''.join(f'<option value="{r["num"]}" data-b="{k}">Room {r["num"]} &middot; {esc(r["short"])}</option>' for r in sorted(ROOMS,key=lambda r:r['num']) if r['bld']==k)+'</optgroup>' for k,lab in groups)
     data=json.dumps([dict(key=f['key'],name=f['name'],addr=f['addr'],rooms=f['rooms'],maps=maps_url(f['addr']).replace('&amp;','&'),geo=f['geo']) for f in FINDER_SITES])

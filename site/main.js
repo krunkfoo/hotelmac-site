@@ -355,7 +355,10 @@
       var tp = map(x, y, H); tags.push([tp[0], tp[1], i]);
     });
     var e = map(60, 282, 0), used = [];
-    out += '<g class="f-entry"><circle cx="' + e[0] + '" cy="' + e[1] + '" r="8" fill="#ffc752" stroke="#422508" stroke-width="3"/></g>';
+    var lx = Math.min(562, Math.max(119, e[0])), ly = e[1] > 381 ? e[1] - 89 : e[1] + 70;
+    used.push([lx, ly], [lx + 28, ly], [lx - 28, ly]);
+    out += '<g class="f-entry"><path d="M' + e[0] + ' ' + e[1] + ' L' + lx + ' ' + ly + '" stroke="#845119" stroke-width="3"/><circle cx="' + e[0] + '" cy="' + e[1] + '" r="8" fill="#ffc752" stroke="#422508" stroke-width="3"/>' +
+      '<g transform="translate(' + lx + ' ' + ly + ')"><rect x="-111" y="-25" width="222" height="50" rx="10" fill="#ffdf91" stroke="#85501f"/><text font-family="system-ui,sans-serif" text-anchor="middle" fill="#402710"><tspan x="0" y="-4" font-size="14" font-weight="700">HOTEL GUEST ENTRY</tspan><tspan x="0" y="16" font-size="18">10 Cottage Ave</tspan></text></g></g>';
     tags.forEach(function (tg) {
       var X = tg[0], Y = tg[1], i = tg[2], left = Math.min(592, Math.max(88, X)), top = Math.max(20, Math.min(466, Y - 31));
       for (var tries = 0; tries < 12 && used.some(function (q) { return Math.abs(q[0] - left) < 171 && Math.abs(q[1] - top) < 38; }); tries++) top = top > 240 ? top - 40 : top + 40;
