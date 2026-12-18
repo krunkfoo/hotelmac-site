@@ -365,3 +365,20 @@ details.faq .ans p:last-child{margin-bottom:0}
 .about-photos figcaption,.photo-row figcaption{font-size:.82rem;line-height:1.35;color:var(--muted,#6b6659);margin-top:.35rem}
 .photo-row{display:grid;gap:1rem;margin-top:2.2rem}
 @media(min-width:700px){.photo-row{grid-template-columns:repeat(3,1fr)}}
+/* "Which building is mine?" finder */
+.finder-bar{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding:.6rem .5rem .4rem}
+.finder-bar label{font-family:Georgia,serif;font-size:1.25rem;color:var(--ink,#1d2347)}
+.finder-bar select{flex:1 1 220px;font:inherit;padding:.55rem .6rem;border:1px solid var(--line);border-radius:6px;background:#fff;min-height:44px}
+.finder-ctl{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 .5rem .4rem}
+.finder-ctl button{font:600 .85rem system-ui,sans-serif;min-width:44px;min-height:40px;padding:.35rem .7rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:#1d2347;cursor:pointer}
+.finder-ctl button[aria-pressed="true"]{background:#1d2347;color:#fff}
+.finder-stage{background:#f4ead0;border-radius:4px}
+.finder-svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:grab;user-select:none}
+.finder-svg .f-b{cursor:pointer}
+.finder-info:not(:empty){padding:.7rem .5rem .2rem}
+.finder-info p{margin:0 0 .6rem}
+.finder-note{font-size:.85rem;color:var(--muted)}
+.bcard.on{outline:3px solid #ffcb52;outline-offset:2px}
+@media(max-width:760px){.diagram.finder{overflow:visible}.diagram.finder svg{min-width:0}}
+.buildings>*{min-width:0}
+.finder-bar select{min-width:0;max-width:100%}

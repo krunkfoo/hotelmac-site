@@ -507,6 +507,38 @@ CARDS=[
  dict(n='3',key='carriage',name='Carriage House',rooms='101&ndash;105',addr='30 Railroad Ave',img=('carriagehouseexterior',None),
       facts=['Curated for long stays: larger rooms with kitchenettes','Four studios and a one-bedroom suite; room 102 is the ADA room','Dogs are welcome here only']),
 ]
+# ---------- "Which building is mine?" 3D finder ----------
+# Ported from the ChatGPT prototype (Hotel-Mac-Entrance.html, Dec 2026). Footprints are in the
+# ground-plan coordinates of FINDER_GROUND: [x, y, width, depth, height, angle_deg, colour].
+FINDER_SITES=[
+ dict(key='historic',name='Historic Hotel',addr='10 Cottage Ave',rooms='301-307',geo=[96,243,179,72,59,43,'#a5513b']),
+ dict(key='carriage',name='Carriage House',addr='30 Railroad Ave',rooms='101-105',geo=[470,351,125,57,42,11.5,'#bdb8ac']),
+ dict(key='annex',name='Annex',addr='36 Railroad Ave',rooms='201-203',geo=[447,411,118,33,25,11.5,'#908d7f']),
+ dict(key='parking',name='Guest parking',addr='21 Washington Ave',rooms='Gated lot',geo=[494,208,0,0,0,0,'#193844']),
+]
+FINDER_GROUND=('<g transform="translate(-309 -110)">'
+ '<g fill="#dfd4b7" stroke="#d3c39f" stroke-width="2"><path d="M400 260l82 -80 105 105 -78 80Z M487 170l47 -50 111 108 -47 45Z M516 535l40 -44 91 24 -16 65Z M579 464l67 -70 32 8 -21 80Z M685 357l68 14 -7 30 -68 -14Z M819 228l76 13 -11 39 -75 -14Z M464 580l39 -35 108 68 -115 15Z"/></g>'
+ '<defs><path id="fw-wash" d="M347 631L810 127"/><path id="fw-cott" d="M141 206L422 475"/><path id="fw-rail" d="M872 611L984 103"/></defs>'
+ '<g stroke="#fffcf6" fill="none" stroke-width="42"><use href="#fw-wash"/><use href="#fw-cott"/><use href="#fw-rail"/></g>'
+ '<g fill="#49483b" font-size="16" letter-spacing="1.5" font-family="Georgia,serif"><text dy="5"><textPath href="#fw-wash" startOffset="44%">WASHINGTON AVE</textPath></text><text dy="5"><textPath href="#fw-cott" startOffset="46%">COTTAGE AVE</textPath></text><text dy="5"><textPath href="#fw-rail" startOffset="16%">RAILROAD AVE</textPath></text></g>'
+ '<path d="M749 271L878 299 864 366 734 338Z" fill="#d3c9b0" stroke="#8e7745" stroke-dasharray="6 3" stroke-width="3"/>'
+ '<g fill="#a4b08a"><circle cx="702" cy="311" r="13"/><circle cx="723" cy="390" r="9"/><circle cx="688" cy="446" r="10"/><circle cx="844" cy="516" r="9"/><circle cx="856" cy="427" r="12"/><circle cx="467" cy="193" r="12"/></g>'
+ '</g>')
+def finder():
+    v=verify('/contact-directions/','3D building finder: building footprints, heights and the gold hotel-entrance dot (10 Cottage Ave) are approximate, traced from a 2024 aerial by the ChatGPT prototype. Check positions and the entrance location before launch.')
+    groups=[('historic','Historic Hotel'),('annex','Annex'),('carriage','Carriage House')]
+    opts=''.join('<optgroup label="'+lab+'">'+''.join(f'<option value="{r["num"]}" data-b="{k}">Room {r["num"]} &middot; {esc(r["short"])}</option>' for r in sorted(ROOMS,key=lambda r:r['num']) if r['bld']==k)+'</optgroup>' for k,lab in groups)
+    data=json.dumps([dict(key=f['key'],name=f['name'],addr=f['addr'],rooms=f['rooms'],maps=maps_url(f['addr']).replace('&amp;','&'),geo=f['geo']) for f in FINDER_SITES])
+    return (f'<figure class="diagram finder" id="finder" data-sites="{esc(data)}">'
+      f'<div class="finder-bar"><label for="finder-room">Which building is mine?</label><select id="finder-room"><option value="">Choose your room number</option>{opts}</select></div>'
+      f'<div class="finder-ctl" hidden><button type="button" data-f="reset">Overview</button><button type="button" data-f="flat" aria-pressed="false">2D view</button>'
+      f'<button type="button" data-f="left" aria-label="Turn left">&#8630;</button><button type="button" data-f="right" aria-label="Turn right">&#8631;</button>'
+      f'<button type="button" data-f="in" aria-label="Zoom in">+</button><button type="button" data-f="out" aria-label="Zoom out">&minus;</button></div>'
+      f'<div class="finder-stage">{map_svg()}</div>'
+      f'<template id="finder-ground">{FINDER_GROUND}</template>'
+      f'<div class="finder-info" aria-live="polite"></div>'
+      f'<figcaption>Illustrated map; shapes and heights are approximate. Drag to turn it. Your arrival message has the exact door and parking instructions.</figcaption>{v}</figure>')
+
 def bcard(c):
     slug,alt=c['img']; alt=alt or ALT[slug]
     note='<span class="ph-note">A room in the Annex</span>' if c['key']=='annex' else ''
@@ -521,7 +553,7 @@ def buildings_section(h2tag='h2',link=True):
     cards=''.join(bcard(c) for c in CARDS)
     return f'''<section class="alt" id="buildings"><div class="wrap"><div class="narrow"><p class="eyebrow">Good to know before you arrive</p><{h2tag}>Three buildings, one hotel</{h2tag}><hr class="rule">
 <p class="lead">Your room may be in one of three nearby buildings. We'll send your exact door, parking, and self-check-in instructions on arrival day.</p></div>
-<div class="buildings"><figure class="diagram">{map_svg()}<figcaption>Illustrated map. Tap an address for directions.</figcaption></figure>
+<div class="buildings">{finder()}
 <div class="bcards">{cards}</div></div>
 <div class="pstrip"><p><span class="pbadge" aria-hidden="true">P</span><span><strong>Gated guest lot at 21 Washington Ave.</strong> Plenty of street parking nearby too.</span></p><p>Arrival details for your building are sent on the day you arrive.{more}</p></div></div></section>'''
 
@@ -636,6 +668,7 @@ def room_page(i,r):
     where={'historic':f'This room is in the Historic Hotel, 10 Cottage Ave (Washington Ave / Cottage Ave). The building has an elevator. Gated guest parking is at 21 Washington Ave.',
            'annex':f'This room is in the Annex, 36 Railroad Ave, a separate building from the Historic Hotel at 10 Cottage Ave. Gated guest parking is at 21 Washington Ave.',
            'carriage':f'This room is in the Carriage House, 30 Railroad Ave, a separate building from the Historic Hotel at 10 Cottage Ave. Gated guest parking is at 21 Washington Ave. Dogs are welcome in Carriage House rooms.'}[r['bld']]
+    where+=f' <a href="/contact-directions/?room={r["num"]}#buildings">See it on the 3D map</a>.'
     extra=''
     if False:
         extra=''

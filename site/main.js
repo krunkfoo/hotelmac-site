@@ -294,3 +294,97 @@
   });
   update();
 })();
+
+/* "Which building is mine?" 3D finder. Ported from the ChatGPT prototype; draws SVG, no libraries. */
+(function () {
+  'use strict';
+  var d = document, w = window, fig = d.getElementById('finder');
+  if (!fig || !fig.querySelector('template')) return;
+  var sites = JSON.parse(fig.getAttribute('data-sites')), NS = 'http://www.w3.org/2000/svg';
+  var sel = d.getElementById('finder-room'), info = fig.querySelector('.finder-info'), ctl = fig.querySelector('.finder-ctl');
+  var stage = fig.querySelector('.finder-stage');
+  stage.innerHTML = '<svg class="finder-svg" viewBox="0 0 680 490" role="img" aria-label="3D illustrated map of the three Hotel Mac buildings and guest parking" xmlns="' + NS + '"><g class="f-land"></g><g class="f-models"></g></svg>';
+  var svg = stage.firstChild, land = svg.querySelector('.f-land'), models = svg.querySelector('.f-models');
+  land.innerHTML = fig.querySelector('template').innerHTML;
+  ctl.hidden = false;
+  var angle = 0, flat = false, z = 1, active = -1;
+  var shade = { historic: '#703e35', carriage: '#9b9993', annex: '#666668' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function idx(key) { for (var i = 0; i < sites.length; i++) if (sites[i].key === key) return i; return -1; }
+  function pick(i, room) {
+    active = i;
+    var s = sites[i];
+    d.querySelectorAll('.bcard').forEach(function (c) { c.classList.toggle('on', c.id === 'bld-' + s.key); });
+    var head = room ? 'Room ' + esc(room) + ' is in the ' + esc(s.name) : esc(s.name);
+    info.innerHTML = '<p><strong>' + head + '</strong><br>' + esc(s.addr) + ' &middot; ' + (s.key === 'parking' ? 'gated guest lot' : 'rooms ' + esc(s.rooms)) +
+      '</p><a class="btn btn-line" href="' + esc(s.maps) + '" rel="noopener" data-track="map_click" data-loc="finder">Open in Google Maps</a>' +
+      (s.key !== 'parking' ? '<p class="finder-note">Park in the gated lot at 21 Washington Ave. Your arrival message has the exact door.</p>' : '');
+    draw();
+  }
+  function draw() {
+    var c = Math.cos(angle) * z, s = Math.sin(angle) * z, h = flat ? 1 : 0.75, v = flat ? 0 : 0.662;
+    var tx = 340 - 306 * c + 267 * s, ty = 245 - h * (306 * s + 267 * c);
+    land.setAttribute('transform', 'matrix(' + [c, h * s, -s, h * c, tx, ty].join(' ') + ')');
+    function map(x, y, b) { return [tx + x * c - y * s, ty + (x * s + y * c) * h - b * v]; }
+    var out = '', tags = [];
+    var order = sites.map(function (_, i) { return i; }).sort(function (a, b) { return map(sites[a].geo[0], sites[a].geo[1], 0)[1] - map(sites[b].geo[0], sites[b].geo[1], 0)[1]; });
+    order.forEach(function (i) {
+      var g = sites[i].geo, x = g[0], y = g[1], W = g[2], D = g[3], H = g[4], a = g[5] * Math.PI / 180, color = g[6], key = sites[i].key;
+      function p(u, l, b) { return map(x + u * Math.cos(a) - l * Math.sin(a), y + u * Math.sin(a) + l * Math.cos(a), b); }
+      function poly(pts, f, st) { out += '<polygon points="' + pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" fill="' + f + '" stroke="' + (st || 'none') + '" stroke-width="2"/>'; }
+      out += '<g class="f-b" data-i="' + i + '">';
+      var cr = [[-W / 2, -D / 2], [W / 2, -D / 2], [W / 2, D / 2], [-W / 2, D / 2]];
+      if (W) {
+        if (!flat) for (var j = 0; j < 4; j++) {
+          var u0 = cr[j][0], l0 = cr[j][1], u1 = cr[(j + 1) % 4][0], l1 = cr[(j + 1) % 4][1];
+          var r = function (f, b) { return p(u0 + (u1 - u0) * f, l0 + (l1 - l0) * f, b); };
+          if (r(0, 0)[0] < r(1, 0)[0]) continue;
+          poly([r(0, 0), r(1, 0), r(1, H), r(0, H)], j % 2 ? shade[key] : color);
+          if (key === 'carriage') for (var k0 = 3; k0 < H; k0 += 4) poly([r(0, k0), r(1, k0), r(1, k0 + 0.6), r(0, k0 + 0.6)], 'rgba(255,255,255,.4)');
+          var count = j % 2 ? (key === 'historic' ? 3 : 2) : (key === 'historic' ? 7 : 5), rows = key === 'historic' ? 3 : key === 'carriage' ? 2 : 1;
+          for (var row = 0; row < rows; row++) for (var k = 0; k < count; k++) {
+            var m = (k + 0.5) / count, b = row * H / rows + 4, t = b + H / rows * 0.51, uu = 0.24 / count;
+            poly([r(m - uu, b), r(m + uu, b), r(m + uu, t), r(m - uu, t)], (k + row + j) % 4 === 1 ? '#465366' : '#ffda88', '#4e3933');
+          }
+        }
+        poly(cr.map(function (q) { return p(q[0], q[1], H); }), color, i === active ? '#ffcb52' : '#fff6de');
+      } else if (i === active) {
+        var cc = map(x, y, 0); out += '<circle cx="' + cc[0] + '" cy="' + cc[1] + '" r="37" fill="none" stroke="#ad6225" stroke-width="4"/>';
+      }
+      out += '</g>';
+      var tp = map(x, y, H); tags.push([tp[0], tp[1], i]);
+    });
+    var e = map(60, 282, 0), used = [];
+    out += '<g class="f-entry"><circle cx="' + e[0] + '" cy="' + e[1] + '" r="8" fill="#ffc752" stroke="#422508" stroke-width="3"/></g>';
+    tags.forEach(function (tg) {
+      var X = tg[0], Y = tg[1], i = tg[2], left = Math.min(592, Math.max(88, X)), top = Math.max(20, Math.min(466, Y - 31));
+      for (var tries = 0; tries < 12 && used.some(function (q) { return Math.abs(q[0] - left) < 171 && Math.abs(q[1] - top) < 38; }); tries++) top = top > 240 ? top - 40 : top + 40;
+      used.push([left, top]);
+      out += '<g class="f-b" data-i="' + i + '"><path d="M' + X + ' ' + Y + ' L' + left + ' ' + top + '" stroke="#1d2347" stroke-width="2"/><rect x="' + (left - 83) + '" y="' + (top - 17) + '" width="166" height="34" rx="17" fill="' + (i === active ? '#923e24' : '#1d2347') + '"/><text x="' + left + '" y="' + (top + 6) + '" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="18">' + esc(sites[i].name) + '</text></g>';
+    });
+    models.innerHTML = out;
+  }
+  models.addEventListener('click', function (ev) { var g = ev.target.closest('.f-b'); if (g) { sel.value = ''; pick(+g.getAttribute('data-i')); } });
+  sel.addEventListener('change', function () {
+    var o = sel.options[sel.selectedIndex]; if (!o.value) return;
+    pick(idx(o.getAttribute('data-b')), o.value);
+    w.dataLayer.push({ event: 'room_finder', room: o.value });
+  });
+  ctl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var f = b.getAttribute('data-f');
+    if (f === 'reset') { z = 1; angle = 0; flat = false; }
+    if (f === 'flat') flat = !flat;
+    if (f === 'left') angle -= 0.3; if (f === 'right') angle += 0.3;
+    if (f === 'in') z = Math.min(1.7, z * 1.15); if (f === 'out') z = Math.max(0.78, z * 0.87);
+    var fb = ctl.querySelector('[data-f="flat"]'); fb.setAttribute('aria-pressed', flat ? 'true' : 'false'); fb.textContent = flat ? '3D view' : '2D view';
+    draw();
+  });
+  var start = null;
+  svg.addEventListener('pointerdown', function (e) { start = e.clientX; });
+  svg.addEventListener('pointermove', function (e) { if (start != null && Math.abs(e.clientX - start) > 4) { angle += (e.clientX - start) * 0.006; start = e.clientX; draw(); } });
+  w.addEventListener('pointerup', function () { start = null; });
+  w.addEventListener('pointercancel', function () { start = null; });
+  var q = /[?&]room=(\d{3})/.exec(w.location.search), pre = q && sel.querySelector('option[value="' + q[1] + '"]');
+  if (pre) { sel.value = q[1]; pick(idx(pre.getAttribute('data-b')), q[1]); } else draw();
+})();
