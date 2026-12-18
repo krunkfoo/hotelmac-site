@@ -117,6 +117,46 @@ ALT={
 'carriage103-6':'Queen bed with plaid bedding in Carriage House 103',
 'carriage104-5':'Bathroom with glass shower in Carriage House 104',
 'roomcarriagehouse105-3':'Living area with sofa and kitchen appliances in Carriage House Suite 105',
+'hotel-fine-foods-sign':'Painted "Hotel Mac Fine Foods" sign on the side of the red brick building',
+'roomraffles-2':'Queen bed with striped quilt, desk and armoire in the Raffles',
+'roomraffles1':'Queen bed with striped quilt beside a desk and lamp in the Raffles',
+'roomraffles2':'Bathroom with tub, striped curtain and arched mirror in the Raffles',
+'roomtallyho':'King bed with purple bedding between two nightstands in the Tally Ho Suite',
+'roomtallyho-1':'King bed and striped wallpaper in the Tally Ho Suite bedroom',
+'roomtallyho-2':'Sofa, armchair and fireplace in the Tally Ho Suite living room',
+'roomtallyho-3':'Living room fireplace with a view through to the bedroom in the Tally Ho Suite',
+'roomtallyho-4':'Hallway from the entry into the Tally Ho Suite living room',
+'roomtallyho-5':'Bathroom with jetted tub and vanity in the Tally Ho Suite',
+'roomtallyho1':'King bed seen through the bedroom doorway in the Tally Ho Suite',
+'roomtallyhobathroom':'Bathroom with glass walk-in shower in the Tally Ho Suite',
+'roomannextwo2':'Glass shower and sink in the Annex 202 bathroom',
+'roomannextwo4':'Writing desk, armchair and doorway to the bathroom in Annex 202',
+'roomannexthree':'Queen bed, armchair and wood cabinet in Annex 203',
+'roomannexthree2':'Queen bed and wall mirrors in Annex 203',
+'roomannexthree3':'Glass-walled tile shower in the Annex 203 bathroom',
+'carriage101':'Queen bed with blue bedding and a desk in Carriage House 101',
+'carriage101-2':'Kitchenette with sink, coffee maker and a small dining table in Carriage House 101',
+'carriage101-3':'Studio with dresser, TV and dining table in Carriage House 101',
+'carriage101-4':'Kitchenette with stove, microwave and open shelving in Carriage House 101',
+'roomcarriagehouse102':'Kitchenette and queen bed behind a half wall in Carriage House 102',
+'roomcarriagehouse102-1':'Roll-in shower with grab bars and fold-down seat in Carriage House 102',
+'roomcarriagehouse102-2':'Kitchenette with sink and microwave next to the bathroom door in Carriage House 102',
+'roomcarriagehouse102-4':'Queen bed with red bedding and a TV cabinet in Carriage House 102',
+'carriage103':'Kitchenette with stove and microwave by the windows in Carriage House 103',
+'carriage103-1':'Queen bed with plaid blanket and French doors in Carriage House 103',
+'carriage103-2':'Dresser, TV and dining table looking toward the kitchenette in Carriage House 103',
+'carriage103-3':'Dining table and kitchenette with a door to the patio in Carriage House 103',
+'carriage103-4':'Bathroom with glass shower in Carriage House 103',
+'carriage103-5':'Door open to the private patio in Carriage House 103',
+'carriage104-1':'Queen bed with red bedding and a red armchair in Carriage House 104',
+'carriage104-2':'Dresser, TV and armchair across from the bed in Carriage House 104',
+'carriage104-3':'Studio with kitchenette, dining table and bed in Carriage House 104',
+'carriage104-4':'Kitchenette and dining table in Carriage House 104',
+'carriage104-6':'Kitchenette, dining table and entry door in Carriage House 104',
+'roomcarriagehouse105':'Sofa, coffee table and kitchen in Carriage House Suite 105',
+'roomcarriagehouse105-1':'King bed and armchair in the Carriage House Suite 105 bedroom',
+'roomcarriagehouse105-2':'Bathroom with glass shower in Carriage House Suite 105',
+'roomcarriagehouse105-4':'Bedroom with dresser and TV looking into the kitchen in Carriage House Suite 105',
 }
 
 # ---------- rooms ----------
@@ -151,12 +191,12 @@ ROOMS=[
   summary='Queen bed, a sitting area by a vaulted window and an office area with a desk.',
   desc=['The Raffles sleeps two, with a queen bed and a sitting area next to a vaulted window.','There is an office area with a desk, which suits a work trip, and a full bath with bathtub and shower.'],
   facts=['Queen bed','Sitting area by a vaulted window','Office area with desk','Full bath with bathtub and shower','Mini-fridge','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['roomraffles'],card='roomraffles'),
+  imgs=['roomraffles','roomraffles1','roomraffles-2','roomraffles2'],card='roomraffles'),
  dict(slug='the-tally-ho-suite',num='307',name='The Tally Ho Suite',short='Tally Ho Suite',bld='historic',sleeps=4,bed='King bed',
   summary='Separate sleeping area with a king bed, living room with sofa bed and fireplace, small office area and a Jacuzzi tub.',
   desc=['The Tally Ho Suite sleeps four. The king bed can be separated from the living area with pocket doors, and the living room has a sofa bed and a working fireplace. There is also a small office area with a desk.','The full bath has a Jacuzzi bathtub and a large separate glass shower.'],
   facts=['2-room suite','King bed (pocket doors to the living area)','Living room with sofa bed','Working fireplace','Small office area with desk','Jacuzzi tub and large separate glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['roomtallyho2'],card='roomtallyho2'),
+  imgs=['roomtallyho','roomtallyho2','roomtallyho-2','roomtallyho-3','roomtallyho-1','roomtallyho1','roomtallyho-4','roomtallyho-5','roomtallyhobathroom'],card='roomtallyho2'),
  dict(slug='annex-one',num='201',name='Annex Suite 201',short='Annex Suite 201',bld='annex',sleeps=4,bed='King bed',
   summary='King bed behind an ornate room divider, living area with sofa bed, small dining area and kitchenette.',
   desc=['Annex Suite 201 sleeps four. The king bed is separated from the living area by an ornate room divider. The living area has a sofa bed, and a small dining area sits next to the kitchenette.','The bathroom has an oversized shower.'],
@@ -167,41 +207,41 @@ ROOMS=[
   summary='Queen bed with a sitting area and a small desk area. Bathroom with glass shower.',
   desc=['Annex 202 sleeps two, with a queen bed, a sitting area and a small desk area.','The bathroom has a glass shower.'],
   facts=['Queen bed','Sitting area','Small desk area','Bathroom with glass shower','Mini-fridge','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['roomannextwo1'],card='roomannextwo1',
+  imgs=['roomannextwo1','roomannextwo4','roomannextwo2'],card='roomannextwo1',
   vfy='Annex 202: the old rooms page says "oversized shower", the room page says "glass shower". Used "glass shower"; confirm.'),
  dict(slug='annex-three',num='203',name='Annex 203',short='Annex 203',bld='annex',sleeps=2,bed='Queen bed',
   summary='Queen bed with a sitting area and a small desk area. Bathroom with glass shower.',
   desc=['Annex 203 sleeps two, with a queen bed, a sitting area and a small desk area.','The bathroom has a glass shower.'],
   facts=['Queen bed','Sitting area','Small desk area','Bathroom with glass shower','Mini-fridge','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['roomannexthree1'],card='roomannexthree1',
+  imgs=['roomannexthree1','roomannexthree','roomannexthree2','roomannexthree3'],card='roomannexthree1',portrait=['roomannexthree2'],
   vfy='Annex 203: same shower wording conflict as Annex 202 (oversized vs glass). Used "glass shower"; confirm.'),
  dict(slug='the-carriage-house-101',num='101',name='Carriage House 101',short='Carriage House 101',bld='carriage',sleeps=2,bed='Queen bed',
   summary='Full studio with a queen bed, kitchen, dining area and a small office area with desk.',
   desc=['Carriage House 101 is set up like a modern studio apartment and sleeps two. It has a queen bed, a dining area, a kitchen with all kitchenware included, and a small office area with a desk.','The bathroom has a glass shower. The studio suits extended stays.'],
   facts=['Full studio','Queen bed','Kitchen (all kitchenware included)','Dining area','Small office area with desk','Bathroom with glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['carriage101-1','carriagehouseexterior'],card='carriage101-1'),
+  imgs=['carriage101-1','carriage101','carriage101-3','carriage101-2','carriage101-4','carriagehouseexterior'],card='carriage101-1'),
  dict(slug='the-carriage-house-102',num='102',name='Carriage House 102 (ADA)',short='Carriage House 102 (ADA)',bld='carriage',sleeps=2,bed='Queen bed',
   summary='Our ADA room: a full studio with a queen bed, kitchen, dining area and an accessible shower with bench.',
   desc=['Carriage House 102 is our ADA room. It is set up like a modern studio apartment and sleeps two, with a queen bed, a dining area and a kitchen with all kitchenware included.','The bathroom has a handicap-accessible shower with a bench.'],
   facts=['ADA room','Full studio','Queen bed','Kitchen (all kitchenware included)','Dining area','Handicap-accessible shower with bench','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['roomcarriagehouse102-3','carriagehouseexterior'],card='roomcarriagehouse102-3',
+  imgs=['roomcarriagehouse102-3','roomcarriagehouse102-4','roomcarriagehouse102','roomcarriagehouse102-2','roomcarriagehouse102-1','carriagehouseexterior'],card='roomcarriagehouse102-3',
   vfy='Carriage House 102: old site shows both "Outdoor Patio" and "Rooftop Deck" on some Carriage House rooms; outdoor space left out of the copy. Also confirm ADA features beyond the accessible shower with bench, and service-animal wording (old site: ADA/Service Pet compliant room).'),
  dict(slug='carriage-house-103',num='103',name='Carriage House 103',short='Carriage House 103',bld='carriage',sleeps=2,bed='Queen bed',
   summary='Full studio with a queen bed, kitchen and dining area. Recently renovated bathroom with glass shower.',
   desc=['Carriage House 103 is set up like a modern studio apartment and sleeps two. It has a queen bed, a dining area and a kitchen with all kitchenware included.','The bathroom has a glass shower. The studio suits extended stays.'],
   facts=['Full studio','Queen bed','Kitchen (all kitchenware included)','Dining area','Bathroom with glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['carriage103-6','carriagehouseexterior'],card='carriage103-6',
+  imgs=['carriage103-6','carriage103-1','carriage103-2','carriage103','carriage103-3','carriage103-5','carriage103-4','carriagehouseexterior'],card='carriage103-6',
   vfy='Carriage House 103: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.'),
  dict(slug='carriage-house-104',num='104',name='Carriage House 104',short='Carriage House 104',bld='carriage',sleeps=2,bed='Queen bed',
   summary='Full studio with a queen bed, kitchen, small sitting area and dining area. Glass shower.',
   desc=['Carriage House 104 is set up like a modern studio apartment and sleeps two. It has a queen bed, a sitting area, a dining area and a kitchen with all kitchenware included.','The bathroom has a glass shower. The studio suits extended stays.'],
   facts=['Full studio','Queen bed','Kitchen (all kitchenware included)','Sitting area and dining area','Bathroom with glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['carriage104-5','carriagehouseexterior'],card='carriage104-5'),
+  imgs=['carriage104-1','carriage104-2','carriage104-3','carriage104-4','carriage104-6','carriage104-5','carriagehouseexterior'],card='carriage104-1'),
  dict(slug='carriage-house-105',num='105',name='Carriage House Suite 105',short='Carriage House Suite 105',bld='carriage',sleeps=4,bed='King bed',
   summary='One-bedroom suite with a king bed, living room with sofa bed, kitchen and a glass shower.',
   desc=['Carriage House Suite 105 is set up like a modern one-bedroom apartment and sleeps four. It has a king bed, a sitting area, a living room with a sofa bed, and a kitchen with all kitchenware included.','The bathroom has a glass shower. The suite suits extended stays.'],
   facts=['1-bedroom suite','King bed','Living room with sofa bed','Kitchen (all kitchenware included)','Bathroom with glass shower','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Free parking'],
-  imgs=['roomcarriagehouse105-3','carriagehouseexterior'],card='roomcarriagehouse105-3',
+  imgs=['roomcarriagehouse105-1','roomcarriagehouse105-3','roomcarriagehouse105','roomcarriagehouse105-4','roomcarriagehouse105-2','carriagehouseexterior'],card='roomcarriagehouse105-3',
   vfy='Carriage House 105: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.'),
 ]
 BLD={
@@ -219,15 +259,15 @@ CARD_PHOTO={
  'the-coventry':'coventry-bed',                 # was the bathroom; bed shot
  'the-highcliff':'roomhighcliff1',              # bed, wide
  'the-raffles':'roomraffles',                   # only photo
- 'the-tally-ho-suite':'roomtallyho2',           # only photo (living room with fireplace; no bed photo exists)
+ 'the-tally-ho-suite':'roomtallyho',            # king bed
  'annex-one':'roomannexone1',                   # bed with headboard
  'annex-two':'roomannextwo1',                   # bed, wide
  'annex-three':'roomannexthree1',               # bed
  'the-carriage-house-101':'carriage101-1',      # bed, windows, wide
  'the-carriage-house-102':'roomcarriagehouse102-3',  # bed and ADA layout
  'carriage-house-103':'carriage103-6',          # bed, wide
- 'carriage-house-104':'carriagehouseexterior',  # only 104 photo is a bathroom; use the building exterior
- 'carriage-house-105':'roomcarriagehouse105-3', # suite living area with kitchen (no bed photo)
+ 'carriage-house-104':'carriage104-1',          # bed and armchair
+ 'carriage-house-105':'roomcarriagehouse105-1', # king bed
 }
 # Same card crop for all (3:2, object-fit cover); portrait sources get a focal point so the bed is not cut off.
 CARD_POS={'bellows-king':'50% 62%','coventry-bed':'50% 66%'}
@@ -239,7 +279,6 @@ IMG_ORDER={
  'the-coventry':['coventry-bed','roomcoventry-1'],
  'the-highcliff':['roomhighcliff1','roomhighcliff','roomhighcliff-1','roomhighcliff2'],
  'annex-one':['roomannexone1','roomannexone-3','roomannexone-5','roomannexone6','roomannexone','roomannexone7','roomannexone2','roomannexone4'],
- 'carriage-house-104':['carriagehouseexterior','carriage104-5'],
 }
 for r in ROOMS:
     r['card']=CARD_PHOTO[r['slug']]
@@ -468,6 +507,38 @@ CARDS=[
  dict(n='3',key='carriage',name='Carriage House',rooms='101&ndash;105',addr='30 Railroad Ave',img=('carriagehouseexterior',None),
       facts=['Curated for long stays: larger rooms with kitchenettes','Four studios and a one-bedroom suite; room 102 is the ADA room','Dogs are welcome here only']),
 ]
+# ---------- "Which building is mine?" 3D finder ----------
+# Ported from the ChatGPT prototype (Hotel-Mac-Entrance.html, Dec 2026). Footprints are in the
+# ground-plan coordinates of FINDER_GROUND: [x, y, width, depth, height, angle_deg, colour].
+FINDER_SITES=[
+ dict(key='historic',name='Historic Hotel',addr='10 Cottage Ave',rooms='301-307',geo=[96,243,179,72,59,43,'#a5513b']),
+ dict(key='carriage',name='Carriage House',addr='30 Railroad Ave',rooms='101-105',geo=[470,351,125,57,42,11.5,'#bdb8ac']),
+ dict(key='annex',name='Annex',addr='36 Railroad Ave',rooms='201-203',geo=[447,411,118,33,25,11.5,'#908d7f']),
+ dict(key='parking',name='Guest parking',addr='21 Washington Ave',rooms='Gated lot',geo=[494,208,0,0,0,0,'#193844']),
+]
+FINDER_GROUND=('<g transform="translate(-309 -110)">'
+ '<g fill="#dfd4b7" stroke="#d3c39f" stroke-width="2"><path d="M400 260l82 -80 105 105 -78 80Z M487 170l47 -50 111 108 -47 45Z M516 535l40 -44 91 24 -16 65Z M579 464l67 -70 32 8 -21 80Z M685 357l68 14 -7 30 -68 -14Z M819 228l76 13 -11 39 -75 -14Z M464 580l39 -35 108 68 -115 15Z"/></g>'
+ '<defs><path id="fw-wash" d="M347 631L810 127"/><path id="fw-cott" d="M141 206L422 475"/><path id="fw-rail" d="M872 611L984 103"/></defs>'
+ '<g stroke="#fffcf6" fill="none" stroke-width="42"><use href="#fw-wash"/><use href="#fw-cott"/><use href="#fw-rail"/></g>'
+ '<g fill="#49483b" font-size="16" letter-spacing="1.5" font-family="Georgia,serif"><text dy="5"><textPath href="#fw-wash" startOffset="44%">WASHINGTON AVE</textPath></text><text dy="5"><textPath href="#fw-cott" startOffset="46%">COTTAGE AVE</textPath></text><text dy="5"><textPath href="#fw-rail" startOffset="16%">RAILROAD AVE</textPath></text></g>'
+ '<path d="M749 271L878 299 864 366 734 338Z" fill="#d3c9b0" stroke="#8e7745" stroke-dasharray="6 3" stroke-width="3"/>'
+ '<g fill="#a4b08a"><circle cx="702" cy="311" r="13"/><circle cx="723" cy="390" r="9"/><circle cx="688" cy="446" r="10"/><circle cx="844" cy="516" r="9"/><circle cx="856" cy="427" r="12"/><circle cx="467" cy="193" r="12"/></g>'
+ '</g>')
+def finder():
+    v=verify('/contact-directions/','3D building finder: guest entry at 10 Cottage Ave confirmed by owner (Dec 17 2026). Building footprints, heights and the exact dot position are approximate, traced from a 2024 aerial by the ChatGPT prototype.')
+    groups=[('historic','Historic Hotel'),('annex','Annex'),('carriage','Carriage House')]
+    opts=''.join('<optgroup label="'+lab+'">'+''.join(f'<option value="{r["num"]}" data-b="{k}">Room {r["num"]} &middot; {esc(r["short"])}</option>' for r in sorted(ROOMS,key=lambda r:r['num']) if r['bld']==k)+'</optgroup>' for k,lab in groups)
+    data=json.dumps([dict(key=f['key'],name=f['name'],addr=f['addr'],rooms=f['rooms'],maps=maps_url(f['addr']).replace('&amp;','&'),geo=f['geo']) for f in FINDER_SITES])
+    return (f'<figure class="diagram finder" id="finder" data-sites="{esc(data)}">'
+      f'<div class="finder-bar"><label for="finder-room">Which building is mine?</label><select id="finder-room"><option value="">Choose your room number</option>{opts}</select></div>'
+      f'<div class="finder-ctl" hidden><button type="button" data-f="reset">Overview</button><button type="button" data-f="flat" aria-pressed="false">2D view</button>'
+      f'<button type="button" data-f="left" aria-label="Turn left">&#8630;</button><button type="button" data-f="right" aria-label="Turn right">&#8631;</button>'
+      f'<button type="button" data-f="in" aria-label="Zoom in">+</button><button type="button" data-f="out" aria-label="Zoom out">&minus;</button></div>'
+      f'<div class="finder-stage">{map_svg()}</div>'
+      f'<template id="finder-ground">{FINDER_GROUND}</template>'
+      f'<div class="finder-info" aria-live="polite"></div>'
+      f'<figcaption>Illustrated map; shapes and heights are approximate. Drag to turn it. Your arrival message has the exact door and parking instructions.</figcaption>{v}</figure>')
+
 def bcard(c):
     slug,alt=c['img']; alt=alt or ALT[slug]
     note='<span class="ph-note">A room in the Annex</span>' if c['key']=='annex' else ''
@@ -482,7 +553,7 @@ def buildings_section(h2tag='h2',link=True):
     cards=''.join(bcard(c) for c in CARDS)
     return f'''<section class="alt" id="buildings"><div class="wrap"><div class="narrow"><p class="eyebrow">Good to know before you arrive</p><{h2tag}>Three buildings, one hotel</{h2tag}><hr class="rule">
 <p class="lead">Your room may be in one of three nearby buildings. We'll send your exact door, parking, and self-check-in instructions on arrival day.</p></div>
-<div class="buildings"><figure class="diagram">{map_svg()}<figcaption>Illustrated map. Tap an address for directions.</figcaption></figure>
+<div class="buildings">{finder()}
 <div class="bcards">{cards}</div></div>
 <div class="pstrip"><p><span class="pbadge" aria-hidden="true">P</span><span><strong>Gated guest lot at 21 Washington Ave.</strong> Plenty of street parking nearby too.</span></p><p>Arrival details for your building are sent on the day you arrive.{more}</p></div></div></section>'''
 
@@ -597,6 +668,7 @@ def room_page(i,r):
     where={'historic':f'This room is in the Historic Hotel, 10 Cottage Ave (Washington Ave / Cottage Ave). The building has an elevator. Gated guest parking is at 21 Washington Ave.',
            'annex':f'This room is in the Annex, 36 Railroad Ave, a separate building from the Historic Hotel at 10 Cottage Ave. Gated guest parking is at 21 Washington Ave.',
            'carriage':f'This room is in the Carriage House, 30 Railroad Ave, a separate building from the Historic Hotel at 10 Cottage Ave. Gated guest parking is at 21 Washington Ave. Dogs are welcome in Carriage House rooms.'}[r['bld']]
+    where+=f' <a href="/contact-directions/?room={r["num"]}#buildings">See it on the 3D map</a>.'
     extra=''
     if False:
         extra=''
@@ -791,7 +863,7 @@ def around():
     page('/around-town/','Around Point Richmond | The Hotel Mac & Suites','What is on during your stay in Point Richmond: theatre, shoreline, WWII history and the SF ferry. Stay at the historic Hotel Mac in the middle of town.',body,og_img='the-hotel-mac')
 
 # =============== GALLERY ===============
-GAL=['historic-front-dusk','hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','roomcountrygarden1','roomannexone','roombellows-3','roomhighcliff','bellows-king','roomhmswanderer','roomannexone7','coventry-bed','roomcarriagehouse105-3']
+GAL=['historic-front-dusk','hotel-mac-blue-sky','carriagehouseexterior','the-hotel-mac','roombellows-1','roomcountrygarden','roomhighcliff1','roomhmswanderer1','roomannexone-3','roomtallyho2','roomraffles','roomcountrygarden1','roomannexone','roombellows-3','roomhighcliff','bellows-king','roomhmswanderer','roomannexone7','coventry-bed','roomcarriagehouse105-3','hotel-fine-foods-sign','roomtallyho-2','roomraffles1','roomannexthree','carriage101','carriage103-1','carriage104-1','roomcarriagehouse105-1']
 def gallery():
     btns=''
     for s in GAL:
