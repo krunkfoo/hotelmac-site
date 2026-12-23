@@ -777,7 +777,7 @@ PLACES=[
   when='Hours vary. Check the city schedule.',
   rule=dict(type='check',badge='Check city schedule'),tags=['walkable','kids'],site='https://richmondca.gov/2140/Richmond-Plunge'),
  dict(name='Historic district walk',addr='Washington Ave & Park Place',where='The village around Washington Ave and Park Place',
-  desc='The village around Washington Ave and Park Place is a national historic district known for its architecture.',
+  desc='A national historic district of early-1900s buildings, a block from the hotel.',
   when='Open daily.',
   rule=dict(type='daily'),tags=['walkable','free'],site='http://www.pointrichmond.com/',sitelabel='pointrichmond.com',nohours=True),
  dict(name='Miller/Knox Regional Shoreline',addr='900 Dornan Drive',where='900 Dornan Drive, through the tunnel',
@@ -810,6 +810,12 @@ TAGNAMES={'daytrip':'Day trips','walkable':'Walkable','shoreline':'Shoreline','w
 CHIPS=[('walkable','Walkable from the hotel'),('shoreline','Shoreline'),('wwii','WWII history'),('ferry','San Francisco by ferry'),('kids','Good with kids'),('free','Free')]
 def place_maps(pl):
     return 'https://www.google.com/maps/search/?api=1&amp;query='+quote_plus(pl['name']+' '+pl['addr']+', Richmond, CA')
+def when_p(pl,badge):
+    w=pl['when']
+    if badge=='Open daily' and w.startswith('Open daily'):
+        w=w[len('Open daily'):].lstrip('.,; ')
+        w=w[:1].upper()+w[1:]
+    return f'<p class="when">{esc(w)}</p>' if w else ''
 def place_card(pl):
     if pl.get('other'):
         return (f'<article class="place" data-tags="daytrip" data-rule="{esc(json.dumps(dict(type="other",badge="Another Indigo Stay"),separators=(",",":")))}"><h3>{esc(pl["name"])}</h3>'
@@ -826,7 +832,7 @@ def place_card(pl):
       f'<h3>{esc(pl["name"])}</h3><ul class="tags" aria-label="Tags">{tags}</ul>'
       f'<p class="plb-wrap"><span class="{bcls}" data-badge{hid}>{badge}</span></p>'
       f'<p class="where">{esc(pl["where"])}</p><p class="desc">{esc(pl["desc"])}</p>'
-      f'<p class="when">{esc(pl["when"])}</p>'
+      f'{when_p(pl,badge)}'
       f'<p class="note">{note}: <a href="{pl["site"]}" rel="noopener">{lab}</a><span aria-hidden="true"> &middot; </span><a href="{place_maps(pl)}" rel="noopener">Open in Maps</a></p></article>')
 def planner():
     chips=''.join(f'<button type="button" class="chip" data-chip="{k}" aria-pressed="false">{v}</button>' for k,v in CHIPS)
