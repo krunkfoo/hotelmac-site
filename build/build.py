@@ -342,12 +342,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-58499MVM');</script>"""
 GTM_BODY='<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-58499MVM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 
-def page(path,title,desc,body,og_img='hotel-mac-blue-sky',jsonld=None,preload=None,extra_body_end='',lastmod='2026-11-30',sitemap=True):
+def page(path,title,desc,body,og_img='hotel-mac-blue-sky',jsonld=None,preload=None,extra_body_end='',lastmod=None,sitemap=True):
+    lastmod=lastmod or datetime.now().strftime('%Y-%m-%d')
     assert len(title)<=60,(path,len(title),title)
     assert len(desc)<=155,(path,len(desc),desc)
     canon=DOMAIN+path
     ogi=best(og_img)[0]; USED.add(og_img)
-    ld=''.join(f'<script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>\n' for j in (jsonld or []))
+    jl=list(jsonld or [])
+    if path!='/':
+        crumb=re.split(r' \| | &mdash; ',title)[0]
+        jl.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+          {'@type':'ListItem','position':1,'name':'The Hotel Mac & Suites','item':DOMAIN+'/'},
+          {'@type':'ListItem','position':2,'name':html.unescape(crumb),'item':canon}]})
+    ld=''.join(f'<script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>\n' for j in jl)
     pl=f'<link rel="preload" as="image" href="/images/{preload}" fetchpriority="high">\n' if preload else ''
     out=f'''<!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -530,7 +537,7 @@ def finder():
     opts=''.join('<optgroup label="'+lab+'">'+''.join(f'<option value="{r["num"]}" data-b="{k}">Room {r["num"]} &middot; {esc(r["short"])}</option>' for r in sorted(ROOMS,key=lambda r:r['num']) if r['bld']==k)+'</optgroup>' for k,lab in groups)
     data=json.dumps([dict(key=f['key'],name=f['name'],addr=f['addr'],rooms=f['rooms'],maps=maps_url(f['addr']).replace('&amp;','&'),geo=f['geo']) for f in FINDER_SITES])
     return (f'<figure class="diagram finder" id="finder" data-sites="{esc(data)}">'
-      f'<div class="finder-bar"><label for="finder-room">Which building is mine?</label><select id="finder-room"><option value="">Choose your room number</option>{opts}</select></div>'
+      f'<div class="finder-bar"><label for="finder-room">Pick your room number</label><select id="finder-room"><option value="">Room number</option>{opts}</select></div>'
       f'<div class="finder-ctl" hidden><button type="button" data-f="reset">Overview</button><button type="button" data-f="flat" aria-pressed="false">2D view</button>'
       f'<button type="button" data-f="left" aria-label="Turn left">&#8630;</button><button type="button" data-f="right" aria-label="Turn right">&#8631;</button>'
       f'<button type="button" data-f="in" aria-label="Zoom in">+</button><button type="button" data-f="out" aria-label="Zoom out">&minus;</button></div>'
@@ -551,7 +558,7 @@ def bcard(c):
 def buildings_section(h2tag='h2',link=True):
     more=' <a href="/contact-directions/#buildings">Directions and parking</a>' if link else ''
     cards=''.join(bcard(c) for c in CARDS)
-    return f'''<section class="alt" id="buildings"><div class="wrap"><div class="narrow"><p class="eyebrow">Good to know before you arrive</p><{h2tag}>Three buildings, one hotel</{h2tag}><hr class="rule">
+    return f'''<section class="alt" id="buildings"><div class="wrap"><div class="narrow"><p class="eyebrow">Good to know before you arrive</p><{h2tag}>Where's my room?</{h2tag}><hr class="rule">
 <p class="lead">Your room may be in one of three nearby buildings. We'll send your exact door, parking, and self-check-in instructions on arrival day.</p></div>
 <div class="buildings">{finder()}
 <div class="bcards">{cards}</div></div>
@@ -643,7 +650,7 @@ def room_card(r):
     return f'''<article class="card room-card" data-room-filters="{' '.join(filters)}"><a class="ph" href="{r["path"]}" tabindex="-1" aria-hidden="true">{img(r["card"],ALT[r["card"]]).replace("<img","<img style=\"object-position:"+CARD_POS.get(r["card"],"50% 50%")+"\"",1)}</a><div class="body"><span class="tag">Room {r["num"]} &middot; sleeps {r["sleeps"]}</span><h3><a href="{r["path"]}">{r["name"]}</a></h3><p>{r["summary"]}</p><ul class="room-badges" aria-label="Room features">{badges}</ul><a class="more" href="{r["path"]}">Room details</a></div></article>'''
 def rooms_index():
     out=pagehero('Rooms &amp; suites','Fifteen rooms across three buildings in Point Richmond. Choose by building, then check availability.','The Hotel Mac')
-    out+='<section><div class="wrap"><div class="notice"><p><strong>Three buildings, one hotel.</strong> The Historic Hotel (301&ndash;307) is on Washington Ave / Cottage Ave. The Annex (201&ndash;203) and Carriage House (101&ndash;105) are separate buildings on Railroad Ave. <a href="/contact-directions/#buildings">See the layout</a>.</p></div>'
+    out+='<section><div class="wrap"><div class="notice"><p><strong>Rooms are in three nearby buildings.</strong> The Historic Hotel (301&ndash;307) is on Washington Ave / Cottage Ave. The Annex (201&ndash;203) and Carriage House (101&ndash;105) are separate buildings on Railroad Ave. <a href="/contact-directions/#buildings">Find your room on the map</a>.</p></div>'
     out+='<div class="room-filters" role="group" aria-label="Filter rooms"><p>Find a room by feature</p>'+''.join(f'<button type="button" class="chip" data-room-filter="{key}" aria-pressed="false">{label}</button>' for key,label in FILTERS)+'<button type="button" class="btn-link" data-room-clear hidden>Clear filters</button><p class="room-filter-status" aria-live="polite"></p></div>'
     ids={'historic':'historic','annex':'annex','carriage':'carriage-house'}
     for k,b in BLD.items():
