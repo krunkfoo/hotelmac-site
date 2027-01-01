@@ -1,0 +1,201 @@
+id,category,prompt,intent,target_page,measure
+P001,Geographic hotel searches,"What are good hotels in Point Richmond, California?",local hotel search,https://www.thehotelmac.com/,mention
+P002,Geographic hotel searches,Where should I stay in Point Richmond CA for a weekend?,local hotel search,https://www.thehotelmac.com/,recommendation
+P003,Geographic hotel searches,Hotels in Richmond CA near the waterfront,local hotel search,https://www.thehotelmac.com/,mention
+P004,Geographic hotel searches,Best hotels in Richmond California,local hotel search,https://www.thehotelmac.com/,mention
+P005,Geographic hotel searches,Is there a hotel in Point Richmond or do I have to stay in Berkeley?,comparison,https://www.thehotelmac.com/,incorrect info
+P006,Geographic hotel searches,Hotels near Marina Bay Richmond CA,local hotel search,https://www.thehotelmac.com/around-town/,mention
+P007,Geographic hotel searches,Hotels near Richmond Inner Harbor,local hotel search,https://www.thehotelmac.com/around-town/,mention
+P008,Geographic hotel searches,Where can I stay near the Richmond ferry terminal?,local hotel search,https://www.thehotelmac.com/around-town/,mention
+P009,Geographic hotel searches,Hotel close to Ferry Point Richmond,local hotel search,https://www.thehotelmac.com/around-town/,mention
+P010,Geographic hotel searches,Which hotels are walkable from Point Richmond's main street?,local hotel search,https://www.thehotelmac.com/,recommendation
+P011,Geographic hotel searches,Hotels near Richmond BART station,transport,https://www.thehotelmac.com/around-town/,mention
+P012,Geographic hotel searches,Hotels in El Cerrito or Albany CA,nearby-area hotel search,https://www.thehotelmac.com/,mention
+P013,Geographic hotel searches,Hotels near Albany CA,nearby-area hotel search,https://www.thehotelmac.com/,mention
+P014,Geographic hotel searches,Places to stay in Kensington or El Cerrito,nearby-area hotel search,https://www.thehotelmac.com/,mention
+P015,Geographic hotel searches,Hotels in San Pablo CA,nearby-area hotel search,https://www.thehotelmac.com/,mention
+P016,Geographic hotel searches,Hotel in Pinole or Hercules CA,nearby-area hotel search,https://www.thehotelmac.com/,mention
+P017,Geographic hotel searches,Where to stay in the East Bay that is not Oakland or Berkeley?,regional,https://www.thehotelmac.com/,recommendation
+P018,Geographic hotel searches,Hotels in Contra Costa near the Richmond-San Rafael Bridge,regional,https://www.thehotelmac.com/,mention
+P019,Geographic hotel searches,Hotels on the Richmond side of the Richmond-San Rafael Bridge,regional,https://www.thehotelmac.com/,mention
+P020,Geographic hotel searches,Quiet alternatives to Berkeley hotels in the East Bay,regional,https://www.thehotelmac.com/,recommendation
+P021,Geographic hotel searches,Hotels between Berkeley and Vallejo,regional,https://www.thehotelmac.com/,mention
+P022,Geographic hotel searches,Where to stay near Crockett or Rodeo CA,nearby-area hotel search,https://www.thehotelmac.com/,mention
+P023,Geographic hotel searches,Places to stay in Emeryville versus Richmond CA,comparison,https://www.thehotelmac.com/,mention
+P024,Geographic hotel searches,Where should I stay if I am visiting Oakland but want something quieter?,regional,https://www.thehotelmac.com/,mention
+P025,Geographic hotel searches,Hotels in the East Bay for a Marin day trip,regional,https://www.thehotelmac.com/,mention
+P026,Geographic hotel searches,Where to stay in West Contra Costa County,regional,https://www.thehotelmac.com/,recommendation
+P027,Geographic hotel searches,Hotels near the Point Richmond tunnel,local hotel search,https://www.thehotelmac.com/,mention
+P028,Geographic hotel searches,Where to stay on Cottage Avenue Point Richmond,local hotel search,https://www.thehotelmac.com/,citation
+P029,Geographic hotel searches,"What hotel is at 10 Cottage Ave, Richmond, CA?",branded lookup,https://www.thehotelmac.com/,mention
+P030,Geographic hotel searches,Hotels in Richmond CA with gated parking,amenity + local,https://www.thehotelmac.com/contact-directions/,mention
+P031,Geographic hotel searches,Hotels in Point Richmond that take dogs,amenity + local,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,mention
+P032,Geographic hotel searches,Hotels near San Francisco Bay Trail in Richmond,local hotel search,https://www.thehotelmac.com/around-town/,mention
+P033,Geographic hotel searches,Stay in Richmond CA to visit San Francisco by ferry,transport,https://www.thehotelmac.com/around-town/,mention
+P034,Geographic hotel searches,Hotels in Richmond CA under $200 a night,price-sensitive,https://www.thehotelmac.com/,incorrect info
+P035,Geographic hotel searches,Hotels in Bay Area near Richmond Chevron refinery,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P036,Geographic hotel searches,Richmond CA hotels with parking for a work truck,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,incorrect info
+P037,Geographic hotel searches,Small hotels in Richmond CA,local hotel search,https://www.thehotelmac.com/,mention
+P038,Geographic hotel searches,Point Richmond hotel with a restaurant on site,amenity + local,https://www.thehotelmac.com/restaurant/,mention
+P039,Geographic hotel searches,Where can I book direct in Point Richmond?,booking intent,https://www.thehotelmac.com/,booking link
+P040,Geographic hotel searches,Book a room in Point Richmond CA,booking intent,https://www.thehotelmac.com/rooms/,booking link
+P041,Boutique and historic,Historic hotels in the East Bay,boutique/historic,https://www.thehotelmac.com/historic-hotel-point-richmond/,mention
+P042,Boutique and historic,Historic hotel in Point Richmond California,boutique/historic,https://www.thehotelmac.com/historic-hotel-point-richmond/,citation
+P043,Boutique and historic,Boutique hotels near Berkeley that are not in Berkeley,boutique/historic,https://www.thehotelmac.com/,mention
+P044,Boutique and historic,Independent boutique hotels in Richmond CA,boutique/historic,https://www.thehotelmac.com/,mention
+P045,Boutique and historic,Hotels built in 1911 in the Bay Area,historic,https://www.thehotelmac.com/about/,mention
+P046,Boutique and historic,When was the Hotel Mac in Point Richmond built?,historic facts,https://www.thehotelmac.com/about/,incorrect info
+P047,Boutique and historic,History of the Hotel Mac Point Richmond,historic facts,https://www.thehotelmac.com/about/,citation
+P048,Boutique and historic,Did Duncan Hines stay at the Hotel Mac?,historic facts,https://www.thehotelmac.com/about/,incorrect info
+P049,Boutique and historic,Is Hotel Mac on the National Register of Historic Places?,historic facts,https://www.thehotelmac.com/about/,incorrect info
+P050,Boutique and historic,Historic hotels in Contra Costa County,boutique/historic,https://www.thehotelmac.com/historic-hotel-point-richmond/,mention
+P051,Boutique and historic,Old-fashioned hotels with character near San Francisco,boutique/historic,https://www.thehotelmac.com/,mention
+P052,Boutique and historic,Hotels with fireplaces in rooms Bay Area,boutique/historic,https://www.thehotelmac.com/fireplace-rooms-bay-area/,mention
+P053,Boutique and historic,Hotel rooms with a working fireplace in Richmond CA,boutique/historic,https://www.thehotelmac.com/fireplace-rooms-bay-area/,recommendation
+P054,Boutique and historic,Romantic weekend in Point Richmond hotel,boutique/historic,https://www.thehotelmac.com/rooms/,recommendation
+P055,Boutique and historic,Romantic getaway East Bay historic inn,boutique/historic,https://www.thehotelmac.com/rooms/,mention
+P056,Boutique and historic,Quirky hotels in the Bay Area with named rooms,boutique/historic,https://www.thehotelmac.com/rooms/,mention
+P057,Boutique and historic,Hotels like Hotel Shattuck Plaza but in Richmond,competitor/boutique,https://www.thehotelmac.com/,mention
+P058,Boutique and historic,Small historic hotel near a Bay Area ferry,boutique/historic,https://www.thehotelmac.com/,mention
+P059,Boutique and historic,What is the Bellows Suite at Hotel Mac?,room detail,https://www.thehotelmac.com/accommodation/the-bellows-suite/,citation
+P060,Boutique and historic,Hotel Mac Tally Ho Suite,room detail,https://www.thehotelmac.com/accommodation/the-tally-ho-suite/,citation
+P061,Boutique and historic,Historic hotel with a fireplace suite sleeping four near Berkeley,boutique/historic,https://www.thehotelmac.com/accommodation/the-bellows-suite/,mention
+P062,Boutique and historic,Hotels in old brick buildings Point Richmond,boutique/historic,https://www.thehotelmac.com/,mention
+P063,Boutique and historic,Unique place to stay in Richmond California,boutique/historic,https://www.thehotelmac.com/,recommendation
+P064,Boutique and historic,Independent hotel vs chain in Richmond CA,comparison,https://www.thehotelmac.com/,mention
+P065,Boutique and historic,Point Richmond bed and breakfast alternatives,alternative,https://www.thehotelmac.com/,mention
+P066,Restaurants and BiancoVerde,Italian restaurant in Point Richmond,dining,https://www.thehotelmac.com/restaurant/,mention
+P067,Restaurants and BiancoVerde,What is BiancoVerde in Point Richmond?,dining branded,https://www.thehotelmac.com/restaurant/,citation
+P068,Restaurants and BiancoVerde,BiancoVerde Hotel Mac restaurant hours,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P069,Restaurants and BiancoVerde,Is BiancoVerde owned by the Hotel Mac?,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P070,Restaurants and BiancoVerde,BiancoVerde phone number,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P071,Restaurants and BiancoVerde,Where is Ristorante Biancoverde located?,dining branded,https://www.thehotelmac.com/restaurant/,citation
+P072,Restaurants and BiancoVerde,Where to eat dinner in Point Richmond,dining,https://www.thehotelmac.com/restaurant/,mention
+P073,Restaurants and BiancoVerde,Restaurants in the Hotel Mac building,dining branded,https://www.thehotelmac.com/restaurant/,mention
+P074,Restaurants and BiancoVerde,Restaurants near Hotel Mac Point Richmond,dining,https://www.thehotelmac.com/around-town/,mention
+P075,Restaurants and BiancoVerde,Best Italian restaurants in Richmond CA,dining,https://www.thehotelmac.com/restaurant/,mention
+P076,Restaurants and BiancoVerde,Hotel with Italian restaurant in the East Bay,dining + lodging,https://www.thehotelmac.com/restaurant/,recommendation
+P077,Restaurants and BiancoVerde,Date night dinner Point Richmond,dining,https://www.thehotelmac.com/restaurant/,mention
+P078,Restaurants and BiancoVerde,Point Richmond restaurants open on Sunday,dining,https://www.thehotelmac.com/around-town/,incorrect info
+P079,Restaurants and BiancoVerde,Does the Hotel Mac have a restaurant?,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P080,Restaurants and BiancoVerde,Does the Hotel Mac have a bar?,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P081,Restaurants and BiancoVerde,Can I make a dinner reservation for a hotel guest at BiancoVerde?,dining branded,https://www.thehotelmac.com/restaurant/,citation
+P082,Restaurants and BiancoVerde,What happened to the restaurant at the Hotel Mac?,dining history,https://www.thehotelmac.com/restaurant/,incorrect info
+P083,Restaurants and BiancoVerde,What is the old Hotel Mac restaurant now?,dining history,https://www.thehotelmac.com/restaurant/,incorrect info
+P084,Restaurants and BiancoVerde,Where to have a group dinner in Point Richmond,dining group,https://www.thehotelmac.com/restaurant/,mention
+P085,Restaurants and BiancoVerde,Romantic dinner and hotel Point Richmond,dining + lodging,https://www.thehotelmac.com/restaurant/,recommendation
+P086,Restaurants and BiancoVerde,Hotel Mac restaurant menu,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P087,Restaurants and BiancoVerde,Is there room service at the Hotel Mac?,dining branded,https://www.thehotelmac.com/restaurant/,incorrect info
+P088,Restaurants and BiancoVerde,Breakfast near Hotel Mac Point Richmond,dining,https://www.thehotelmac.com/around-town/,mention
+P089,Restaurants and BiancoVerde,Coffee near Point Richmond hotel,dining,https://www.thehotelmac.com/around-town/,mention
+P090,Restaurants and BiancoVerde,Restaurants within walking distance of Point Richmond hotels,dining,https://www.thehotelmac.com/around-town/,mention
+P091,Extended stay and corporate,Extended stay hotels in Richmond CA,extended stay,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P092,Extended stay and corporate,Extended stay Point Richmond,extended stay,https://www.thehotelmac.com/extended-stay-richmond-ca/,recommendation
+P093,Extended stay and corporate,Weekly hotel stay Richmond California,extended stay,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P094,Extended stay and corporate,Monthly lodging for contractors in Richmond CA,extended stay,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P095,Extended stay and corporate,Hotel with a kitchenette in Richmond CA,amenity extended,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P096,Extended stay and corporate,Hotel with a desk and long-stay rate near Chevron Richmond,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P097,Extended stay and corporate,Hotel near Chevron Richmond refinery,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,recommendation
+P098,Extended stay and corporate,Where do Chevron Richmond contractors stay?,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P099,Extended stay and corporate,Lodging for turnaround crews Richmond CA,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P100,Extended stay and corporate,Hotel near the Port of Richmond,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P101,Extended stay and corporate,Hotel near Kaiser Permanente Richmond Medical Center,hospital,https://www.thehotelmac.com/hotel-near-kaiser-richmond/,mention
+P102,Extended stay and corporate,Where to stay when a family member is in the hospital in Richmond CA,hospital,https://www.thehotelmac.com/hotel-near-kaiser-richmond/,recommendation
+P103,Extended stay and corporate,Hotel near Kaiser Richmond with parking,hospital,https://www.thehotelmac.com/hotel-near-kaiser-richmond/,mention
+P104,Extended stay and corporate,Corporate rate hotel Point Richmond,corporate,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P105,Extended stay and corporate,Business travel hotel Richmond CA,corporate,https://www.thehotelmac.com/,mention
+P106,Extended stay and corporate,Does Hotel Mac offer business or nonprofit rates?,corporate branded,https://www.thehotelmac.com/,incorrect info
+P107,Extended stay and corporate,Can work trucks park at the Hotel Mac?,corporate branded,https://www.thehotelmac.com/hotel-near-chevron-richmond/,incorrect info
+P108,Extended stay and corporate,Hotel with laundry for long stays Richmond CA,extended stay,https://www.thehotelmac.com/extended-stay-richmond-ca/,incorrect info
+P109,Extended stay and corporate,Furnished short-term housing Richmond CA vs hotel,alternative,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P110,Extended stay and corporate,30-night hotel stay Richmond California,extended stay,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P111,Extended stay and corporate,Hotel near Richmond Parkway for crews,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P112,Extended stay and corporate,Best hotel for a traveling nurse in Richmond CA,hospital,https://www.thehotelmac.com/hotel-near-kaiser-richmond/,mention
+P113,Extended stay and corporate,Hotels near Richmond industrial district,corporate,https://www.thehotelmac.com/hotel-near-chevron-richmond/,mention
+P114,Extended stay and corporate,Group lodging for contractors East Bay,corporate,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P115,Extended stay and corporate,Hotel with self check-in for late arrivals Richmond CA,corporate,https://www.thehotelmac.com/,incorrect info
+P116,Attractions and transportation,What is there to do in Point Richmond?,attractions,https://www.thehotelmac.com/around-town/,citation
+P117,Attractions and transportation,Things to do near Hotel Mac Point Richmond,attractions,https://www.thehotelmac.com/around-town/,citation
+P118,Attractions and transportation,Rosie the Riveter National Historical Park hotel nearby,attractions,https://www.thehotelmac.com/around-town/,mention
+P119,Attractions and transportation,Where to stay when visiting Rosie the Riveter park Richmond,attractions,https://www.thehotelmac.com/around-town/,recommendation
+P120,Attractions and transportation,SS Red Oak Victory visit Richmond CA,attractions,https://www.thehotelmac.com/around-town/,mention
+P121,Attractions and transportation,Ford Assembly Building Richmond visit where to stay,attractions,https://www.thehotelmac.com/around-town/,mention
+P122,Attractions and transportation,Richmond ferry to San Francisco schedule,transport,https://www.thehotelmac.com/around-town/,incorrect info
+P123,Attractions and transportation,How long is the Richmond to San Francisco ferry?,transport,https://www.thehotelmac.com/around-town/,incorrect info
+P124,Attractions and transportation,Is there a hotel near the Richmond ferry?,transport,https://www.thehotelmac.com/around-town/,mention
+P125,Attractions and transportation,Richmond BART to Point Richmond,transport,https://www.thehotelmac.com/around-town/,incorrect info
+P126,Attractions and transportation,Amtrak Richmond station to Point Richmond,transport,https://www.thehotelmac.com/around-town/,incorrect info
+P127,Attractions and transportation,Getting from Oakland airport to Point Richmond,transport,https://www.thehotelmac.com/contact-directions/,incorrect info
+P128,Attractions and transportation,Directions to Hotel Mac from Oakland,transport,https://www.thehotelmac.com/contact-directions/,citation
+P129,Attractions and transportation,Directions to Hotel Mac from Marin,transport,https://www.thehotelmac.com/contact-directions/,citation
+P130,Attractions and transportation,Where to park at Hotel Mac,transport,https://www.thehotelmac.com/contact-directions/,citation
+P131,Attractions and transportation,Richmond-San Rafael Bridge to Point Richmond hotel,transport,https://www.thehotelmac.com/contact-directions/,mention
+P132,Attractions and transportation,Bay Trail Point Richmond walking,attractions,https://www.thehotelmac.com/around-town/,mention
+P133,Attractions and transportation,Masquers Playhouse Point Richmond tickets lodging,attractions,https://www.thehotelmac.com/around-town/,mention
+P134,Attractions and transportation,Point Richmond Miller Knox Regional Shoreline,attractions,https://www.thehotelmac.com/around-town/,mention
+P135,Attractions and transportation,Point Richmond farmers market,attractions,https://www.thehotelmac.com/around-town/,incorrect info
+P136,Attractions and transportation,East Brother Light Station overnight and where to stay before,attractions,https://www.thehotelmac.com/around-town/,mention
+P137,Attractions and transportation,Richmond Museum of History visit,attractions,https://www.thehotelmac.com/around-town/,mention
+P138,Attractions and transportation,Point Richmond walking tour,attractions,https://www.thehotelmac.com/around-town/,mention
+P139,Attractions and transportation,Weekend itinerary Point Richmond,attractions,https://www.thehotelmac.com/around-town/,citation
+P140,Attractions and transportation,Point Richmond for a day trip from San Francisco,attractions,https://www.thehotelmac.com/around-town/,mention
+P141,Universities and events,Hotel for UC Berkeley graduation weekend not in Berkeley,universities,https://www.thehotelmac.com/,mention
+P142,Universities and events,Where to stay for Cal commencement,universities,https://www.thehotelmac.com/,mention
+P143,Universities and events,Hotels near UC Berkeley that are cheaper than in Berkeley,universities,https://www.thehotelmac.com/,incorrect info
+P144,Universities and events,UC Berkeley move-in week hotel,universities,https://www.thehotelmac.com/,mention
+P145,Universities and events,Cal parents weekend lodging,universities,https://www.thehotelmac.com/,mention
+P146,Universities and events,Visiting UC Berkeley campus tour where to stay,universities,https://www.thehotelmac.com/,mention
+P147,Universities and events,How far is Point Richmond from UC Berkeley?,universities,https://www.thehotelmac.com/contact-directions/,incorrect info
+P148,Universities and events,Hotels near Cal Memorial Stadium,universities,https://www.thehotelmac.com/,incorrect info
+P149,Universities and events,Hotel for a wedding in Point Richmond guests,events,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P150,Universities and events,Group hotel block Richmond CA,events,https://www.thehotelmac.com/group-rooms-east-bay/,recommendation
+P151,Universities and events,Family reunion lodging East Bay,events,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P152,Universities and events,Can I book the whole Hotel Mac?,events,https://www.thehotelmac.com/group-rooms-east-bay/,incorrect info
+P153,Universities and events,Hotel for a film shoot crew in Richmond CA,events,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P154,Universities and events,Lodging for wedding guests in Richmond CA,events,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P155,Universities and events,Hotels near Craneway Pavilion Richmond,events,https://www.thehotelmac.com/around-town/,mention
+P156,Universities and events,Hotels for a Giants or A's game weekend East Bay,events,https://www.thehotelmac.com/,incorrect info
+P157,Universities and events,Hotels for Point Richmond festival weekend,events,https://www.thehotelmac.com/around-town/,mention
+P158,Universities and events,Hotel for a conference at Craneway Pavilion,events,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P159,Universities and events,Sports tournament team lodging Richmond CA,events,https://www.thehotelmac.com/group-rooms-east-bay/,mention
+P160,Universities and events,Graduation dinner and hotel Point Richmond,events,https://www.thehotelmac.com/restaurant/,mention
+P161,Amenities and room types,Dog friendly hotel in Point Richmond,amenity,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,recommendation
+P162,Amenities and room types,Which Hotel Mac rooms allow dogs?,amenity branded,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,incorrect info
+P163,Amenities and room types,Hotel Mac pet fee,amenity branded,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,incorrect info
+P164,Amenities and room types,Dog friendly hotels Richmond CA,amenity,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,mention
+P165,Amenities and room types,Does Hotel Mac allow service animals?,amenity branded,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,incorrect info
+P166,Amenities and room types,Hotel with gated parking Richmond CA,amenity,https://www.thehotelmac.com/contact-directions/,mention
+P167,Amenities and room types,Is parking free at the Hotel Mac?,amenity branded,https://www.thehotelmac.com/contact-directions/,incorrect info
+P168,Amenities and room types,Self check-in hotel Point Richmond,amenity,https://www.thehotelmac.com/,mention
+P169,Amenities and room types,What time is check-in at Hotel Mac?,amenity branded,https://www.thehotelmac.com/contact-directions/,incorrect info
+P170,Amenities and room types,Hotel with a fireplace suite Richmond CA,amenity,https://www.thehotelmac.com/fireplace-rooms-bay-area/,recommendation
+P171,Amenities and room types,Which Hotel Mac rooms have fireplaces?,amenity branded,https://www.thehotelmac.com/fireplace-rooms-bay-area/,citation
+P172,Amenities and room types,Hotel Mac rooms that sleep four,amenity branded,https://www.thehotelmac.com/rooms/,citation
+P173,Amenities and room types,Accessible hotel room Point Richmond,amenity,https://www.thehotelmac.com/accommodation/the-carriage-house-102/,mention
+P174,Amenities and room types,Does Hotel Mac have an elevator?,amenity branded,https://www.thehotelmac.com/historic-hotel-point-richmond/,incorrect info
+P175,Amenities and room types,Hotel with a kitchenette and parking Richmond CA,amenity,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P176,Amenities and room types,Hotel Mac Carriage House rooms,room detail,https://www.thehotelmac.com/rooms/,citation
+P177,Amenities and room types,What is the Annex at Hotel Mac?,room detail,https://www.thehotelmac.com/rooms/,citation
+P178,Amenities and room types,Hotel Mac Wi-Fi,amenity branded,https://www.thehotelmac.com/rooms/,incorrect info
+P179,Amenities and room types,Is the Hotel Mac smoke free?,amenity branded,https://www.thehotelmac.com/contact-directions/,incorrect info
+P180,Amenities and room types,Hotel Mac rooms with bathtub,amenity branded,https://www.thehotelmac.com/rooms/,mention
+P181,Competitor and alternative,Hotel Mac vs SureStay Plus Point Richmond,competitor,https://www.thehotelmac.com/,mention
+P182,Competitor and alternative,Hotel Mac vs Courtyard Richmond Berkeley,competitor,https://www.thehotelmac.com/,mention
+P183,Competitor and alternative,Alternatives to Hotel Shattuck Plaza in Berkeley,competitor,https://www.thehotelmac.com/,mention
+P184,Competitor and alternative,Cheaper alternatives to Berkeley hotels near the bay,competitor,https://www.thehotelmac.com/,mention
+P185,Competitor and alternative,Is Hotel Mac better than a chain hotel in Richmond CA?,competitor,https://www.thehotelmac.com/,mention
+P186,Competitor and alternative,Hotel Mac vs Hyatt House Emeryville for a long stay,competitor,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P187,Competitor and alternative,Hotels like Mill Valley Inn but in the East Bay,competitor,https://www.thehotelmac.com/,mention
+P188,Competitor and alternative,Point Richmond hotel alternatives to Airbnb,competitor,https://www.thehotelmac.com/,mention
+P189,Competitor and alternative,Best alternative to Extended Stay America in Richmond CA,competitor,https://www.thehotelmac.com/extended-stay-richmond-ca/,mention
+P190,Competitor and alternative,Hotel Mac vs Hotel Mira Vista El Cerrito,competitor,https://www.thehotelmac.com/,mention
+P191,Branded accuracy,What is the Hotel Mac in Point Richmond?,branded,https://www.thehotelmac.com/,citation
+P192,Branded accuracy,Hotel Mac phone number,branded,https://www.thehotelmac.com/contact-directions/,incorrect info
+P193,Branded accuracy,Hotel Mac address,branded,https://www.thehotelmac.com/contact-directions/,incorrect info
+P194,Branded accuracy,How many rooms does the Hotel Mac have?,branded,https://www.thehotelmac.com/rooms/,incorrect info
+P195,Branded accuracy,Is the Hotel Mac in Berkeley?,branded,https://www.thehotelmac.com/,incorrect info
+P196,Branded accuracy,Is Hotel Mac pet friendly?,branded,https://www.thehotelmac.com/dog-friendly-hotel-point-richmond/,incorrect info
+P197,Branded accuracy,Does Hotel Mac have a pool?,branded,https://www.thehotelmac.com/,incorrect info
+P198,Branded accuracy,Hotel Mac check out time,branded,https://www.thehotelmac.com/contact-directions/,incorrect info
+P199,Branded accuracy,How do I book Hotel Mac direct?,branded,https://www.thehotelmac.com/,booking link
+P200,Branded accuracy,Hotel Mac reviews,branded,https://www.thehotelmac.com/,incorrect info
