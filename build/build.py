@@ -33,6 +33,7 @@ BOOK='https://www.onressystems.com/reservations/?property=The-Hotel-Mac'
 PHONE='(510) 253-5088'; TEL='tel:+15102535088'; SMS='sms:+15102535088'; EMAIL='info@thehotelmac.com'
 BV_PHONE='(510) 292-5991'; BV_TEL='tel:+15102925991'
 SITE='The Hotel Mac &amp; Suites'; SITE_T='The Hotel Mac & Suites'
+YEAR=datetime.now().year  # static HTML: year of the build, regenerate each January
 VERIFY=[]; REWRITES=[]; USED=set(); PAGES=[]  # PAGES: (path,lastmod)
 def esc(s): return html.escape(s,quote=True)
 def verify(page,msg):
@@ -249,6 +250,18 @@ BLD={
  'annex':dict(key='annex',name='Annex',addr='36 Railroad Ave',rooms='201-203',blurb='Three rooms in their own building on Railroad Ave: Annex Suite 201, a king suite that sleeps four with a living area and kitchenette, and rooms 202 and 203, each with a queen bed, a sitting area and a desk.'),
  'carriage':dict(key='carriage',name='Carriage House',addr='30 Railroad Ave',rooms='101-105',blurb='Curated for long stays: larger rooms with kitchenettes, in their own building on Railroad Ave. Four studios and a one-bedroom suite, 101 to 105. Room 102 is the ADA room. Dogs are welcome here only.'),
 }
+# Distinguishing details for rooms whose old-site text was identical. Every detail comes from this repo's own
+# photo descriptions (ALT text) and room records; none is new. Owner to confirm (see docs/content/owner-questions.md).
+DISTINCT={
+ 'the-hms-wanderer':('Queen bed with plaid bedding, a leather armchair and a working fireplace. Full bath with bathtub and shower.','The photos show plaid bedding, a leather armchair and an armoire beside the fireplace.'),
+ 'the-country-garden':('Queen bed with striped bedding, and a sitting area by the fireplace with built-in shelving. Full bath with bathtub and shower.','The photos show striped bedding and a sitting area with the fireplace and shelving.'),
+ 'the-coventry':('Queen bed with patterned bedding and a sitting area next to a vaulted window. Full bath with bathtub and shower.','The photos show patterned bedding on the queen bed.'),
+ 'the-highcliff':('Queen bed, armchair and armoire, with a sitting area next to a vaulted window. Full bath with bathtub and shower.','The photos show an armchair and an armoire beside the queen bed.'),
+ 'annex-two':('Queen bed with a sitting area and a writing desk by the bathroom door. Bathroom with glass shower.','The photos show a writing desk and armchair near the bathroom door.'),
+ 'annex-three':('Queen bed with a sitting area, a wood cabinet and wall mirrors. Bathroom with a glass-walled tile shower.','The photos show a wood cabinet, wall mirrors and a glass-walled tile shower.'),
+}
+for r in ROOMS:
+    if r['slug'] in DISTINCT: r['summary'],extra=DISTINCT[r['slug']]; r['desc']=r['desc']+[extra]
 for r in ROOMS: r['path']=f'/accommodation/{r["slug"]}/'
 # Card (lead) photo chosen by hand from contact sheets of every available photo per room.
 # Rule: wide bright bedroom shot with the bed visible, never a bathroom/closet/detail; for fireplace rooms bed + fireplace when a shot has both.
@@ -294,7 +307,7 @@ def disp(r): return f'{r["name"]}, Room {r["num"]}' if r['bld']=='historic' else
 # ---------- layout ----------
 NAV=[('/rooms/','Rooms'),('/about/','About'),('/restaurant/','Restaurant'),('/around-town/','Around Town'),('/gallery/','Gallery'),('/contact-directions/','Contact')]
 SEO=[('/hotel-near-chevron-richmond/','Hotel near Chevron, Richmond'),('/extended-stay-richmond-ca/','Extended stay in Richmond, CA'),('/hotel-near-kaiser-richmond/','Hotel near Kaiser, Richmond'),
- ('/group-rooms-east-bay/','Group rooms in the East Bay'),('/historic-hotel-point-richmond/','Historic hotel in Point Richmond'),('/fireplace-rooms-bay-area/','Fireplace rooms'),('/dog-friendly-hotel-point-richmond/','Dog-friendly hotel')]
+ ('/group-rooms-east-bay/','Group rooms in the East Bay'),('/historic-hotel-point-richmond/','Historic hotel in Point Richmond'),('/fireplace-rooms-bay-area/','Fireplace rooms'),('/dog-friendly-hotel-point-richmond/','Dog-friendly hotel'),('/historic-hotel-vs-carriage-house-vs-annex/','Compare our three buildings')]
 
 def header(path):
     links=''
@@ -325,7 +338,7 @@ def footer():
 </div>
 <div class="legal"><p>Part of {indigo('/','footer')}, a small collection of stays in Point Richmond and Sonoma wine country.</p>
 <p>BiancoVerde, the restaurant in the Historic Hotel building, is run by a separate business.</p>
-<p>&copy; 2026 {SITE} &middot; <a href="/privacy/">Privacy</a></p></div>
+<p>&copy; {YEAR} {SITE} &middot; <a href="/privacy/">Privacy</a></p></div>
 </div></footer>'''
 
 META_PIXEL_ID = ""  # Meta (Facebook/Instagram) Pixel ID. Empty = no pixel code is output anywhere.
@@ -349,10 +362,10 @@ def page(path,title,desc,body,og_img='hotel-mac-blue-sky',jsonld=None,preload=No
     canon=DOMAIN+path
     ogi=best(og_img)[0]; USED.add(og_img)
     jl=list(jsonld or [])
-    if path!='/':
+    if path!='/' and not any(j.get('@type')=='BreadcrumbList' for j in jl):
         crumb=re.split(r' \| | &mdash; ',title)[0]
         jl.append({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
-          {'@type':'ListItem','position':1,'name':'The Hotel Mac & Suites','item':DOMAIN+'/'},
+          {'@type':'ListItem','position':1,'name':'Home','item':DOMAIN+'/'},
           {'@type':'ListItem','position':2,'name':html.unescape(crumb),'item':canon}]})
     ld=''.join(f'<script type="application/ld+json">{json.dumps(j,ensure_ascii=False)}</script>\n' for j in jl)
     pl=f'<link rel="preload" as="image" href="/images/{preload}" fetchpriority="high">\n' if preload else ''
@@ -373,6 +386,10 @@ def page(path,title,desc,body,og_img='hotel-mac-blue-sky',jsonld=None,preload=No
 <meta property="og:image" content="{DOMAIN}/images/{ogi}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d2347">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>document.documentElement.className='js';</script>
 {GTM_HEAD.replace('@@META@@',(meta_head()+chr(10)) if META_PIXEL_ID else '')}
 {pl}<link rel="stylesheet" href="/styles.css">
@@ -564,6 +581,46 @@ def buildings_section(h2tag='h2',link=True):
 <div class="bcards">{cards}</div></div>
 <div class="pstrip"><p><span class="pbadge" aria-hidden="true">P</span><span><strong>Gated guest lot at 21 Washington Ave.</strong> Plenty of street parking nearby too.</span></p><p>Arrival details for your building are sent on the day you arrive.{more}</p></div></div></section>'''
 
+
+# ---------- structured data (schema.org JSON-LD) ----------
+# One consistent entity graph: Hotel (#hotel) <- HotelRoom (<room path>#room) ; Restaurant (/restaurant/#restaurant) is containedInPlace the hotel.
+# Coordinates: U.S. Census Geocoder match for "10 Cottage Ave, Point Richmond, CA 94801" (see docs/content/sources.md). No ratings, prices, stars, awards or availability.
+HOTEL_ID=DOMAIN+'/#hotel'; RESTAURANT_ID=DOMAIN+'/restaurant/#restaurant'
+HOTEL_GEO=(37.9273,-122.3848)
+AMENITY_OK={'Fireplace','Working fireplace','Mini-fridge','Microwave','Keurig','Safe for valuables','Luxurious robes','Wi-Fi','Cable TV','Kitchen (all kitchenware included)','Small dining area and kitchenette','Dining area','Small office area with desk','Office area with desk'}
+def _feat(name,value=True): return {"@type":"LocationFeatureSpecification","name":name,"value":value}
+def hotel_ld(full=True):
+    n={"@context":"https://schema.org","@type":"Hotel","@id":HOTEL_ID,"name":SITE_T,"url":DOMAIN+"/",
+     "telephone":"+1-510-253-5088","email":EMAIL,
+     "image":DOMAIN+"/images/"+best('hotel-mac-blue-sky')[0],
+     "address":{"@type":"PostalAddress","streetAddress":"10 Cottage Ave","addressLocality":"Point Richmond","addressRegion":"CA","postalCode":"94801","addressCountry":"US"},
+     "geo":{"@type":"GeoCoordinates","latitude":HOTEL_GEO[0],"longitude":HOTEL_GEO[1]},
+     "hasMap":maps_url('10 Cottage Ave').replace('&amp;','&'),
+     "checkinTime":"15:00","checkoutTime":"11:00","numberOfRooms":15,
+     "petsAllowed":"Dogs are allowed in Carriage House rooms only; a pet fee applies.",
+     "amenityFeature":[_feat("Gated guest parking lot"),_feat("Elevator in the Historic Hotel building"),_feat("Self check-in"),_feat("Wi-Fi in rooms"),_feat("Working fireplaces in rooms 301, 302, 303 and 307"),_feat("Non-smoking hotel")],
+     "containsPlace":[{"@id":DOMAIN+r['path']+'#room'} for r in ROOMS]}
+    return n
+def room_ld(r):
+    bed=[{"@type":"BedDetails","typeOfBed":r['bed'],"numberOfBeds":1}]
+    if any('sofa bed' in f.lower() for f in r['facts']): bed.append({"@type":"BedDetails","typeOfBed":"Sofa bed","numberOfBeds":1})
+    am=[_feat(f) for f in r['facts'] if f in AMENITY_OK]
+    n={"@context":"https://schema.org","@type":"HotelRoom","@id":DOMAIN+r['path']+'#room',"name":disp(r),"url":DOMAIN+r['path'],
+     "description":' '.join(r['desc']),"image":DOMAIN+"/images/"+best(r['card'])[0],
+     "occupancy":{"@type":"QuantitativeValue","maxValue":r['sleeps'],"unitText":"guests"},"bed":bed,
+     "containedInPlace":{"@id":HOTEL_ID}}
+    if am: n["amenityFeature"]=am
+    return n
+def restaurant_ld():
+    return {"@context":"https://schema.org","@type":"Restaurant","@id":RESTAURANT_ID,"name":"BiancoVerde","url":"https://www.biancoverdehotelmac.com/",
+     "telephone":"+1-510-292-5991","containedInPlace":{"@id":HOTEL_ID},
+     "description":"A restaurant in the Historic Hotel building, run by a business separate from the hotel."}
+def _plain(h):
+    t=html.unescape(re.sub(r'<[^>]+>','',h.replace('</p>',' ')))
+    return re.sub(r'\s+',' ',t).strip()
+def faq_ld(items):
+    return {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":_plain(q),"acceptedAnswer":{"@type":"Answer","text":_plain(a)}} for q,a in items]}
+
 # =============== HOME ===============
 def reviews_section():
     with open(os.path.join(os.path.dirname(__file__),'reviews.json'),encoding='utf-8') as source:
@@ -584,8 +641,8 @@ def reviews_section():
     return f'''<section class="reviews-section" aria-labelledby="reviews-heading"><div class="wrap narrow"><h2 id="reviews-heading">What guests say</h2><div class="reviews" data-reviews><ul class="review-list" aria-live="off">{''.join(items)}</ul><div class="review-controls"><button type="button" data-review-prev aria-label="Previous review">Previous</button><div class="review-dots">{dots}</div><button type="button" data-review-next aria-label="Next review">Next</button><button type="button" data-review-pause aria-pressed="false">Pause</button></div></div></div></section>'''
 
 def home():
-    date_verify=verify('/','OnRes arrival, departure, and guest parameter names and format are unconfirmed. The date module opens the unchanged booking URL; guests must enter their dates again in OnRes.')
-    dates=f'''<div class="date-module" aria-label="Check dates"><h2>Check dates</h2><form data-booking-form action="{BOOK}" method="get"><input type="hidden" name="property" value="The-Hotel-Mac"><div class="date-fields"><label>Arrival<input id="home-arrival" type="date" required></label><label>Departure<input id="home-departure" type="date" required></label><label>Guests<select id="home-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><p>Choose dates here, then confirm them in the reservation system.</p><button type="submit" class="btn" data-track="booking_click" data-loc="hero">Continue to availability</button></form>{booking_reassurance('hero')}{date_verify}</div>'''
+    date_verify=verify('/','OnRes date/guest URL parameter names are not documented on the public booking page (only ?property= is visible), so the homepage has a plain Check availability button to the unchanged URL instead of a date picker. If OnRes confirms the parameter names in writing, a date picker can be restored.')
+    dates=f'''<div class="date-module" aria-label="Check availability"><h2>Check availability</h2><p>See live availability and rates in our secure reservation system. You choose your dates there.</p>{book("Check availability","hero")}{booking_reassurance('hero')}{date_verify}</div>'''
     hero=f'''<section class="hero" style="padding:0">{img("hotel-mac-blue-sky",ALT["hotel-mac-blue-sky"],"100vw",eager=True)}
 <div class="wrap"><p class="eyebrow">Point Richmond, California</p><h1>Historic Point Richmond, with an easy arrival</h1>
 <p>Choose from rooms for weekends, work crews and longer stays across three nearby buildings. Gated guest parking and self check-in help you settle in.</p>
@@ -594,7 +651,7 @@ def home():
 <div class="grid g4">
 <div class="feature"><h3>Walkable Point Richmond</h3><p>A quaint village-style community, within easy reach of the Bay Area. <a href="/around-town/">Around town</a></p></div>
 <div class="feature"><h3>Gated guest parking</h3><p>Our gated lot is at 21 Washington Ave. Plenty of street parking nearby too.</p></div>
-<div class="feature"><h3>Restaurant downstairs</h3><p>BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Read more</a></p></div>
+<div class="feature"><h3>Restaurant on the main floor</h3><p>BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Read more</a></p></div>
 <div class="feature"><h3>Self check-in</h3><p>Arrive from 3 PM. Your arrival details are sent on the day you arrive.</p></div>
 </div></div></section>'''
     types=f'''<section class="alt"><div class="wrap"><div class="center"><p class="eyebrow">Our rooms</p><h2>Find the room that suits your stay</h2><hr class="rule"></div>
@@ -626,10 +683,7 @@ def home():
 <div class="wrap"><div class="indigo-cards">{icard("indigo-farmhouse-view","View from the Farmhouse Villa deck over green hills","Farmhouse Villa","3 bedrooms &middot; 2 baths &middot; sleeps 8","Santa Rosa","See the Farmhouse Villa","/farmhouse.html")}{icard("indigo-aerial","Aerial view of the Indigo Retreat with its pool and grounds","Indigo Retreat","4 bedrooms &middot; 3 baths &middot; sleeps 8","Pool and vines on 11 acres &middot; Santa Rosa","See the Indigo Retreat","/indigo.html")}</div></div></section>'''
     review_verify=verify('/','Before publishing each guest review, owner confirms it is current and its platform terms allow display here.')
     body=hero+f'<section class="dates-section"><div class="wrap">{dates}</div></section>'+why+review_verify+reviews_section()+buildings_section()+types+around+groups+faq+ind
-    ld=[{"@context":"https://schema.org","@type":"Hotel","name":SITE_T,"url":DOMAIN+"/","telephone":"+1-510-253-5088",
-     "address":{"@type":"PostalAddress","streetAddress":"10 Cottage Ave","addressLocality":"Point Richmond","addressRegion":"CA","postalCode":"94801","addressCountry":"US"},
-     "checkinTime":"15:00","checkoutTime":"11:00","petsAllowed":True,"numberOfRooms":15,
-     "image":DOMAIN+"/images/"+best('hotel-mac-blue-sky')[0]}]
+    ld=[hotel_ld(),faq_ld(FAQS[:5])]
     page('/',"Hotel Mac & Suites | Historic Hotel, Point Richmond CA","Historic 1911 hotel in Point Richmond, CA. 15 rooms in three buildings, gated parking, self check-in and a restaurant on the main floor.",body,jsonld=ld,preload=best('hotel-mac-blue-sky')[0] if False else None)
 
 # =============== ROOMS INDEX ===============
@@ -650,7 +704,7 @@ def room_card(r):
     return f'''<article class="card room-card" data-room-filters="{' '.join(filters)}"><a class="ph" href="{r["path"]}" tabindex="-1" aria-hidden="true">{img(r["card"],ALT[r["card"]]).replace("<img","<img style=\"object-position:"+CARD_POS.get(r["card"],"50% 50%")+"\"",1)}</a><div class="body"><span class="tag">Room {r["num"]} &middot; sleeps {r["sleeps"]}</span><h3><a href="{r["path"]}">{r["name"]}</a></h3><p>{r["summary"]}</p><ul class="room-badges" aria-label="Room features">{badges}</ul><a class="more" href="{r["path"]}">Room details</a></div></article>'''
 def rooms_index():
     out=pagehero('Rooms &amp; suites','Fifteen rooms across three buildings in Point Richmond. Choose by building, then check availability.','The Hotel Mac')
-    out+='<section><div class="wrap"><div class="notice"><p><strong>Rooms are in three nearby buildings.</strong> The Historic Hotel (301&ndash;307) is on Washington Ave / Cottage Ave. The Annex (201&ndash;203) and Carriage House (101&ndash;105) are separate buildings on Railroad Ave. <a href="/contact-directions/#buildings">Find your room on the map</a>.</p></div>'
+    out+='<section><div class="wrap"><div class="notice"><p><strong>Rooms are in three nearby buildings.</strong> The Historic Hotel (301&ndash;307) is on Washington Ave / Cottage Ave. The Annex (201&ndash;203) and Carriage House (101&ndash;105) are separate buildings on Railroad Ave. <a href="/contact-directions/#buildings">Find your room on the map</a>. Not sure which building? <a href="/historic-hotel-vs-carriage-house-vs-annex/">Compare the three buildings</a>.</p></div>'
     out+='<div class="room-filters" role="group" aria-label="Filter rooms"><p>Find a room by feature</p>'+''.join(f'<button type="button" class="chip" data-room-filter="{key}" aria-pressed="false">{label}</button>' for key,label in FILTERS)+'<button type="button" class="btn-link" data-room-clear hidden>Clear filters</button><p class="room-filter-status" aria-live="polite"></p></div>'
     ids={'historic':'historic','annex':'annex','carriage':'carriage-house'}
     for k,b in BLD.items():
@@ -704,7 +758,7 @@ def room_page(i,r):
 <p>More rooms in this building:</p><ul class="related">{rel}</ul>{pager}</div>
 <aside class="aside"><h3>Book {esc(name)}</h3><dl class="kv"><dt>Room</dt><dd>{r["num"]}</dd><dt>Building</dt><dd>{b["name"]}, {b["addr"]}</dd><dt>Sleeps</dt><dd>{r["sleeps"]}</dd><dt>Bed</dt><dd>{r["bed"]}</dd></dl>
 <p>{book("Check availability","room")}</p>{booking_reassurance('room')}<p>Or email {mail(EMAIL,"room")}.</p></div></aside></div></div></section>'''
-    ld=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    ld=[room_ld(r),{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
       {"@type":"ListItem","position":2,"name":"Rooms","item":DOMAIN+"/rooms/"},
       {"@type":"ListItem","position":3,"name":name,"item":DOMAIN+r['path']}]}]
@@ -731,7 +785,7 @@ def about_interiors():
 def about():
     REWRITES.append('About: history text lightly edited from the old About page. Dropped the sentences about the restaurant having "new owners" and its "seasonal menus / full bar" (restaurant is now a separate business; spec says no menu claims). Kept the 1911, McAfee, Duncan Hines, 1971 fire and 1978 reopening history as stated.')
     body=pagehero('About the Hotel Mac','A 1911 red brick hotel in the heart of Point Richmond, restored to its original purpose.','Our story')+f'''<section><div class="wrap"><div class="split"><div class="prose"><h2>A hotel since 1911</h2>
-<p>Built in 1911, the historic Hotel Mac has been restored to its original purpose as a quality hostelry and is listed in the National Register of Historic Buildings. This three-story red brick building is in the heart of Point Richmond, a quaint village-style community with easy access to all of the Bay Area.</p>
+<p>Built in 1911, the historic Hotel Mac has been restored to its original purpose as a quality hostelry and is listed in the National Register of Historic Places. This three-story red brick building is in the heart of Point Richmond, a quaint village-style community with easy access to all of the Bay Area.</p>{verify('/about/','National Register of Historic Places listing: the owner has not confirmed it. Wording is carried over from the old site; confirm the listing (and exact name) before launch.')}
 <p>The Hotel Mac is a good base for work or play. Our rooms are appointed with robes, a small refrigerator, cable TV, Wi-Fi, free parking and a safe for valuables, and some have a cozy fireplace. Beds are queen size unless the room description says otherwise.</p>
 <p>We want every guest to feel looked after, and we look forward to welcoming you.</p>
 <div class="btn-row">{book("Check availability","page")}<a class="btn btn-line" href="/rooms/">See the rooms</a></div>{booking_reassurance('page')}</div>
@@ -745,19 +799,19 @@ def about():
 {verify('/about/','About page history is carried over from the old site (dates, names, Duncan Hines). Confirm it is still the story the owner wants told, and add current ownership/renovation history if desired.')}</div>
 <div class="wrap"><div class="photo-row">{about_interiors()}</div></div></section>
 <section><div class="wrap">{cta_block()}</div></section>'''
-    page('/about/','About the Hotel Mac | Built 1911, Point Richmond',"The Hotel Mac was built in 1911 as the Colonial Hotel and is listed in the National Register of Historic Buildings. Read its history.",body,og_img='the-hotel-mac')
+    page('/about/','About the Hotel Mac | Built 1911, Point Richmond',"The Hotel Mac was built in 1911 as the Colonial Hotel and is listed in the National Register of Historic Places. Read its history.",body,og_img='the-hotel-mac')
 
 # =============== RESTAURANT ===============
 def restaurant():
     REWRITES.append('Restaurant: old page text (re-open announcement, "fine Italian cuisine", changing menu) replaced with a short neutral intro. No hours or menu stated. Old phone (510) 374-6511 replaced with (510) 292-5991. Old restaurant address (50 Washington Avenue) not used.')
-    body=pagehero('BiancoVerde at the Hotel Mac','A restaurant in the Historic Hotel building, run by a separate business.','Restaurant')+f'''<section><div class="wrap"><div class="split"><div class="prose"><h2>Dinner and drinks downstairs</h2>
+    body=pagehero('BiancoVerde at the Hotel Mac','A restaurant in the Historic Hotel building, run by a separate business.','Restaurant')+f'''<section><div class="wrap"><div class="split"><div class="prose"><h2>BiancoVerde in the Historic Hotel</h2>
 <p>BiancoVerde is on the main floor of the Historic Hotel at 10 Cottage Ave. It is run by its own business, separate from the hotel, so please contact the restaurant directly for hours, menus and reservations.</p>
 <dl class="kv"><dt>Restaurant phone</dt><dd><a href="{BV_TEL}" data-track="call_click" data-loc="page">{BV_PHONE}</a></dd><dt>Website</dt><dd><a href="https://www.biancoverdehotelmac.com/" rel="noopener">biancoverdehotelmac.com</a></dd></dl>
 <p>For rooms, call or text the hotel at {call(PHONE,"page")}.</p>
 {verify('/restaurant/','Confirm the BiancoVerde website URL (https://www.biancoverdehotelmac.com/ came from the old site) and whether to link it. Hours and menu intentionally not stated.')}
 <div class="btn-row">{book("Check availability","page")}</div>{booking_reassurance('page')}</div>
 <div>{img("hotel-mac-blue-sky",ALT["hotel-mac-blue-sky"],"(min-width:860px) 540px, 92vw")}</div></div></div></section>'''
-    page('/restaurant/','BiancoVerde Restaurant | The Hotel Mac & Suites','BiancoVerde is the restaurant on the main floor of the Hotel Mac, run by a separate business. Phone (510) 292-5991.',body,og_img='hotel-mac-blue-sky')
+    page('/restaurant/','BiancoVerde Restaurant | The Hotel Mac & Suites','BiancoVerde is the restaurant on the main floor of the Hotel Mac, run by a separate business. Phone (510) 292-5991.',body,og_img='hotel-mac-blue-sky',jsonld=[restaurant_ld()])
 
 # =============== AROUND TOWN ===============
 # Around Town planner data. Facts only from the owner-approved list; rules are approximate.
@@ -779,7 +833,7 @@ PLACES=[
  dict(name='Historic district walk',addr='Washington Ave & Park Place',where='The village around Washington Ave and Park Place',
   desc='A national historic district of early-1900s buildings, a block from the hotel.',
   when='Open daily.',
-  rule=dict(type='daily'),tags=['walkable','free'],site='http://www.pointrichmond.com/',sitelabel='pointrichmond.com',nohours=True),
+  rule=dict(type='daily'),tags=['walkable','free'],site='https://www.pointrichmond.com/',sitelabel='pointrichmond.com',nohours=True),
  dict(name='Miller/Knox Regional Shoreline',addr='900 Dornan Drive',where='900 Dornan Drive, through the tunnel',
   desc='Views of the bay and bridges. The mile-long paved Ferry Point Loop circles a lagoon and is stroller and wheelchair friendly. There is a steeper climb to Nicholls Knob.',
   when='Open daily, 5 a.m. to 10 p.m. No fees.',
@@ -865,9 +919,9 @@ def around():
 {planner()}
 <section><div class="wrap narrow prose"><h2>More about the village</h2>
 <p>The Hotel Mac sits in the heart of Point Richmond, a quaint village-style community that is easy to walk around and within easy access to all of California's Bay Area.</p>
-<p>For what is happening around town, visit <a href="http://www.pointrichmond.com/" rel="noopener">pointrichmond.com</a>.</p>
+<p>For what is happening around town, visit <a href="https://www.pointrichmond.com/" rel="noopener">pointrichmond.com</a>.</p>
 <h2>Close to the hotel</h2>
-<ul><li><strong>Dinner downstairs.</strong> BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Restaurant details</a></li>
+<ul><li><strong>Dinner in the building.</strong> BiancoVerde is on the main floor of the Historic Hotel, run by a separate business. <a href="/restaurant/">Restaurant details</a></li>
 <li><strong>Parking.</strong> Our gated guest lot is at 21 Washington Ave. Plenty of street parking nearby too.</li>
 <li><strong>Getting here.</strong> <a href="/contact-directions/#directions">Directions from Oakland and Marin</a></li></ul>
 <h2>Explore from Point Richmond</h2>
@@ -905,7 +959,7 @@ def contact():
 <h2>The restaurant</h2><p>BiancoVerde is in the Historic Hotel building and is run by a separate business. Call it at <a href="{BV_TEL}" data-track="call_click" data-loc="page">{BV_PHONE}</a>.</p></div></section>
 <section class="alt" id="faq"><div class="wrap narrow"><div class="center"><p class="eyebrow">FAQ</p><h2>Good to know</h2><hr class="rule"></div>{faq}
 {cta_block("Still have a question?","Call or text and a real person will help.","page")}</div></section>'''
-    page('/contact-directions/','Contact & Directions | The Hotel Mac & Suites','Call or text (510) 253-5088. 10 Cottage Ave, Point Richmond. Directions, gated parking, check-in, dogs, train noise and other FAQs.',body,og_img='the-hotel-mac')
+    page('/contact-directions/','Contact & Directions | The Hotel Mac & Suites','Call or text (510) 253-5088. 10 Cottage Ave, Point Richmond. Directions, gated parking, check-in, dogs, train noise and other FAQs.',body,og_img='the-hotel-mac',jsonld=[hotel_ld(),faq_ld(FAQS)])
 
 # =============== SEO LANDING PAGES ===============
 def seo_page(path,title,desc,h1,sub,sections,verifies,rel,og='hotel-mac-blue-sky',cta=('Ready to book?','Check availability, or call or text for multi-room and longer stays.'),imgs=None):
@@ -926,7 +980,7 @@ def seo_all():
     # 1 Chevron
     seo_page('/hotel-near-chevron-richmond/','Hotel Near Chevron Richmond | The Hotel Mac & Suites','Rooms for crews and contractors working near Richmond. Gated parking, studios with kitchens, multi-night and weekly stays. Rates on request.',
      'Hotel near Chevron in Richmond, CA','A base for crews and contractors: gated parking, kitchens and weekly stays.',
-     [('A hotel for crews and contractors',['If you are working at the Chevron refinery in Richmond, you need a room that is easy to book, easy to park at and comfortable after a long shift. The Hotel Mac &amp; Suites is a 15-room hotel at 10 Cottage Ave in Point Richmond, California, with its own gated guest parking lot.',verify_inline('/hotel-near-chevron-richmond/','Add the drive time from the hotel to the Chevron Richmond refinery (and which gate), e.g. "about X minutes by car". Not stated anywhere; left out.')]),
+     [('A hotel for crews and contractors',['If you are working at the Chevron refinery in Richmond, you need a room that is easy to book, easy to park at and comfortable after a long shift. The Hotel Mac &amp; Suites is a 15-room hotel at 10 Cottage Ave in Point Richmond, California, with its own gated guest parking lot.',verify_inline('/hotel-near-chevron-richmond/','Distance/drive time from the hotel to the Chevron Richmond refinery (and which gate) is awaiting an owner-confirmed source. Not stated; left out.')]),
       ('Multi-night and weekly stays',['We take stays of several nights and stays of several weeks. Business, nonprofit and group rates are available on request, so call or text for a quote instead of booking night by night. We will talk through your dates, the number of rooms and anything you need.',f'{contactline("page")}']),
       ('Rooms that work for a crew',['The <a href="/rooms/#carriage-house">Carriage House</a> has five rooms (101&ndash;105): studios with a queen bed, a kitchen with all kitchenware included, a microwave and a mini-fridge, plus a one-bedroom suite with a king bed and a sofa bed. They are set up like modern apartments, which helps on longer jobs.',
        'The <a href="/rooms/#annex">Annex</a> has three rooms (201&ndash;203), with a small desk area in 202 and 203 for paperwork. Annex Suite 201 sleeps four. The <a href="/rooms/#historic">Historic Hotel</a> has seven named rooms, including suites that sleep four.']),
@@ -952,7 +1006,7 @@ def seo_all():
     # 3 Kaiser
     seo_page('/hotel-near-kaiser-richmond/','Hotel Near Kaiser Richmond | The Hotel Mac & Suites','A quiet-as-possible place to stay for patient visitors and hospital staff in Richmond. Gated parking, self check-in, honest note on train noise.',
      'Hotel near Kaiser in Richmond, CA','For visitors and staff: easy parking, self check-in and an honest word on train noise.',
-     [('A room for hospital visitors and staff',['If you are visiting a patient or working a rotation at Kaiser in Richmond, you want a room that is simple to book and easy to get into at any hour. The Hotel Mac &amp; Suites is a 15-room hotel at 10 Cottage Ave in Point Richmond.',verify_inline('/hotel-near-kaiser-richmond/','Add the distance/drive time to Kaiser Permanente Richmond Medical Center and confirm the facility name. Not stated; left out.')]),
+     [('A room for hospital visitors and staff',['If you are visiting a patient or working a rotation at Kaiser in Richmond, you want a room that is simple to book and easy to get into at any hour. The Hotel Mac &amp; Suites is a 15-room hotel at 10 Cottage Ave in Point Richmond.',verify_inline('/hotel-near-kaiser-richmond/','Distance/drive time to Kaiser Permanente Richmond Medical Center is awaiting an owner-confirmed source; also confirm the facility name. Not stated; left out.')]),
       ('An honest note about quiet',['The hotel is near the rail line, so you may hear trains. We provide earplugs in the rooms. If a quiet night matters, call or text before you book and we will talk through the rooms. We will not promise silence, but we will help you choose well.']),
       ('Rooms for short visits and longer stays',['Our <a href="/rooms/#historic">Historic Hotel</a> rooms (301&ndash;307) are in a 1911 brick building with an elevator. Most are queen rooms with a sitting area; the suites sleep four. The <a href="/rooms/#carriage-house">Carriage House</a> has studios with kitchens, which can help on a longer stay. Room 102 is our ADA room, with a handicap-accessible shower with a bench.',
        'For staff on assignment, we quote multi-week stays directly. Business rates are available on request.']),
@@ -977,16 +1031,16 @@ def seo_all():
      [('/hotel-near-chevron-richmond/','Hotel near Chevron'),('/historic-hotel-point-richmond/','Historic hotel in Point Richmond')]+COMMON_REL,
      imgs=['carriagehouseexterior'])
     # 5 Historic
-    seo_page('/historic-hotel-point-richmond/','Historic Hotel Point Richmond | The Hotel Mac & Suites','Stay in a 1911 red brick hotel on the National Register of Historic Buildings. Seven named rooms, an elevator and a restaurant downstairs.',
+    seo_page('/historic-hotel-point-richmond/','Historic Hotel Point Richmond | The Hotel Mac & Suites','Stay in a 1911 red brick hotel on the National Register of Historic Places. Seven named rooms, an elevator and a restaurant on the main floor.',
      'Historic hotel in Point Richmond','A 1911 red brick hotel with seven named rooms and a restaurant on the main floor.',
-     [('A 1911 hotel, still doing its job',['The Hotel Mac was built in 1911 as the Colonial Hotel and is listed in the National Register of Historic Buildings. The three-story red brick building sits in the heart of Point Richmond, a quaint village-style community with easy access to the Bay Area. It serves as a hotel again, in the role it was built for.']),
+     [('A 1911 hotel, still doing its job',['The Hotel Mac was built in 1911 as the Colonial Hotel and is listed in the National Register of Historic Places. The three-story red brick building sits in the heart of Point Richmond, a quaint village-style community with easy access to the Bay Area. It serves as a hotel again, in the role it was built for.']),
       ('A little history',['Early guests were diners and boarders, many working at Standard Oil. In the 1930s, M.V. McAfee, a former manager of the Claremont Hotel, bought it and renamed it Hotel Mac. A fire closed it in 1971. In 1978, a group formed to reopen it and restore it to its original state, including replacing the stained-glass windows and restocking the wine cellar. Read the full <a href="/about/">history of the Hotel Mac</a>.']),
       ('The named rooms',['The Historic Hotel has seven rooms, 301 to 307, each with its own name: <a href="/accommodation/the-bellows-suite/">the Bellows Suite</a>, <a href="/accommodation/the-hms-wanderer/">the HMS Wanderer</a>, <a href="/accommodation/the-country-garden/">the Country Garden</a>, <a href="/accommodation/the-coventry/">the Coventry</a>, <a href="/accommodation/the-highcliff/">the Highcliff</a>, <a href="/accommodation/the-raffles/">the Raffles</a> and <a href="/accommodation/the-tally-ho-suite/">the Tally Ho Suite</a>. Rooms have robes, a mini-fridge, cable TV, Wi-Fi and a safe for valuables. The building has an elevator. Rooms 301, 302, 303 and 307 have working fireplaces.']),
       ('What to expect in the rooms',['Most Historic rooms have a queen bed and a sitting area, and several have a vaulted window. The Raffles and the Tally Ho Suite have an office area with a desk. The Bellows Suite and the Tally Ho Suite have a king bed, a living room with a sofa bed and pocket doors, and sleep four. Every full bath has a bathtub and shower, and the Tally Ho Suite also has a Jacuzzi tub.']),
-      ('Restaurant downstairs',['BiancoVerde is on the main floor of the Historic Hotel. It is run by a separate business, so call <a href="'+BV_TEL+'" data-track="call_click" data-loc="page">'+BV_PHONE+'</a> for hours and reservations.']),
+      ('Restaurant on the main floor',['BiancoVerde is on the main floor of the Historic Hotel. It is run by a separate business, so call <a href="'+BV_TEL+'" data-track="call_click" data-loc="page">'+BV_PHONE+'</a> for hours and reservations.']),
       ('Good to know',['The Annex (201&ndash;203) and the Carriage House (101&ndash;105) are separate buildings on Railroad Ave. If you want the historic building itself, choose a room numbered 301&ndash;307. Check-in is at 3 PM, with self check-in. The hotel is near the rail line, so you may hear trains; earplugs are provided.']),
      ],
-     ['Any additional history (current ownership, renovation dates, National Register listing details) the owner wants stated.','Whether the building has any accessibility limits beyond the elevator (not stated).'],
+     ['National Register of Historic Places listing: the owner has not confirmed it. Wording is carried over from the old site; confirm before launch.','Any additional history (current ownership, renovation dates, National Register listing details) the owner wants stated.','Whether the building has any accessibility limits beyond the elevator (not stated).'],
      [('/about/','About &amp; history'),('/restaurant/','Restaurant'),('/fireplace-rooms-bay-area/','Fireplace rooms')]+COMMON_REL[:1],
      og='the-hotel-mac',imgs=['the-hotel-mac','roomhighcliff1'])
     # 6 Fireplace
@@ -1016,6 +1070,56 @@ def seo_all():
      ['Pet fee amount and whether it is per night or per stay.','Number/size/breed limits for dogs.','Service animal policy wording (old site says room 102 is "ADA/Service Pet compliant").','Nearby dog walking spots (nothing stated; none added).'],
      [('/rooms/#carriage-house','Carriage House rooms'),('/extended-stay-richmond-ca/','Extended stay in Richmond, CA')]+COMMON_REL[1:],
      og='carriagehouseexterior',imgs=['carriagehouseexterior','roomcarriagehouse105-3'])
+
+
+# =============== BUILDING COMPARISON ===============
+COMPARE_PATH='/historic-hotel-vs-carriage-house-vs-annex/'
+def _nums(rs): return ', '.join(r['num'] for r in rs)
+def _links(rs): return ''.join(f'<li><a href="{r["path"]}">{esc(disp(r))}</a> &middot; sleeps {r["sleeps"]} &middot; {r["bed"].lower()}</li>' for r in rs)
+def compare_page():
+    by={k:[r for r in ROOMS if r['bld']==k] for k in BLD}
+    def has(r,*keys): return any(k in f.lower() for f in r['facts'] for k in keys)
+    def sl(rs): lo=min(r['sleeps'] for r in rs); hi=max(r['sleeps'] for r in rs); return f'{lo} to {hi} guests'
+    H,A,C=by['historic'],by['annex'],by['carriage']
+    fire=[r for r in H if has(r,'fireplace')]
+    desk={k:[r for r in by[k] if has(r,'desk')] for k in BLD}
+    micro={k:[r for r in by[k] if has(r,'microwave')] for k in BLD}
+    rows=[
+     ('Address','10 Cottage Ave (Washington Ave / Cottage Ave)','36 Railroad Ave','30 Railroad Ave'),
+     ('Rooms',f'{len(H)} rooms, {H[0]["num"]}&ndash;{H[-1]["num"]}',f'{len(A)} rooms, {A[0]["num"]}&ndash;{A[-1]["num"]}',f'{len(C)} rooms, {C[0]["num"]}&ndash;{C[-1]["num"]}'),
+     ('What is there','Seven named rooms and suites in the 1911 brick building','Annex Suite 201 (king bed, sleeps four) and two queen rooms, 202 and 203','Four studios and a one-bedroom suite (105)'),
+     ('Sleeps',sl(H),sl(A),sl(C)),
+     ('Kitchen',f'No kitchen listed; every room has a mini-fridge and a Keurig on our room lists. Microwave in rooms {_nums(micro["historic"])}.','Kitchenette in Suite 201. Rooms 202 and 203 list a mini-fridge and a Keurig.','Kitchen with all kitchenware included in every room'),
+     ('Fireplace',f'Working fireplaces in rooms {_nums(fire)}','None listed','None listed'),
+     ('Desk or office area',f'Rooms {_nums(desk["historic"])}',f'Rooms {_nums(desk["annex"])}',f'Room {_nums(desk["carriage"])}'),
+     ('Dogs','Not allowed','Not allowed','Allowed (pet fee applies)'),
+     ('Elevator','Yes','Not stated on our site; ask us','Not stated on our site; ask us'),
+     ('ADA room','&mdash;','&mdash;','Room 102'),
+     ('Restaurant','BiancoVerde is on the main floor (a separate business)','Not in this building','Not in this building'),
+     ('Parking','Gated guest lot at 21 Washington Ave','Gated guest lot at 21 Washington Ave','Gated guest lot at 21 Washington Ave'),
+    ]
+    trs=''.join(f'<tr><th scope="row">{a}</th><td>{h}</td><td>{c}</td><td>{an}</td></tr>' for a,h,an,c in rows)
+    # column order in the table is Historic | Carriage House | Annex; rows tuples are (label, historic, annex, carriage)
+    table=f'<div class="table-scroll"><table class="compare"><caption>The three buildings at a glance</caption><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Historic Hotel</th><th scope="col">Carriage House</th><th scope="col">Annex</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    v1=verify(COMPARE_PATH,'Elevator: only the Historic Hotel building is stated to have one. Confirm whether the Annex and Carriage House have elevators or step-free access beyond room 102.')
+    v2=verify(COMPARE_PATH,'Kitchens: Historic rooms list only a mini-fridge and Keurig (plus a microwave in some). Confirm nothing else is provided.')
+    body=pagehero('Historic Hotel vs Carriage House vs Annex','One hotel, three buildings in Point Richmond. Here is how they differ, so you can book the room that fits your stay.','Choose your building')+f'''<section><div class="wrap narrow prose">
+<p>The Hotel Mac &amp; Suites has 15 rooms across three buildings. Every guest uses the same gated lot at 21 Washington Ave and the same self check-in, and your arrival message tells you which building your room is in. The buildings differ in character, kitchens and who they suit. Everything below comes from our room pages.</p></div>
+<div class="wrap">{table}{v1}{v2}</div></section>
+<section class="alt"><div class="wrap narrow prose"><h2>Which building should I choose?</h2>
+<h3>The Historic Hotel: for character and fireplaces</h3>
+<p>The 1911 red brick building has seven named rooms and suites, an elevator, and the only rooms with fireplaces ({_nums(fire)}). The Bellows Suite and the Tally Ho Suite sleep four. See the <a href="/historic-hotel-point-richmond/">Historic Hotel page</a> and the <a href="/fireplace-rooms-bay-area/">fireplace rooms</a>.</p>
+<ul class="related">{_links(H)}</ul>
+<h3>The Carriage House: for longer stays, kitchens and dogs</h3>
+<p>Four studios and a one-bedroom suite, each with a kitchen with all kitchenware included. It is the only building where dogs are allowed, and it holds the ADA room (102). See <a href="/extended-stay-richmond-ca/">extended stays</a> and the <a href="/dog-friendly-hotel-point-richmond/">dog-friendly page</a>.</p>
+<ul class="related">{_links(C)}</ul>
+<h3>The Annex: for a small building and a desk</h3>
+<p>Three rooms: Annex Suite 201, a king suite that sleeps four with a living area and kitchenette, and rooms 202 and 203, each with a queen bed, a sitting area and a small desk area.</p>
+<ul class="related">{_links(A)}</ul>
+<p>The Historic Hotel is on Washington Ave / Cottage Ave. The Annex and the Carriage House are separate buildings on Railroad Ave. The hotel is near the rail line, so you may hear trains in any building; earplugs are provided. <a href="/contact-directions/#buildings">See the buildings on the map</a>.</p>
+{cta_block('Ready to pick a room?','Check live availability, or call or text and we will help you choose a building.','page')}
+<h2 style="margin-top:2rem;font-size:1.2rem">Related</h2><ul class="related"><li><a href="/rooms/">All rooms</a></li><li><a href="/group-rooms-east-bay/">Group rooms in the East Bay</a></li><li><a href="/contact-directions/">Contact &amp; directions</a></li></ul></div></section>'''
+    page(COMPARE_PATH,'Historic Hotel vs Carriage House vs Annex','Compare the three Hotel Mac buildings in Point Richmond: rooms, kitchens, fireplaces, dogs and parking. Then check availability.',body,og_img='historic-front-dusk')
 
 def verify_inline(path,msg):
     return verify(path,msg)
@@ -1070,7 +1174,9 @@ Links are root-absolute (`/rooms/`), so serve the folder at the root of a host o
 ## Layout
 
 - `index.html`, `rooms/`, `accommodation/<slug>/` (15 rooms), `about/`, `restaurant/`, `around-town/`, `gallery/`, `contact-directions/`
+- `historic-hotel-vs-carriage-house-vs-annex/` (building comparison)
 - 7 SEO pages: `hotel-near-chevron-richmond/`, `extended-stay-richmond-ca/`, `hotel-near-kaiser-richmond/`, `group-rooms-east-bay/`, `historic-hotel-point-richmond/`, `fireplace-rooms-bay-area/`, `dog-friendly-hotel-point-richmond/`
+- `favicon.svg`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` (generated by `build/icons.py`)
 - `images/` (WebP, 800px and up to 1600px wide), `404.html`, `robots.txt`, `sitemap.xml`
 - `REVIEW.md`: every VERIFY item and every rewrite, for the owner to check before launch
 
@@ -1081,9 +1187,9 @@ Meta Pixel is off until `META_PIXEL_ID` is set in the build script (then it load
 ## Launch checklist
 
 1. Resolve the VERIFY items in `REVIEW.md` (search the site for `VERIFY:` comments too) and replace the low-resolution room photos.
-2. Flip the preview protection (one line, from the site folder): `printf 'User-agent: *\nAllow: /\nSitemap: https://www.thehotelmac.com/sitemap.xml\n' > robots.txt && grep -rl 'noindex, nofollow' --include='*.html' . | xargs sed -i '/<meta name="robots" content="noindex, nofollow">/d'`
+2. Do NOT edit `site/` for launch: it must stay preview-safe (noindex on every page, `robots.txt` = `Disallow: /`). Build production with `SITE_ENV=production python3 build/postprocess.py`, which writes `dist-production/` (no noindex, permissive robots, production sitemap, www canonicals, noindex 404, HTML comments stripped). Publish `dist-production/`. Full procedure: `docs/migration/deployment-checklist.md`.
 3. Point `thehotelmac.com` / `www` DNS at the new host and confirm HTTPS works.
-4. Add redirects on the host if any old WordPress URLs outside this site map are still linked (old `/page/2/` and `/page/3/` blog pagination were not rebuilt).
+4. Apply the redirect rules in `docs/migration/redirects.csv` (`python3 build/postprocess.py render-routes` prints the Render snippet); add rules for any other old URL that Search Console or backlinks show.
 5. In GTM Preview, confirm the container loads, `site_version = new-2026` is in the dataLayer, and `booking_click`, `call_click`, `text_click`, `email_click` fire.
 6. Set `META_PIXEL_ID` in `build/build.py`, rebuild, verify with Meta Pixel Helper; mark `InitiateCheckout` and `Contact` as conversion events in Events Manager.
 7. Submit `https://www.thehotelmac.com/sitemap.xml` in Google Search Console and check the booking links open the OnRes engine.
@@ -1092,15 +1198,16 @@ Meta Pixel is off until `META_PIXEL_ID` is set in the build script (then it load
 if __name__=='__main__':
     # clean old output pages (keep styles.css, main.js)
     for d in os.listdir(OUT):
-        if d in ('styles.css','main.js','images'): continue
+        if d in ('styles.css','main.js','images','favicon.svg','favicon.ico','favicon-32.png','apple-touch-icon.png'): continue
         p=os.path.join(OUT,d); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     VERIFY.append(('Site-wide','"Free parking" appears in room facts (old site). Owner confirmed: gated guest lot at 21 Washington Ave plus plenty of street parking. Confirm whether the lot is free.'))
     VERIFY.append(('Site-wide','Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site\'s promo-code field is not carried over.'))
     home(); rooms_index()
     for i,r in enumerate(ROOMS): room_page(i,r)
-    privacy(); about(); restaurant(); around(); gallery(); contact(); seo_all(); notfound()
+    privacy(); about(); restaurant(); around(); gallery(); contact(); seo_all(); compare_page(); notfound()
     PAGES.sort()
     write_support()
+    import icons; icons.make(OUT)
     # remove unused images
     imgdir=f'{OUT}/images'; keep=set()
     for s in USED:
@@ -1118,8 +1225,8 @@ if __name__=='__main__':
     review+='\n\n## 1b. Privacy page\n\n- `/privacy/` is a plain-language draft. Owner/counsel should review it before launch, especially the California opt-out wording, and update it when the Meta Pixel ID is switched on.\n\n## 2. Copy rewritten from the old site\n\n'+'\n'.join(f'- {x}' for x in REWRITES)
     review+='\n- Room descriptions: lightly reworded from the old room pages (facts unchanged, "Please note: located in a building adjacent" replaced with the building and address from the owner facts). Room facts lists are taken from each old page\'s "Room Facilities" and description.\n- Old homepage and Rooms-page text is not reused as-is; cards use the old room summaries, shortened.'
     review+='\n- Homepage hero now leads with Point Richmond, room choice, gated parking, and self check-in; all are existing site facts.\n- Room filters and badges are derived from the existing room records. The Long stay / desk badge requires an explicit desk or extended-stay description.\n- Room descriptions: lightly reworded from the old room pages (facts unchanged, "Please note: located in a building adjacent" replaced with the building and address from the owner facts). Room facts lists are taken from each old page\'s "Room Facilities" and description.\n- Old homepage and Rooms-page text is not reused as-is; cards use the old room summaries, shortened.'
-    review+='\n\n## Mobile pass\n\n- Header menu has a viewport-height scroll area on narrow screens. Room filters wrap and the complete card list remains available without JavaScript. The illustrated map scrolls horizontally at small widths so its labels stay readable. The sticky CTA has extra page clearance above the safe area.\n- OnRes date parameter format remains unconfirmed in the repo. The homepage date module keeps the base booking handoff and tells guests to enter dates again in OnRes; passing selected dates through is pending verification.\n- A visual browser pass and screenshots remain pending: the local browser access host was unavailable in this environment. CSS and generated markup were checked locally.\n'
+    review+='\n\n## Mobile pass\n\n- Header menu has a viewport-height scroll area on narrow screens. Room filters wrap and the complete card list remains available without JavaScript. The illustrated map scrolls horizontally at small widths so its labels stay readable. The sticky CTA has extra page clearance above the safe area.\n- The homepage has a plain Check availability button to the unchanged OnRes URL. OnRes date parameter names are not documented publicly, so the date picker was removed rather than guessed.\n- A visual browser pass and screenshots remain pending: the local browser access host was unavailable in this environment. CSS and generated markup were checked locally.\n'
     review+='\n\n## 3. Photos: ownership and quality\n\n- Restaurant photos: owner wants new photos; add current BiancoVerde photos once supplied (with the tenant\'s permission). The 2017 bar/restaurant photos are no longer used and were removed from `images/`.\n- The Hotel Mac exterior/sign photos and room photos look like the hotel\'s own professional shots; no stock-looking images were found. Ownership was not verifiable from the crawl.\n- Low-resolution photos: fixed. Full-size originals were fetched from the live site on 2026-11-30.\n- Alt text was written from what each photo appears to show; please skim for accuracy. Room numbers (Bellows 301, HMS Wanderer 302, Country Garden 303, Coventry 304, Highcliff 305, Raffles 306, Tally Ho 307) were confirmed by the owner by the fireplace match. All four fireplaces (301, 302, 303, 307) work, confirmed by the owner. There is no Carriage House discount for stays of five nights or more (owner confirmed); none appears on the site.'
-    review+='\n\n## 4. Skipped or not done\n\n- `/page/2/` and `/page/3/` (blog pagination on the old site) not rebuilt, per spec.\n- The homepage date module opens the existing OnRes URL. Date and guest parameter names are unconfirmed, so guests must re-enter them in OnRes.\n- The guest proof section reads `build/reviews.json` and stays hidden while it is empty. No review text has been added.\n- No embedded Google Map (speed); a "Open in Google Maps" link is used and a schematic SVG shows the three buildings.\n- No ratings, reviews or awards in the current site, and no rates, drive times or distances were added.\n- Old restaurant phone (510) 374-6511, restaurant address (50 Washington Avenue) and the old email-protection markup were not used. The old Contact page also listed hotel phone 510-253-5088 (kept) and email (replaced with info@thehotelmac.com).\n- Old site slider, WooCommerce, WordPress scripts, shortcodes and tracking were not carried over, except GTM-58499MVM.\n- Redirects: not needed for this site map; if the old site had other URLs (attachments, feeds, `?s=` searches), add redirects at the host.\n'
+    review+='\n\n## 4. Skipped or not done\n\n- `/page/2/` and `/page/3/` (blog pagination on the old site) not rebuilt, per spec.\n- The homepage date picker was replaced by a Check availability button (OnRes date/guest parameter names are not publicly documented). Guests choose dates in OnRes.\n- The guest proof section reads `build/reviews.json` and stays hidden while it is empty. No review text has been added.\n- No embedded Google Map (speed); a "Open in Google Maps" link is used and a schematic SVG shows the three buildings.\n- No ratings, reviews or awards in the current site, and no rates are stated. Distances and drive times are not stated anywhere: the straight-line distance sentences on the Chevron and Kaiser pages were removed until the owner confirms a source (see `docs/content/sources.md`).\n- Old restaurant phone (510) 374-6511, restaurant address (50 Washington Avenue) and the old email-protection markup were not used. The old Contact page also listed hotel phone 510-253-5088 (kept) and email (replaced with info@thehotelmac.com).\n- Old site slider, WooCommerce, WordPress scripts, shortcodes and tracking were not carried over, except GTM-58499MVM.\n- Redirects: see `docs/migration/redirects.csv` (and `render-routes.yaml`). Enabled 301s: `/page/2/` and `/page/3/` to `/`, and `/accommodation/` to `/rooms/`. No-slash variants are `verify-on-render`; `/index.html` duplicates cannot be enforced on Render (canonicals cover them); HTTP/HTTPS and apex/www are handled by Render. Re-verify old-site statuses with `curl -I` before launch.\n'
     open(f'{ROOT}/REVIEW.md','w').write(review)
     print('pages',len(PAGES),'verify',len(vl),'removed imgs',removed)

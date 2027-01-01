@@ -1,0 +1,188 @@
+# Paste under the service in render.yaml (or enter as Redirect rules in the Render dashboard).
+# Render applies a rule only where no static file exists at the source path.
+routes:
+  - type: redirect
+    source: /page/2/
+    destination: /
+  - type: redirect
+    source: /page/3/
+    destination: /
+  - type: redirect
+    source: /accommodation/
+    destination: /rooms/
+  # NOT ENABLED (verify-on-render): Old site 301s no-slash to slash (observed for /rooms and /about). Render may already do this for directories; enable only if the preview shows the no-slash URL is not redirected, and check it does not loop.
+  # - type: redirect
+  #   source: /about
+  #   destination: /about/
+  # NOT ENABLED (verify-on-render): Old site 301s no-slash to slash (observed for /rooms and /about). Render may already do this for directories; enable only if the preview shows the no-slash URL is not redirected, and check it does not loop.
+  # - type: redirect
+  #   source: /rooms
+  #   destination: /rooms/
+  # NOT ENABLED (verify-on-render): Old site 301s no-slash to slash (observed for /rooms and /about). Render may already do this for directories; enable only if the preview shows the no-slash URL is not redirected, and check it does not loop.
+  # - type: redirect
+  #   source: /restaurant
+  #   destination: /restaurant/
+  # NOT ENABLED (verify-on-render): Old site 301s no-slash to slash (observed for /rooms and /about). Render may already do this for directories; enable only if the preview shows the no-slash URL is not redirected, and check it does not loop.
+  # - type: redirect
+  #   source: /around-town
+  #   destination: /around-town/
+  # NOT ENABLED (verify-on-render): Old site 301s no-slash to slash (observed for /rooms and /about). Render may already do this for directories; enable only if the preview shows the no-slash URL is not redirected, and check it does not loop.
+  # - type: redirect
+  #   source: /gallery
+  #   destination: /gallery/
+  # NOT ENABLED (verify-on-render): Old site 301s no-slash to slash (observed for /rooms and /about). Render may already do this for directories; enable only if the preview shows the no-slash URL is not redirected, and check it does not loop.
+  # - type: redirect
+  #   source: /contact-directions
+  #   destination: /contact-directions/
+  # NOT ENABLED (verify-on-render): New page; same note as other no-slash rules.
+  # - type: redirect
+  #   source: /privacy
+  #   destination: /privacy/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/annex-one
+  #   destination: /accommodation/annex-one/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/annex-two
+  #   destination: /accommodation/annex-two/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/annex-three
+  #   destination: /accommodation/annex-three/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-carriage-house-101
+  #   destination: /accommodation/the-carriage-house-101/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-carriage-house-102
+  #   destination: /accommodation/the-carriage-house-102/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/carriage-house-103
+  #   destination: /accommodation/carriage-house-103/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/carriage-house-104
+  #   destination: /accommodation/carriage-house-104/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/carriage-house-105
+  #   destination: /accommodation/carriage-house-105/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-bellows-suite
+  #   destination: /accommodation/the-bellows-suite/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-hms-wanderer
+  #   destination: /accommodation/the-hms-wanderer/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-country-garden
+  #   destination: /accommodation/the-country-garden/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-coventry
+  #   destination: /accommodation/the-coventry/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-highcliff
+  #   destination: /accommodation/the-highcliff/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-raffles
+  #   destination: /accommodation/the-raffles/
+  # NOT ENABLED (verify-on-render): Same as other no-slash rules.
+  # - type: redirect
+  #   source: /accommodation/the-tally-ho-suite
+  #   destination: /accommodation/the-tally-ho-suite/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves /index.html as 200.
+  # - type: redirect
+  #   source: /index.html
+  #   destination: /
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /about/index.html
+  #   destination: /about/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /rooms/index.html
+  #   destination: /rooms/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /restaurant/index.html
+  #   destination: /restaurant/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /around-town/index.html
+  #   destination: /around-town/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /gallery/index.html
+  #   destination: /gallery/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /contact-directions/index.html
+  #   destination: /contact-directions/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/annex-one/index.html
+  #   destination: /accommodation/annex-one/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/annex-two/index.html
+  #   destination: /accommodation/annex-two/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/annex-three/index.html
+  #   destination: /accommodation/annex-three/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-carriage-house-101/index.html
+  #   destination: /accommodation/the-carriage-house-101/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-carriage-house-102/index.html
+  #   destination: /accommodation/the-carriage-house-102/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/carriage-house-103/index.html
+  #   destination: /accommodation/carriage-house-103/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/carriage-house-104/index.html
+  #   destination: /accommodation/carriage-house-104/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/carriage-house-105/index.html
+  #   destination: /accommodation/carriage-house-105/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-bellows-suite/index.html
+  #   destination: /accommodation/the-bellows-suite/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-hms-wanderer/index.html
+  #   destination: /accommodation/the-hms-wanderer/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-country-garden/index.html
+  #   destination: /accommodation/the-country-garden/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-coventry/index.html
+  #   destination: /accommodation/the-coventry/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-highcliff/index.html
+  #   destination: /accommodation/the-highcliff/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-raffles/index.html
+  #   destination: /accommodation/the-raffles/
+  # NOT ENABLED (not-enforceable): Render ignores redirect rules where a static file exists at the source path (docs: redirects-rewrites); the new page's self-referencing canonical consolidates this URL instead. Enforce only if fronted by a proxy that can redirect. Old site serves it as 200.
+  # - type: redirect
+  #   source: /accommodation/the-tally-ho-suite/index.html
+  #   destination: /accommodation/the-tally-ho-suite/

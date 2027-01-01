@@ -304,9 +304,6 @@ details.faq .ans p:last-child{margin-bottom:0}
 .dates-section{padding:1.4rem 0}
 .date-module{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:4px;padding:1.2rem 1.4rem}
 .date-module h2{font-size:1.45rem;margin-bottom:.6rem}
-.date-fields{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:.6rem}
-.date-fields label{display:flex;flex:1 1 160px;flex-direction:column;font-size:.84rem;font-weight:700;color:var(--indigo)}
-.date-fields input,.date-fields select{font:inherit;font-size:1rem;min-height:44px;max-width:100%;padding:.4rem;border:1px solid var(--brass-d);border-radius:3px;background:#fff;color:var(--ink)}
 .date-module p{font-size:.86rem;color:var(--muted);margin-bottom:.7rem}
 .room-filters{margin:1.5rem 0;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
 .room-filters>p:first-child{flex-basis:100%;font-weight:700;margin:0}
@@ -382,3 +379,11 @@ details.faq .ans p:last-child{margin-bottom:0}
 @media(max-width:760px){.diagram.finder{overflow:visible}.diagram.finder svg{min-width:0}}
 .buildings>*{min-width:0}
 .finder-bar select{min-width:0;max-width:100%}
+
+/* Building comparison table */
+.table-scroll{overflow-x:auto;margin:1rem 0 1.5rem;-webkit-overflow-scrolling:touch}
+table.compare{border-collapse:collapse;width:100%;min-width:640px;background:var(--paper);font-size:.95rem;line-height:1.45}
+table.compare caption{text-align:left;font-weight:700;color:var(--indigo);padding:.4rem 0}
+table.compare th,table.compare td{border:1px solid var(--line);padding:.6rem .7rem;text-align:left;vertical-align:top}
+table.compare thead th{background:var(--indigo);color:var(--cream)}
+table.compare tbody th{background:var(--cream-2);color:var(--indigo);white-space:nowrap}

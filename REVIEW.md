@@ -6,8 +6,9 @@ Generated with the site build. Everything below is something the build could not
 
 - `Site-wide`: "Free parking" appears in room facts (old site). Owner confirmed: gated guest lot at 21 Washington Ave plus plenty of street parking. Confirm whether the lot is free.
 - `Site-wide`: Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site's promo-code field is not carried over.
-- `/`: OnRes arrival, departure, and guest parameter names and format are unconfirmed. The date module opens the unchanged booking URL; guests must enter their dates again in OnRes.
+- `/`: OnRes date/guest URL parameter names are not documented on the public booking page (only ?property= is visible), so the homepage has a plain Check availability button to the unchanged URL instead of a date picker. If OnRes confirms the parameter names in writing, a date picker can be restored.
 - `/`: Before publishing each guest review, owner confirms it is current and its platform terms allow display here.
+- `/contact-directions/`: 3D building finder: guest entry at 10 Cottage Ave confirmed by owner (Dec 17 2026). Building footprints, heights and the exact dot position are approximate, traced from a 2024 aerial by the ChatGPT prototype.
 - `/contact-directions/`: Illustrated map: exact positions of Annex and Carriage House on the Washington/Railroad block (Carriage House, 30, drawn slightly north of the Annex, 36). Drawn from a satellite view; check the placement.
 - `/contact-directions/`: Illustrated map: exact position of the gated guest lot at 21 Washington Ave on the Washington side of the Annex / Carriage House block. Check the placement.
 - `/accommodation/the-bellows-suite/`: "Free parking" is carried over from the old site. Confirm guests still park free in the gated lot.
@@ -18,6 +19,7 @@ Generated with the site build. Everything below is something the build could not
 - `/accommodation/the-carriage-house-102/`: Carriage House 102: old site shows both "Outdoor Patio" and "Rooftop Deck" on some Carriage House rooms; outdoor space left out of the copy. Also confirm ADA features beyond the accessible shower with bench, and service-animal wording (old site: ADA/Service Pet compliant room).
 - `/accommodation/carriage-house-103/`: Carriage House 103: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.
 - `/accommodation/carriage-house-105/`: Carriage House 105: old site lists both "Outdoor Patio" and "Rooftop Deck"; outdoor space left out of the copy until confirmed.
+- `/about/`: National Register of Historic Places listing: the owner has not confirmed it. Wording is carried over from the old site; confirm the listing (and exact name) before launch.
 - `/about/`: About page history is carried over from the old site (dates, names, Duncan Hines). Confirm it is still the story the owner wants told, and add current ownership/renovation history if desired.
 - `/restaurant/`: Confirm the BiancoVerde website URL (https://www.biancoverdehotelmac.com/ came from the old site) and whether to link it. Hours and menu intentionally not stated.
 - `/around-town/`: Around Town planner: verify place schedules each season (data array in build.py).
@@ -28,7 +30,7 @@ Generated with the site build. Everything below is something the build could not
 - `/around-town/`: Confirm travel routes and times for Chevron, Kaiser, Berkeley, and San Francisco before giving directions or distances.
 - `/gallery/`: Gallery uses only photos that existed in the crawl. Several newer/larger room photos referenced by the old gallery were not in the crawl.
 - `/contact-directions/`: Directions (from Oakland and Marin) are carried over from the old site. Re-drive or check against current maps before launch; add directions from SF and from the south if wanted.
-- `/hotel-near-chevron-richmond/`: Add the drive time from the hotel to the Chevron Richmond refinery (and which gate), e.g. "about X minutes by car". Not stated anywhere; left out.
+- `/hotel-near-chevron-richmond/`: Distance/drive time from the hotel to the Chevron Richmond refinery (and which gate) is awaiting an owner-confirmed source. Not stated; left out.
 - `/hotel-near-chevron-richmond/`: Confirm whether work trucks, vans or trailers fit in the gated lot, any height/length limits, and how many vehicles per room.
 - `/hotel-near-chevron-richmond/`: Chevron drive time and gate not stated; owner to supply.
 - `/hotel-near-chevron-richmond/`: Gated lot vehicle size limits (work trucks/trailers) not stated.
@@ -39,7 +41,7 @@ Generated with the site build. Everything below is something the build could not
 - `/extended-stay-richmond-ca/`: Housekeeping frequency and linen change for long stays; laundry access (not stated on the old site).
 - `/extended-stay-richmond-ca/`: Whether utilities/Wi-Fi are included in long-stay quotes (Wi-Fi listed as a room feature).
 - `/extended-stay-richmond-ca/`: Any local lodging-tax rules that change after 30 days, if the owner wants to mention them.
-- `/hotel-near-kaiser-richmond/`: Add the distance/drive time to Kaiser Permanente Richmond Medical Center and confirm the facility name. Not stated; left out.
+- `/hotel-near-kaiser-richmond/`: Distance/drive time to Kaiser Permanente Richmond Medical Center is awaiting an owner-confirmed source; also confirm the facility name. Not stated; left out.
 - `/hotel-near-kaiser-richmond/`: Distance/drive time to Kaiser Richmond Medical Center, and the exact facility name to reference.
 - `/hotel-near-kaiser-richmond/`: Whether the hotel offers any hospital-visitor or medical-stay rate (none stated; no rate mentioned on the page).
 - `/hotel-near-kaiser-richmond/`: Which rooms are furthest from the rail line, if the owner wants to recommend quieter rooms (not stated; page only says to call).
@@ -49,6 +51,7 @@ Generated with the site build. Everything below is something the build could not
 - `/group-rooms-east-bay/`: Full-hotel buyout availability and rate.
 - `/group-rooms-east-bay/`: Cancellation/deposit terms for group blocks.
 - `/group-rooms-east-bay/`: Whether the restaurant takes group bookings (page only gives its phone).
+- `/historic-hotel-point-richmond/`: National Register of Historic Places listing: the owner has not confirmed it. Wording is carried over from the old site; confirm before launch.
 - `/historic-hotel-point-richmond/`: Any additional history (current ownership, renovation dates, National Register listing details) the owner wants stated.
 - `/historic-hotel-point-richmond/`: Whether the building has any accessibility limits beyond the elevator (not stated).
 - `/fireplace-rooms-bay-area/`: Fireplace type (gas/wood) and any rules for guests.
@@ -57,6 +60,8 @@ Generated with the site build. Everything below is something the build could not
 - `/dog-friendly-hotel-point-richmond/`: Number/size/breed limits for dogs.
 - `/dog-friendly-hotel-point-richmond/`: Service animal policy wording (old site says room 102 is "ADA/Service Pet compliant").
 - `/dog-friendly-hotel-point-richmond/`: Nearby dog walking spots (nothing stated; none added).
+- `/historic-hotel-vs-carriage-house-vs-annex/`: Elevator: only the Historic Hotel building is stated to have one. Confirm whether the Annex and Carriage House have elevators or step-free access beyond room 102.
+- `/historic-hotel-vs-carriage-house-vs-annex/`: Kitchens: Historic rooms list only a mini-fridge and Keurig (plus a microwave in some). Confirm nothing else is provided.
 
 ## 1b. Privacy page
 
@@ -79,7 +84,7 @@ Generated with the site build. Everything below is something the build could not
 ## Mobile pass
 
 - Header menu has a viewport-height scroll area on narrow screens. Room filters wrap and the complete card list remains available without JavaScript. The illustrated map scrolls horizontally at small widths so its labels stay readable. The sticky CTA has extra page clearance above the safe area.
-- OnRes date parameter format remains unconfirmed in the repo. The homepage date module keeps the base booking handoff and tells guests to enter dates again in OnRes; passing selected dates through is pending verification.
+- The homepage has a plain Check availability button to the unchanged OnRes URL. OnRes date parameter names are not documented publicly, so the date picker was removed rather than guessed.
 - A visual browser pass and screenshots remain pending: the local browser access host was unavailable in this environment. CSS and generated markup were checked locally.
 
 
@@ -93,10 +98,10 @@ Generated with the site build. Everything below is something the build could not
 ## 4. Skipped or not done
 
 - `/page/2/` and `/page/3/` (blog pagination on the old site) not rebuilt, per spec.
-- The homepage date module opens the existing OnRes URL. Date and guest parameter names are unconfirmed, so guests must re-enter them in OnRes.
+- The homepage date picker was replaced by a Check availability button (OnRes date/guest parameter names are not publicly documented). Guests choose dates in OnRes.
 - The guest proof section reads `build/reviews.json` and stays hidden while it is empty. No review text has been added.
 - No embedded Google Map (speed); a "Open in Google Maps" link is used and a schematic SVG shows the three buildings.
-- No ratings, reviews or awards in the current site, and no rates, drive times or distances were added.
+- No ratings, reviews or awards in the current site, and no rates are stated. Distances and drive times are not stated anywhere: the straight-line distance sentences on the Chevron and Kaiser pages were removed until the owner confirms a source (see `docs/content/sources.md`).
 - Old restaurant phone (510) 374-6511, restaurant address (50 Washington Avenue) and the old email-protection markup were not used. The old Contact page also listed hotel phone 510-253-5088 (kept) and email (replaced with info@thehotelmac.com).
 - Old site slider, WooCommerce, WordPress scripts, shortcodes and tracking were not carried over, except GTM-58499MVM.
-- Redirects: not needed for this site map; if the old site had other URLs (attachments, feeds, `?s=` searches), add redirects at the host.
+- Redirects: see `docs/migration/redirects.csv` (and `render-routes.yaml`). Enabled 301s: `/page/2/` and `/page/3/` to `/`, and `/accommodation/` to `/rooms/`. No-slash variants are `verify-on-render`; `/index.html` duplicates cannot be enforced on Render (canonicals cover them); HTTP/HTTPS and apex/www are handled by Render. Re-verify old-site statuses with `curl -I` before launch.
