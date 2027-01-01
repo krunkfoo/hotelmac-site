@@ -35,22 +35,6 @@
     });
   }
 
-  // Date parameters are not confirmed; submit to the existing URL and retain its UTM handoff.
-  var dateForm = d.querySelector('[data-booking-form]');
-  if (dateForm) {
-    var arrival = d.getElementById('home-arrival'), departure = d.getElementById('home-departure');
-    var now = new Date(), today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-    arrival.min = departure.min = today;
-    arrival.addEventListener('change', function () {
-      departure.min = arrival.value || today;
-      if (departure.value && departure.value <= arrival.value) departure.value = '';
-    });
-    dateForm.addEventListener('submit', function (e) {
-      var heroBooking = d.querySelector('.hero a[data-track="booking_click"]');
-      if (heroBooking) { e.preventDefault(); w.location.assign(heroBooking.href); }
-    });
-  }
-
   // Click tracking
   d.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('[data-track]') : null;
