@@ -6,8 +6,9 @@ Generated with the site build. Everything below is something the build could not
 
 - `Site-wide`: "Free parking" appears in room facts (old site). Owner confirmed: gated guest lot at 21 Washington Ave plus plenty of street parking. Confirm whether the lot is free.
 - `Site-wide`: Business, nonprofit and group rates are "available on request" with no codes or percentages, per spec. The old site's promo-code field is not carried over.
-- `/`: OnRes arrival, departure, and guest parameter names and format are unconfirmed. The date module opens the unchanged booking URL; guests must enter their dates again in OnRes.
+- `/`: OnRes date/guest URL parameter names are not documented on the public booking page (only ?property= is visible), so the homepage has a plain Check availability button to the unchanged URL instead of a date picker. If OnRes confirms the parameter names in writing, a date picker can be restored.
 - `/`: Before publishing each guest review, owner confirms it is current and its platform terms allow display here.
+- `/contact-directions/`: 3D building finder: guest entry at 10 Cottage Ave confirmed by owner (Dec 17 2026). Building footprints, heights and the exact dot position are approximate, traced from a 2024 aerial by the ChatGPT prototype.
 - `/contact-directions/`: Illustrated map: exact positions of Annex and Carriage House on the Washington/Railroad block (Carriage House, 30, drawn slightly north of the Annex, 36). Drawn from a satellite view; check the placement.
 - `/contact-directions/`: Illustrated map: exact position of the gated guest lot at 21 Washington Ave on the Washington side of the Annex / Carriage House block. Check the placement.
 - `/accommodation/the-bellows-suite/`: "Free parking" is carried over from the old site. Confirm guests still park free in the gated lot.
@@ -57,6 +58,8 @@ Generated with the site build. Everything below is something the build could not
 - `/dog-friendly-hotel-point-richmond/`: Number/size/breed limits for dogs.
 - `/dog-friendly-hotel-point-richmond/`: Service animal policy wording (old site says room 102 is "ADA/Service Pet compliant").
 - `/dog-friendly-hotel-point-richmond/`: Nearby dog walking spots (nothing stated; none added).
+- `/historic-hotel-vs-carriage-house-vs-annex/`: Elevator: only the Historic Hotel building is stated to have one. Confirm whether the Annex and Carriage House have elevators or step-free access beyond room 102.
+- `/historic-hotel-vs-carriage-house-vs-annex/`: Kitchens: Historic rooms list only a mini-fridge and Keurig (plus a microwave in some). Confirm nothing else is provided.
 
 ## 1b. Privacy page
 
@@ -79,7 +82,7 @@ Generated with the site build. Everything below is something the build could not
 ## Mobile pass
 
 - Header menu has a viewport-height scroll area on narrow screens. Room filters wrap and the complete card list remains available without JavaScript. The illustrated map scrolls horizontally at small widths so its labels stay readable. The sticky CTA has extra page clearance above the safe area.
-- OnRes date parameter format remains unconfirmed in the repo. The homepage date module keeps the base booking handoff and tells guests to enter dates again in OnRes; passing selected dates through is pending verification.
+- The homepage has a plain Check availability button to the unchanged OnRes URL. OnRes date parameter names are not documented publicly, so the date picker was removed rather than guessed.
 - A visual browser pass and screenshots remain pending: the local browser access host was unavailable in this environment. CSS and generated markup were checked locally.
 
 
@@ -93,7 +96,7 @@ Generated with the site build. Everything below is something the build could not
 ## 4. Skipped or not done
 
 - `/page/2/` and `/page/3/` (blog pagination on the old site) not rebuilt, per spec.
-- The homepage date module opens the existing OnRes URL. Date and guest parameter names are unconfirmed, so guests must re-enter them in OnRes.
+- The homepage date picker was replaced by a Check availability button (OnRes date/guest parameter names are not publicly documented). Guests choose dates in OnRes.
 - The guest proof section reads `build/reviews.json` and stays hidden while it is empty. No review text has been added.
 - No embedded Google Map (speed); a "Open in Google Maps" link is used and a schematic SVG shows the three buildings.
 - No ratings, reviews or awards in the current site, and no rates, drive times or distances were added.
