@@ -1,6 +1,6 @@
 # Content architecture proposal
 
-Prepared 2027-01-01. The live preview has 30 URLs (sitemap): home, rooms, 15 room pages, about, restaurant, around-town, gallery, contact-directions, privacy, and 7 SEO landing pages (Chevron, extended stay, Kaiser, group rooms, historic hotel, fireplace rooms, dog-friendly). This proposal adds few pages, consolidates the rest, and names pages not to build.
+Prepared 2027-01-01. The live preview has 31 URLs (sitemap): home, rooms, 15 room pages, about, restaurant, around-town, gallery, contact-directions, privacy, the building comparison page, and 7 SEO landing pages (Chevron, extended stay, Kaiser, group rooms, historic hotel, fireplace rooms, dog-friendly). This proposal adds few pages, consolidates the rest, and names pages not to build.
 
 Review date convention: every page gets a "last reviewed" date visible in the repo and a next-review date. Seasonal facts (ferry schedule, attraction hours, closures) are reviewed every 90 days; policy facts (pets, parking, rates) on every owner change and at least every 180 days.
 

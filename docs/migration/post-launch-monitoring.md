@@ -12,8 +12,8 @@ Google Search Console (owner/full), Bing Webmaster Tools, GA4, GTM `GTM-58499MVM
 - GTM Preview on live site; confirm events. In GA4 Realtime, confirm `booking_click` arrives and carries `link_location`; `site_version = new-2026` on events.
 
 ## Daily, days 1 to 7
-1. Search Console > Pages: watch Indexed count vs 30 submitted; look at "Not indexed" reasons. Red flags: "Excluded by noindex tag", "Blocked by robots.txt", "Page with redirect" for pages that should be indexed, "Not found (404)" for an old URL.
-2. Search Console > Sitemaps: status Success, 30 discovered.
+1. Search Console > Pages: watch Indexed count vs 31 submitted; look at "Not indexed" reasons. Red flags: "Excluded by noindex tag", "Blocked by robots.txt", "Page with redirect" for pages that should be indexed, "Not found (404)" for an old URL.
+2. Search Console > Sitemaps: status Success, 31 discovered.
 3. Search Console > Crawl stats (Settings): server errors and host status.
 4. Render logs/metrics: 404 paths. Any repeated 404 that matches an old URL needs a redirect rule (edit `docs/migration/redirects.csv`, run tests, update dashboard rules).
 5. Booking clicks: GA4 `booking_click` by `link_location` and by landing page vs the same days last year on the old site (old site had the same GTM container, so event names may differ; compare sessions and OnRes bookings from OnRes reports rather than event counts when they do not match). Check OnRes direct-booking count daily.

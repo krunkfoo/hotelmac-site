@@ -16,7 +16,7 @@ Because DNS is the only thing that moves traffic, rollback is a DNS change. Targ
    - Do not touch MX/TXT/email/OTA records.
 2. Verify: `curl -I https://www.thehotelmac.com/` shows the old site (old pages include the "Hotel Mac | Historic Hotel in Point Richmond, CA" title and the old robots.txt with Cloudflare content signals).
 3. In Render, leave the service running (do not delete the custom domains yet); removing them is optional later cleanup.
-4. Search Console: if Google already crawled the new site, URLs are unchanged for the 22 old paths, so no removal request is needed. Remove the submitted sitemap only if it lists URLs that now 404 on the old site (the 8 new pages would 404 on the old origin).
+4. Search Console: if Google already crawled the new site, URLs are unchanged for the 22 old paths, so no removal request is needed. Remove the submitted sitemap only if it lists URLs that now 404 on the old site (the 9 new pages would 404 on the old origin).
 
 ## Partial rollbacks (no DNS change)
 - Wrong robots or noindex in production: fix by redeploying with `SITE_ENV=production`; verify `view-source` and `/robots.txt`; in Search Console use Validate Fix. Do not revert DNS for this alone.

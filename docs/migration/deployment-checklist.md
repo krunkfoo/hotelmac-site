@@ -3,6 +3,8 @@
 Status: PLAN ONLY. Nothing here has been run. No DNS, Render or account setting has been changed.
 Owner of the go decision: Raj. DNS at Cloudflare; Steve at OnRes changes the records (or gives Raj access).
 
+> Old-site statuses in `url-inventory.csv` and `redirects.csv` ("observed 200/301/404") came from the migration agent's fetches. `docs/content/sources.md` notes the old site was unreachable from some environments, so re-verify every status with `curl -I <old URL>` before launch and correct the CSVs (and the redirect rules) where they differ.
+
 ## 0. Facts this plan rests on
 - Preview service: Render static site `hotelmac-site-preview`, branch `main`, publish path `site/`, build command `echo static`.
 - `site/` is committed and preview-safe (noindex on every page, `robots.txt` = `Disallow: /`). It must stay that way.

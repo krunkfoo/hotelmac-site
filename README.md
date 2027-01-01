@@ -29,12 +29,9 @@ Meta Pixel is off until `META_PIXEL_ID` is set in the build script (then it load
 ## Launch checklist
 
 1. Resolve the VERIFY items in `REVIEW.md` (search the site for `VERIFY:` comments too) and replace the low-resolution room photos.
-2. Flip the preview protection (one line, from the site folder): `printf 'User-agent: *
-Allow: /
-Sitemap: https://www.thehotelmac.com/sitemap.xml
-' > robots.txt && grep -rl 'noindex, nofollow' --include='*.html' . | xargs sed -i '/<meta name="robots" content="noindex, nofollow">/d'`
+2. Do NOT edit `site/` for launch: it must stay preview-safe (noindex on every page, `robots.txt` = `Disallow: /`). Build production with `SITE_ENV=production python3 build/postprocess.py`, which writes `dist-production/` (no noindex, permissive robots, production sitemap, www canonicals, noindex 404, HTML comments stripped). Publish `dist-production/`. Full procedure: `docs/migration/deployment-checklist.md`.
 3. Point `thehotelmac.com` / `www` DNS at the new host and confirm HTTPS works.
-4. Add redirects on the host if any old WordPress URLs outside this site map are still linked (old `/page/2/` and `/page/3/` blog pagination were not rebuilt).
+4. Apply the redirect rules in `docs/migration/redirects.csv` (`python3 build/postprocess.py render-routes` prints the Render snippet); add rules for any other old URL that Search Console or backlinks show.
 5. In GTM Preview, confirm the container loads, `site_version = new-2026` is in the dataLayer, and `booking_click`, `call_click`, `text_click`, `email_click` fire.
 6. Set `META_PIXEL_ID` in `build/build.py`, rebuild, verify with Meta Pixel Helper; mark `InitiateCheckout` and `Contact` as conversion events in Events Manager.
 7. Submit `https://www.thehotelmac.com/sitemap.xml` in Google Search Console and check the booking links open the OnRes engine.

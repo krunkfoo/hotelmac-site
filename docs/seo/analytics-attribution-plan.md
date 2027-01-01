@@ -76,7 +76,7 @@ One page, updated monthly (weekly during the first 8 weeks after launch). Column
 | Search clicks | Discovery | Search Console | same | |
 | Average position | Discovery | Search Console | same | Use per query, not site average |
 | Bing impressions/clicks | Discovery | Bing Webmaster Tools | page | |
-| Indexed pages vs sitemap (30 URLs) | Discovery | Search Console, Bing | sitemap | Preview had noindex on all pages |
+| Indexed pages vs sitemap (31 URLs) | Discovery | Search Console, Bing | sitemap | Preview had noindex on all pages |
 | Google Business Profile views, calls, website clicks, direction requests | Discovery | GBP Insights | | Needs account access |
 | AI panel mention/recommendation/citation rate | Discovery | measurement-protocol.md | system, category | With denominators |
 | Sessions by source/medium | Engagement | GA4 | landing page | Organic, direct, referral, AI referrers (chatgpt.com etc. where visible) |

@@ -4,6 +4,8 @@ Facts on the site come from the repo (build/SPEC.md, REVIEW.md, build/build.py r
 
 ## Distances on landing pages
 
+NOTE (removed): the distance sentences ('about 0.2 miles' on /hotel-near-chevron-richmond/ and 'about 1.4 miles' on /hotel-near-kaiser-richmond/) were removed from the pages pending owner confirmation. The figures below are kept only as research notes and must not be published until the owner confirms a source (and whether to state straight-line distance or drive time).
+
 Straight-line distances (haversine, rounded) between U.S. Census geocoded address points. They are not driving distances or drive times.
 
 - Hotel: 10 Cottage Ave, Point Richmond, CA 94801. U.S. Census Geocoder (Public_AR_Current benchmark): x -122.384811501605, y 37.92725574139. https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=10+Cottage+Ave%2C+Point+Richmond%2C+CA+94801&benchmark=Public_AR_Current&format=json

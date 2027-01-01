@@ -25,6 +25,20 @@ ROBOTS_RE = re.compile(r'[ \t]*<meta\s+name="robots"[^>]*>[ \t]*\n?', re.I)
 CANON_RE = re.compile(r'[ \t]*<link\s+rel="canonical"[^>]*>[ \t]*\n?', re.I)
 PREVIEW_ROBOTS = 'User-agent: *\nDisallow: /\n'
 PROD_ROBOTS = f'User-agent: *\nAllow: /\n\nSitemap: {PROD_ORIGIN}/sitemap.xml\n'
+# HTML comments (VERIFY notes etc.) are stripped from production output. Conditional
+# comments (<!--[if ...]> / <![endif]-->) are kept; <script>/<style> bodies (JSON-LD, JS) are untouched.
+COMMENT_RE = re.compile(r'<!--(?!\[if|<!)(?!\s*\[endif).*?-->[ \t]*\n?', re.S)
+PROTECTED_RE = re.compile(r'(<(script|style)\b[^>]*>.*?</\2\s*>)', re.S | re.I)
+
+
+def strip_comments(html):
+    out, pos = [], 0
+    for m in PROTECTED_RE.finditer(html):
+        out.append(COMMENT_RE.sub('', html[pos:m.start()])); out.append(m.group(0)); pos = m.end()
+    out.append(COMMENT_RE.sub('', html[pos:]))
+    return ''.join(out)
+
+
 # Hosts that must never appear in production output.
 STAGING_HOST_RE = re.compile(r'[A-Za-z0-9.-]*onrender\.com', re.I)
 
@@ -61,6 +75,7 @@ def _insert_robots(html):
 
 
 def to_production_html(html, rel):
+    html = strip_comments(html)
     html = ROBOTS_RE.sub('', html)
     html = STAGING_HOST_RE.sub(lambda m: PROD_ORIGIN.split('//')[1], html)
     if is_404(rel):

@@ -66,6 +66,16 @@ class TestProduction(Base):
                 self.assertEqual(m.robots, [], f'{rel} has robots meta in production')
         self.assertNotIn('noindex', open(os.path.join(self.prod, 'sitemap.xml')).read())
 
+    def test_no_html_comments_or_verify_in_production(self):
+        for rel, (p, _) in pages(self.prod).items():
+            t = open(p, encoding='utf-8').read()
+            self.assertNotIn('<!--', t, rel)
+            self.assertNotIn('VERIFY', t, rel)
+
+    def test_preview_keeps_verify_comments(self):
+        allt = ''.join(open(p, encoding='utf-8').read() for p, _ in pages(self.prev).values())
+        self.assertIn('<!-- VERIFY:', allt)
+
     def test_robots_txt_permissive(self):
         t = open(os.path.join(self.prod, 'robots.txt')).read()
         self.assertIn('Allow: /', t); self.assertNotRegex(t, r'(?m)^Disallow:\s*/\s*$')
